@@ -1,7 +1,7 @@
 ---
 title: "The Best Inspired by Winter Fragrances for Johannesburg in 2026"
 excerpt: "Johannesburg winters call for warmer, deeper scents. Here are the Inspired by designer fragrances from Scent Studio that hold up to the highveld chill — without the designer price tag."
-metaTitle: "Best Inspired by Winter Fragrances Johannesburg 2026 | Scent Studio"
+metaTitle: "Best Winter Fragrances in Johannesburg 2026 | Scent Studio"
 metaDescription: "The best Inspired by designer winter fragrances for Johannesburg — warm, long-lasting, oil-based perfumes from R120 at Scent Studio, Flora Centre Roodepoort."
 keywords: ["inspired by perfume johannesburg","winter fragrance south africa","designer perfume dupes johannesburg","tobacco vanille dupe","baccarat rouge 540 dupe","black opium dupe","scent studio roodepoort","oil based perfume south africa"]
 publishedAt: "2026-06-03"

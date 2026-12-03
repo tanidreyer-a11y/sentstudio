@@ -58,7 +58,7 @@ const ContactPage = () => {
               <MapPin className="text-primary mb-4" size={28} />
               <h3 className="font-display text-lg text-foreground mb-2">In-Store</h3>
               <p className="font-body text-sm text-muted-foreground">Flora Shopping Centre, Corner Ontdekkers &amp; Conrad St, Florida North, Roodepoort, 1709</p>
-              <p className="font-body text-xs text-muted-foreground mt-1">Open Tue 9 AM – 6 PM</p>
+              <p className="font-body text-xs text-muted-foreground mt-1">Store hours: see our Google Maps listing</p>
             </a>
           </div>
 

@@ -1,8 +1,8 @@
 ---
 title: "Mastering Longevity: How to Make Your Perfume Last Longer in Johannesburg's Dry Winter"
 excerpt: "Combat Johannesburg's dry winter air and embrace lasting luxury with expert perfume oil layering. Discover the art of combining Scent Studio's 'Inspired by' fragrances for an enduring scent signature."
-metaTitle: "How to Make Perfume Last Longer South Africa Winter | Scent Studio"
-metaDescription: "Unlock the secrets to all-day fragrance. Learn how to layer Scent Studio's 'Inspired by' perfume oils to make them last longer, even in Johannesburg's dry winter climate. Find your signature scent at Flora Centre."
+metaTitle: "How to Make Perfume Last Longer in Winter | Scent Studio"
+metaDescription: "Make your perfume last all day in Johannesburg's dry winter. Simple layering and application tips for oil-based perfumes from Scent Studio in Roodepoort."
 keywords: ["how to make perfume last longer south africa","perfume layering south africa","fragrance tips johannesburg","perfume oils lasting power","scent studio tips","winter perfume south africa","long lasting perfume roodepoort","dry climate fragrance"]
 publishedAt: "2026-06-28"
 updatedAt: "2026-11-18"

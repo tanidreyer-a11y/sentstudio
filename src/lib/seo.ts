@@ -5,6 +5,7 @@
 // Keep this file free of React and asset imports so the build script can load it.
 import type { Perfume } from "@/data/perfumes";
 import { PERFUME_HOUSES, designerName } from "@/data/perfume-houses";
+import { getProfile } from "@/data/perfume-profiles";
 import type { BlogPost } from "@/lib/blog-format";
 
 export const SITE_URL = "https://www.scentstudiosa.co.za";
@@ -60,7 +61,7 @@ export const STATIC_PAGES: PageMeta[] = [
   {
     path: "/find-my-scent",
     title: "Find My Scent: Free Fragrance Matcher | Scent Studio",
-    description: "Answer a few questions and get matched to the oil-based fragrance that suits you, from R120.",
+    description: "Not sure which perfume suits you? Answer a few quick questions and get matched to a long-lasting oil-based fragrance from our range, from R120.",
     heading: "Find your scent",
   },
   {
@@ -102,19 +103,34 @@ const truncate = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0
 export const WHATSAPP_DISPLAY = "076 132 8213";
 export const DELIVERY_FEES = { aramex: 99, postnet: 109 };
 
+/** The product's own description: its real profile when one exists, otherwise a short honest line
+ * (the descriptions in src/data are placeholders shared by many products). */
+export function productDescription(p: Perfume) {
+  const profile = getProfile(p.id);
+  if (profile) return profile.description;
+  const who = p.gender === "men" ? "men's" : "women's";
+  return `Our long-lasting, alcohol-free interpretation of ${designerName(p)}, from our ${p.category.toLowerCase()} ${who} collection. Message us on WhatsApp to ask what it smells like.`;
+}
+
 export function perfumeMeta(p: Perfume): PageMeta {
   const forWho = p.gender === "men" ? "Men's" : "Women's";
   const from = startingPrice(p);
   const designer = designerName(p);
-  // Scent notes in src/data are placeholders shared by many products (3 sets for 147), so they
-  // are kept out of anything search engines or AI assistants read until real notes are added.
+  // Real notes only (src/data/perfume-profiles.ts); the notes in src/data are placeholders.
+  const profile = getProfile(p.id);
+  const notes = profile ? [...profile.notes.top, ...profile.notes.middle].slice(0, 2).join(", ").toLowerCase() : "";
   const long = `Inspired by ${designer}: ${forWho} Oil Perfume from R${from} | Scent Studio`;
   return {
     path: `/perfume/${p.id}`,
     // Google shows ~60-70 characters; long names drop the middle part.
     title: long.length <= 72 ? long : `Inspired by ${designer} | Scent Studio`,
+    // Longest version that fits Google's ~160 characters without being cut mid-sentence.
     description: truncate(
-      `Long-lasting oil-based ${forWho.toLowerCase()} perfume inspired by ${designer}. Alcohol-free. From R${from} (30ml). Order on WhatsApp or collect in Roodepoort.`,
+      [
+        `Long-lasting oil-based ${forWho.toLowerCase()} perfume inspired by ${designer}${notes ? `, with ${notes}` : ""}. Alcohol-free. From R${from} (30ml). Order on WhatsApp or collect in Roodepoort.`,
+        `Long-lasting oil-based ${forWho.toLowerCase()} perfume inspired by ${designer}${notes ? `, with ${notes}` : ""}. Alcohol-free, from R${from} for 30ml. Order on WhatsApp.`,
+        `Oil-based ${forWho.toLowerCase()} perfume inspired by ${designer}. Alcohol-free, from R${from} for 30ml. Order on WhatsApp.`,
+      ].find((d) => d.length <= 160) ?? `Oil-based perfume inspired by ${designer}. From R${from}.`,
       160,
     ),
     heading: `Inspired by ${designer}`,
@@ -131,6 +147,8 @@ const priceLine = (p: Perfume) =>
 export function perfumeFaq(p: Perfume) {
   const designer = designerName(p);
   const house = PERFUME_HOUSES[p.id];
+  const profile = getProfile(p.id);
+  const list = (l: string[]) => l.join(", ").toLowerCase();
   return [
     {
       q: `Is this the original ${designer}?`,
@@ -140,6 +158,9 @@ export function perfumeFaq(p: Perfume) {
       q: `How much does the ${designer} inspired perfume cost?`,
       a: `${priceLine(p)}.`,
     },
+    ...(profile
+      ? [{ q: `What does it smell like?`, a: `Like the ${designer} it is inspired by: top notes of ${list(profile.notes.top)}, a heart of ${list(profile.notes.middle)} and a base of ${list(profile.notes.base)}.` }]
+      : []),
     {
       q: `Why choose an oil-based perfume?`,
       a: `Oil-based perfumes contain no alcohol, so they sit close to the skin, don't dry it out and usually last longer than alcohol-based sprays, especially in hot weather.`,
@@ -166,7 +187,7 @@ export function perfumeJsonLd(p: Perfume, imageUrl?: string) {
       "@context": "https://schema.org",
       "@type": "Product",
       name: `Scent Studio: inspired by ${designer}`,
-      description: p.description,
+      description: productDescription(p),
       category: p.gender === "men" ? "Men's fragrance" : "Women's fragrance",
       brand: { "@type": "Brand", name: SITE_NAME },
       url,

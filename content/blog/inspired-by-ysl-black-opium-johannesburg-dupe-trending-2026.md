@@ -1,8 +1,8 @@
 ---
 title: "Inspired by YSL Black Opium: Why This Dupe Is Trending Among Johannesburg Women in 2026"
 excerpt: "Discover why Scent Studio's 'Inspired by Black Opium' fragrance is the most coveted scent among Johannesburg women, offering luxury, longevity, and affordability perfect for the vibrant Jozi lifestyle."
-metaTitle: "Inspired by Black Opium South Africa: Trending Dupe in Johannesburg | Scent Studio"
-metaDescription: "Uncover the allure of Scent Studio's 'Inspired by YSL Black Opium' – the must-have fragrance for Johannesburg women in 2026. Experience luxury without the designer price tag, formulated for the South African climate."
+metaTitle: "YSL Black Opium Dupe South Africa | Scent Studio"
+metaDescription: "Our oil-based perfume inspired by YSL Black Opium: coffee, vanilla and white flowers that last. From R120 for 30ml at Scent Studio, Flora Centre, Roodepoort."
 keywords: ["inspired by ysl black opium south africa","black opium dupe johannesburg","scent studio black opium","black opium price south africa","oil based perfume johannesburg","luxury affordable perfume roodepoort","perfume dupes south africa","trending perfume johannesburg 2026","flora centre perfume"]
 publishedAt: "2026-06-25"
 updatedAt: "2026-11-18"

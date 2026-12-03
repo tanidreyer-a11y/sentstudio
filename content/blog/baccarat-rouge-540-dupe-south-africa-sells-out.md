@@ -1,8 +1,8 @@
 ---
 title: "Why Our 'Inspired by Baccarat Rouge 540' Dupe Sells Out Monthly in South Africa"
 excerpt: "Discover the allure of our 'Inspired by Baccarat Rouge 540' fragrance, a luxury scent experience crafted for the South African climate, now at an irresistible price."
-metaTitle: "Baccarat Rouge 540 Dupe South Africa: Luxury for Less at Scent Studio"
-metaDescription: "Experience the magic of 'Inspired by Baccarat Rouge 540' in South Africa without the designer price tag. Find out why this luxurious dupe sells out monthly at Scent Studio Flora Centre."
+metaTitle: "Baccarat Rouge 540 Dupe South Africa | Scent Studio"
+metaDescription: "Love Baccarat Rouge 540 but not the designer price? Our oil-based perfume inspired by it starts at R150 for 30ml at Scent Studio, Flora Centre, Roodepoort."
 keywords: ["baccarat rouge 540 dupe south africa","baccarat rouge 540 inspired by","affordable luxury perfume South Africa","perfume dupes Johannesburg","Scent Studio Flora Centre","oil-based perfumes SA","best perfume dupes South Africa","luxury fragrance Roodepoort"]
 publishedAt: "2026-06-09"
 updatedAt: "2026-11-18"

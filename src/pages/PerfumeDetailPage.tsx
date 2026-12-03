@@ -2,7 +2,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { ONLINE_PAYMENTS_ENABLED, orderReference, whatsAppLink } from "@/lib/ordering";
 import Seo from "@/components/Seo";
-import { DISCLAIMER, designerName, perfumeFaq, perfumeJsonLd, perfumeMeta } from "@/lib/seo";
+import { DISCLAIMER, designerName, perfumeFaq, perfumeJsonLd, perfumeMeta, productDescription } from "@/lib/seo";
+import { getProfile } from "@/data/perfume-profiles";
 import { useState } from "react";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
@@ -28,6 +29,8 @@ const PerfumeDetailPage = () => {
       </div>
     );
   }
+
+  const profile = getProfile(perfume.id);
 
   const handleAddToCart = () => {
     addToCart({
@@ -93,10 +96,13 @@ const PerfumeDetailPage = () => {
                 {designerName(perfume)}
               </h1>
               <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8">
-                {perfume.description}
+                {productDescription(perfume)}
               </p>
 
-              {/* Notes Tabs */}
+              {/* Notes: only real ones (perfume-profiles.ts); the data file notes are placeholders */}
+              {profile && (
+              <>
+              <p className="font-sans text-[0.7rem] text-muted-foreground mb-2">Notes of the designer fragrance it is inspired by</p>
               <Tabs defaultValue="top" className="mb-8">
                 <TabsList className="bg-secondary border border-border w-full">
                   <TabsTrigger value="top" className="flex-1 font-sans text-xs tracking-[0.2em] uppercase data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
@@ -111,7 +117,7 @@ const PerfumeDetailPage = () => {
                 </TabsList>
                 <TabsContent value="top" className="mt-4">
                   <div className="flex flex-wrap gap-2">
-                    {perfume.notes.top.map((note) => (
+                    {profile.notes.top.map((note) => (
                       <span key={note} className="px-4 py-2 bg-secondary border border-border font-body text-sm text-foreground">
                         {note}
                       </span>
@@ -120,7 +126,7 @@ const PerfumeDetailPage = () => {
                 </TabsContent>
                 <TabsContent value="middle" className="mt-4">
                   <div className="flex flex-wrap gap-2">
-                    {perfume.notes.middle.map((note) => (
+                    {profile.notes.middle.map((note) => (
                       <span key={note} className="px-4 py-2 bg-secondary border border-border font-body text-sm text-foreground">
                         {note}
                       </span>
@@ -129,7 +135,7 @@ const PerfumeDetailPage = () => {
                 </TabsContent>
                 <TabsContent value="base" className="mt-4">
                   <div className="flex flex-wrap gap-2">
-                    {perfume.notes.base.map((note) => (
+                    {profile.notes.base.map((note) => (
                       <span key={note} className="px-4 py-2 bg-secondary border border-border font-body text-sm text-foreground">
                         {note}
                       </span>
@@ -137,6 +143,8 @@ const PerfumeDetailPage = () => {
                   </div>
                 </TabsContent>
               </Tabs>
+              </>
+              )}
 
               {/* Size Selector */}
               <div className="mb-8">

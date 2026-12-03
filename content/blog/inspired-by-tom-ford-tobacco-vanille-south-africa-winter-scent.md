@@ -1,8 +1,8 @@
 ---
 title: "Inspired by Tom Ford Tobacco Vanille: The Ultimate Winter Scent for the South African Man"
 excerpt: "Banish the Highveld chill with the opulent warmth of our perfume inspired by Tom Ford Tobacco Vanille. Discover why this iconic spicy, gourmand fragrance is the definitive signature scent for the sophisticated Johannesburg man this winter, and how Scent Studio makes luxury accessible."
-metaTitle: "Inspired by Tom Ford Tobacco Vanille | Winter Scent for Men in South Africa | Scent Studio"
-metaDescription: "Looking for the best winter fragrance in South Africa? Our oil-based perfume inspired by Tom Ford Tobacco Vanille offers opulent warmth for the Johannesburg man. Available at Scent Studio, Roodepoort."
+metaTitle: "Tom Ford Tobacco Vanille Dupe South Africa | Scent Studio"
+metaDescription: "Warm, rich and made for winter: our oil-based perfume inspired by Tom Ford Tobacco Vanille, from R150 for 30ml at Scent Studio, Flora Centre, Roodepoort."
 keywords: ["inspired by tom ford tobacco vanille south africa","tobacco vanille dupe johannesburg","winter fragrance men south africa","scent studio roodepoort","oil based perfume Johannesburg","affordable designer perfume SA","flora centre perfume shop","spicy vanilla fragrance"]
 publishedAt: "2026-07-01"
 updatedAt: "2026-11-18"

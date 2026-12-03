@@ -1,7 +1,7 @@
 ---
 title: "Where to Buy Affordable Perfume in Roodepoort: Inside Scent Studio at Flora Centre"
 excerpt: "Looking for a perfume shop in Roodepoort or Johannesburg West? Scent Studio at Flora Centre stocks 147+ Inspired by fragrances of the world's top designer scents — at a fraction of the price."
-metaTitle: "Perfume Shop Roodepoort | Scent Studio at Flora Centre Johannesburg"
+metaTitle: "Perfume Shop in Roodepoort | Scent Studio, Flora Centre"
 metaDescription: "Affordable Inspired by perfumes in Roodepoort. Visit Scent Studio at Flora Centre on Ontdekkers Road — 147+ designer dupes, try before you buy, JHB delivery."
 keywords: ["perfume roodepoort","perfume johannesburg","perfume shop flora centre","affordable perfume south africa","inspired by perfumes johannesburg","perfume ontdekkers road"]
 coverAlt: "Scent Studio fragrance display at Flora Centre Roodepoort"
