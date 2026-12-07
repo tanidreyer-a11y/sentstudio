@@ -166,6 +166,46 @@ export const PERFUME_PROFILES: Record<string, PerfumeProfile> = {
     description:
       "Light citrus and green tea over clean musk. The fresh, shareable unisex classic for everyday wear.",
   },
+  "bad-boy": {
+    notes: { top: ["Bergamot", "Pink Pepper", "White Pepper"], middle: ["Sage", "Cedarwood"], base: ["Tonka Bean", "Cocoa"] },
+    description:
+      "Peppery bergamot over sage and cedar, finishing in a warm cocoa and tonka drydown. A confident evening scent with a slightly sweet edge.",
+  },
+  "boss-bottled": {
+    notes: { top: ["Apple", "Citrus"], middle: ["Geranium", "Cinnamon", "Cloves"], base: ["Sandalwood", "Vetiver", "Cedarwood"] },
+    description:
+      "Crisp apple and a touch of cinnamon settling into soft woods. Clean, familiar and easy to wear to the office or a weekend lunch.",
+  },
+  explorer: {
+    notes: { top: ["Bergamot", "Sage", "Pink Pepper"], middle: ["Vetiver", "Leather"], base: ["Patchouli", "Ambroxan", "Cacao"] },
+    description:
+      "Fresh bergamot and sage opening onto vetiver, leather and a smooth woody base. Rugged but polished, a good all-round pick for days outdoors and evenings out.",
+  },
+  legend: {
+    notes: { top: ["Bergamot", "Lavender", "Pineapple Leaf"], middle: ["Geranium", "Apple", "Rose"], base: ["Sandalwood", "Tonka Bean"] },
+    description:
+      "Fresh lavender and bergamot with a hint of apple, drying down to soft sandalwood and tonka. Clean and approachable, an easy everyday scent.",
+  },
+  "terre-d-hermes": {
+    notes: { top: ["Orange", "Grapefruit"], middle: ["Pepper", "Pelargonium", "Flint"], base: ["Patchouli", "Vetiver", "Cedar", "Benzoin"] },
+    description:
+      "Zesty orange and grapefruit over a dry, mineral, earthy base of vetiver and cedar. A grown-up woody scent that suits the office and cooler evenings.",
+  },
+  phantom: {
+    notes: { top: ["Lemon", "Lavender"], middle: ["Apple", "Patchouli"], base: ["Vanilla", "Vetiver"] },
+    description:
+      "Bright lemon and lavender over a warm vanilla and vetiver base. Modern and slightly sweet, made for nights out and cooler weather.",
+  },
+  fahrenheit: {
+    notes: { top: ["Mandarin"], middle: ["Violet"], base: ["Leather", "Cedar", "Patchouli"] },
+    description:
+      "Citrus and violet over a smooth leather and wood base. A distinctive, grown-up scent that stands out from the usual fresh crowd.",
+  },
+  "drakkar-noir": {
+    notes: { top: ["Lavender", "Lemon", "Bergamot", "Mint"], middle: ["Juniper", "Coriander", "Cinnamon"], base: ["Oakmoss", "Patchouli", "Cedar", "Vetiver"] },
+    description:
+      "A 1980s classic: sharp lavender and citrus over spicy, mossy woods. Bold and nostalgic, best in small doses.",
+  },
 };
 
 export const getProfile = (id: string): PerfumeProfile | undefined => PERFUME_PROFILES[id];

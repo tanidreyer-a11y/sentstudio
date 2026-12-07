@@ -6,7 +6,7 @@ The agent takes the first `[ ]` line. Edit freely: reorder, add, delete.
 - [x] Christmas perfume gifts in South Africa 2026: his and hers picks under R300 (target: "perfume gifts South Africa") [christmas-perfume-gifts-south-africa-2026]
 - [x] Best perfumes for South African summer heat that actually last (target: "long lasting perfume for hot weather") [long-lasting-perfume-for-hot-weather-south-africa]
 - [x] Inspired by Creed Aventus: how our oil version compares on price and scent (target: "Creed Aventus dupe South Africa") [inspired-by-creed-aventus-south-africa]
-- [ ] Best men's perfumes under R300 in South Africa (target: "best men's perfume under R300")
+- [x] Best men's perfumes under R300 in South Africa (target: "best men's perfume under R300") [best-mens-perfumes-under-r300-south-africa]
 - [ ] Best women's perfumes under R300 in South Africa (target: "affordable women's perfume South Africa")
 - [ ] Valentine's Day perfume gifts 2027 (target: "Valentine's perfume gift South Africa")
 - [ ] Inspired by Carolina Herrera Good Girl: notes, price and who it suits (target: "Good Girl dupe South Africa")
