@@ -6,8 +6,6 @@ const testimonials = [
   { name: "Blake", text: "I recently tried Scent Studio, and I'm genuinely impressed. Their perfumes are unique, long-lasting, and have a quality that stands out from the rest. Each scent feels carefully crafted and truly unforgettable.", perfume: "Creed Aventus" },
   { name: "Kealen", text: "My experience with Scent Studio was amazing. The quality of their products and attention to detail are next level. Definitely my go-to spot for unique, long-lasting scents.", perfume: "Dior Sauvage" },
   { name: "Leila", text: "Scent Studio has created a beautiful experience for me. Their scents not only smell phenomenal, but last incredibly long. I get countless compliments and questions about what scent I'm wearing.", perfume: "Good Girl" },
-  { name: "Thandi M.", text: "Absolutely divine! I get compliments every single time I wear it. Scent Studio has the best collection.", perfume: "Chanel No.5" },
-  { name: "Michael R.", text: "Beast mode. The projection is insane and it just works. My new signature scent.", perfume: "Paco Rabanne Invictus" },
 ];
 
 const TestimonialsSection = () => {
@@ -21,7 +19,7 @@ const TestimonialsSection = () => {
         </div>
 
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
             {testimonials.map((t) => (
               <div
                 key={t.name}
