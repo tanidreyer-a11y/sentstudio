@@ -206,6 +206,46 @@ export const PERFUME_PROFILES: Record<string, PerfumeProfile> = {
     description:
       "A 1980s classic: sharp lavender and citrus over spicy, mossy woods. Bold and nostalgic, best in small doses.",
   },
+  "be-delicious": {
+    notes: { top: ["Grapefruit", "Cucumber", "Magnolia"], middle: ["Green Apple", "Tuberose", "Rose", "Violet"], base: ["White Woods", "Amber"] },
+    description:
+      "Crisp green apple and grapefruit over soft white florals. Juicy, clean and cheerful, an easy daytime scent for work and weekends.",
+  },
+  "hypnotic-poison": {
+    notes: { top: ["Bitter Almond", "Coconut", "Apricot", "Plum"], middle: ["Jasmine", "Tuberose", "Lily of the Valley", "Rose"], base: ["Vanilla", "Sandalwood", "Musk"] },
+    description:
+      "Creamy almond and vanilla wrapped around white flowers. Warm, sweet and a little mysterious, best saved for evenings and cooler weather.",
+  },
+  "love-story": {
+    notes: { top: ["Neroli", "Orange Blossom"], middle: ["Jasmine", "Stephanotis"], base: ["Cedar", "White Musk"] },
+    description:
+      "A clean bouquet of orange blossom and jasmine over soft cedar and musk. Light, romantic and gentle enough for every day.",
+  },
+  "my-way": {
+    notes: { top: ["Bergamot", "Orange Blossom"], middle: ["Tuberose", "Jasmine"], base: ["Vanilla", "White Musk", "Cedar"] },
+    description:
+      "Bright orange blossom and creamy tuberose resting on vanilla and soft woods. Radiant and feminine, a good pick for dinners and special occasions.",
+  },
+  happy: {
+    notes: { top: ["Grapefruit", "Mandarin", "Bergamot"], middle: ["Orchid", "Floral Notes"], base: ["Mimosa", "Woods"] },
+    description:
+      "Sparkling citrus over light florals. Fresh, upbeat and uncomplicated, made for warm days and the morning commute.",
+  },
+  "issey-l-eau-d": {
+    notes: { top: ["Lotus", "Rose"], middle: ["Lily", "Freesia"], base: ["Woody Musk"] },
+    description:
+      "A watery floral built on lotus and lily. Clean, airy and calm, an easy choice when you want something soft and fresh.",
+  },
+  "tommy-girl": {
+    notes: { top: ["Blackcurrant", "Mandarin", "Apple Blossom"], middle: ["Honeysuckle", "Lily", "Violet", "Rose"], base: ["Magnolia", "Sandalwood", "Cedar"] },
+    description:
+      "Bright citrus and blackcurrant over a light floral heart. Fresh, youthful and casual, a 90s favourite for everyday wear.",
+  },
+  pleasures: {
+    notes: { top: ["White Lily", "Violet Leaves"], middle: ["White Peony", "Pink Rose", "Jasmine", "Lilac"], base: ["Sandalwood", "Patchouli"] },
+    description:
+      "A soft garden of lily, peony and rose with a gentle woody base. Fresh, floral and easygoing, one for spring days and the office.",
+  },
 };
 
 export const getProfile = (id: string): PerfumeProfile | undefined => PERFUME_PROFILES[id];
