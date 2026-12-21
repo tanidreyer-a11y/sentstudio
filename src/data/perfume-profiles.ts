@@ -246,6 +246,46 @@ export const PERFUME_PROFILES: Record<string, PerfumeProfile> = {
     description:
       "A soft garden of lily, peony and rose with a gentle woody base. Fresh, floral and easygoing, one for spring days and the office.",
   },
+  "vanille-fatale": {
+    notes: { top: ["Coriander", "Saffron"], middle: ["Coffee", "Frangipani", "Roasted Barley"], base: ["Madagascar Vanilla", "Tobacco", "Suede", "Mahogany"] },
+    description:
+      "Dark, boozy vanilla with coffee and a hint of suede and tobacco. Rich and sweet without being sugary, it suits cool evenings and dinners for two.",
+  },
+  "bitter-peach": {
+    notes: { top: ["Peach", "Blood Orange", "Cardamom"], middle: ["Heliotrope", "Rum", "Cognac", "Jasmine"], base: ["Sandalwood", "Vanilla", "Tonka Bean", "Patchouli"] },
+    description:
+      "Juicy peach and blood orange over a warm, boozy heart of rum and cognac. Fruity, sweet and a little spicy, it is a confident choice for date nights.",
+  },
+  "eros-pour-femme": {
+    notes: { top: ["Lemon", "Bergamot", "Pomegranate"], middle: ["Jasmine", "Peony", "Lemon Blossom"], base: ["Sandalwood", "Musk", "Ambroxan"] },
+    description:
+      "Bright citrus and pomegranate over white florals, settling into soft musk and sandalwood. Fresh, feminine and polished, an easy pick for the office or lunch.",
+  },
+  "sauvage-elixir": {
+    notes: { top: ["Grapefruit", "Cinnamon", "Nutmeg", "Cardamom"], middle: ["Lavender"], base: ["Sandalwood", "Patchouli", "Vetiver", "Amber Wood"] },
+    description:
+      "A warmer, spicier take on the fresh Sauvage style: grapefruit and spice over a lavender heart and a deep woody base. Made for evenings and cooler weather.",
+  },
+  "one-million-elixir": {
+    notes: { top: ["Apple", "Davana"], middle: ["Damask Rose", "Osmanthus", "Cedar"], base: ["Vanilla", "Tonka Bean", "Patchouli"] },
+    description:
+      "Sweet apple and rose over a creamy vanilla and tonka base. Rich, warm and noticeable, one for nights out and special dinners.",
+  },
+  "black-xs": {
+    notes: { top: ["Lemon", "Kalamansi"], middle: ["Cinnamon", "Praline", "Cardamom"], base: ["Black Amber", "Patchouli", "Ebony Wood"] },
+    description:
+      "Zesty lemon on top of cinnamon and sweet praline, resting on amber and patchouli. Playful, warm and a little edgy, a good pick for a night out.",
+  },
+  "y-man": {
+    notes: { top: ["Bergamot", "Ginger", "Apple"], middle: ["Sage", "Geranium"], base: ["Vetiver", "Olibanum", "Woods"] },
+    description:
+      "Crisp apple and ginger over sage and geranium, with a clean woody base. Fresh, modern and easy to wear from the office to dinner.",
+  },
+  "212-vip-man": {
+    notes: { top: ["Lime", "Mint"], middle: ["Ginger", "Vodka Accord"], base: ["Kingwood", "Tonka Bean"] },
+    description:
+      "Cool lime and mint with a spicy ginger heart and a sweet tonka base. Fresh, social and upbeat, built for parties and weekends out.",
+  },
 };
 
 export const getProfile = (id: string): PerfumeProfile | undefined => PERFUME_PROFILES[id];
