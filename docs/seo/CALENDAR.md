@@ -8,7 +8,7 @@ The agent takes the first `[ ]` line. Edit freely: reorder, add, delete.
 - [x] Inspired by Creed Aventus: how our oil version compares on price and scent (target: "Creed Aventus dupe South Africa") [inspired-by-creed-aventus-south-africa]
 - [x] Best men's perfumes under R300 in South Africa (target: "best men's perfume under R300") [best-mens-perfumes-under-r300-south-africa]
 - [x] Best women's perfumes under R300 in South Africa (target: "affordable women's perfume South Africa") [best-womens-perfumes-under-r300-south-africa]
-- [ ] Valentine's Day perfume gifts 2027 (target: "Valentine's perfume gift South Africa")
+- [x] Valentine's Day perfume gifts 2027 (target: "Valentine's perfume gift South Africa") [valentines-perfume-gifts-south-africa-2027]
 - [ ] Inspired by Carolina Herrera Good Girl: notes, price and who it suits (target: "Good Girl dupe South Africa")
 - [ ] Oil-based perfume vs eau de parfum vs eau de toilette, explained (target: "oil based perfume vs EDP")
 - [ ] Office-friendly perfumes that won't overwhelm a room (target: "office perfume South Africa")
