@@ -1,3 +1,4 @@
+import { STORES } from "@/data/stores";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import { DISCLAIMER } from "@/lib/seo";
@@ -67,9 +68,14 @@ const SiteFooter = () => {
           <div>
             <h4 className="font-sans text-xs tracking-[0.3em] uppercase text-foreground mb-6">Contact</h4>
             <div className="font-body text-base text-muted-foreground space-y-2">
-              <p>Flora Shopping Centre</p>
-              <p>Corner Ontdekkers &amp; Conrad St</p>
-              <p>Florida North, Roodepoort, 1709</p>
+              {STORES.map((store) => (
+                <div key={store.id} className="pb-2">
+                  <p className="text-foreground">{store.name}</p>
+                  {store.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              ))}
               <a href="mailto:scentstudio.fragrance@gmail.com" className="block mt-4 text-sm hover:text-primary transition-colors">scentstudio.fragrance@gmail.com</a>
               <a
                 href="https://wa.me/27761328213"

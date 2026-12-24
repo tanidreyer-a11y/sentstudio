@@ -131,7 +131,7 @@ const productLine = (p) =>
   `- [Inspired by ${designerName(p)}](${SITE_URL}/perfume/${p.id}): ${["30ml", "50ml", "100ml"].filter((k) => p.prices[k]).map((k) => `${k} R${p.prices[k]}`).join(", ")}`;
 const llms = `# Scent Studio
 
-> Oil-based, alcohol-free perfumes inspired by well-known designer fragrances, made affordable for South Africa. Store at Flora Shopping Centre, Roodepoort (Johannesburg). Orders on WhatsApp 076 132 8213; nationwide delivery by Aramex (R99) or PostNet (R109). Prices from R120 for 30ml.
+> Oil-based, alcohol-free perfumes inspired by well-known designer fragrances, made affordable for South Africa. Stores at Flora Shopping Centre (Florida North) and Riverview Shopping Centre (Shop 1, corner Krugerrand and Florin Road, Wilgeheuwel), Roodepoort, Johannesburg. Orders on WhatsApp 076 132 8213; nationwide delivery by Aramex (R99) or PostNet (R109). Prices from R120 for 30ml.
 
 ${DISCLAIMER}
 

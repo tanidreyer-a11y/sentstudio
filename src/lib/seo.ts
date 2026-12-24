@@ -79,13 +79,13 @@ export const STATIC_PAGES: PageMeta[] = [
   {
     path: "/about",
     title: "About Scent Studio | Oil-Based Perfume Boutique, Roodepoort",
-    description: "Scent Studio is an oil-based perfume boutique at Flora Shopping Centre, Roodepoort, making designer-inspired fragrances affordable.",
+    description: "Scent Studio is an oil-based perfume boutique with stores at Flora Centre and Riverview Shopping Centre, Roodepoort, making designer-inspired fragrances affordable.",
     heading: "About Scent Studio",
   },
   {
     path: "/contact",
-    title: "Visit Us: Perfume Shop at Flora Centre, Roodepoort | Scent Studio",
-    description: "Find Scent Studio at Flora Shopping Centre, Roodepoort, or order on WhatsApp on 076 132 8213 for nationwide delivery.",
+    title: "Perfume Shops in Roodepoort: Flora Centre & Riverview | Scent Studio",
+    description: "Find Scent Studio at Flora Shopping Centre and Riverview Shopping Centre, Roodepoort, or order on WhatsApp on 076 132 8213 for nationwide delivery.",
     heading: "Visit Scent Studio",
   },
 ];
@@ -167,7 +167,7 @@ export function perfumeFaq(p: Perfume) {
     },
     {
       q: `How do I order?`,
-      a: `Message Scent Studio on WhatsApp (${WHATSAPP_DISPLAY}) or visit us at Flora Shopping Centre, Roodepoort. We deliver nationwide by Aramex (R${DELIVERY_FEES.aramex}) or PostNet (R${DELIVERY_FEES.postnet}).`,
+      a: `Message Scent Studio on WhatsApp (${WHATSAPP_DISPLAY}) or visit us at Flora Shopping Centre or Riverview Shopping Centre, Roodepoort. We deliver nationwide by Aramex (R${DELIVERY_FEES.aramex}) or PostNet (R${DELIVERY_FEES.postnet}).`,
     },
   ];
 }
