@@ -286,6 +286,46 @@ export const PERFUME_PROFILES: Record<string, PerfumeProfile> = {
     description:
       "Cool lime and mint with a spicy ginger heart and a sweet tonka base. Fresh, social and upbeat, built for parties and weekends out.",
   },
+  beautiful: {
+    notes: { top: ["Rose", "Mandarin", "Lily"], middle: ["Orange Flower", "Muguet", "Jasmine", "Ylang-Ylang"], base: ["Sandalwood", "Vetiver", "Amber"] },
+    description:
+      "A full white-floral bouquet of rose, lily and lily of the valley over soft sandalwood. Classic, feminine and polished, a good fit for weddings and special lunches.",
+  },
+  "dylan-purple": {
+    notes: { top: ["Pear", "Bergamot", "Bitter Orange"], middle: ["Freesia", "Rose"], base: ["Cedarwood", "Musk"] },
+    description:
+      "Juicy pear and bright citrus over purple freesia, settling into creamy woods and musk. Fruity and modern, easy to wear from the office to a night out.",
+  },
+  "spice-bomb": {
+    notes: { top: ["Pink Pepper", "Bergamot", "Grapefruit"], middle: ["Cinnamon", "Saffron"], base: ["Tobacco", "Leather", "Vetiver"] },
+    description:
+      "Peppery citrus into warm cinnamon and saffron, finished with tobacco and leather. Spicy and confident, best for cooler evenings and nights out.",
+  },
+  "scandal-for-men": {
+    notes: { top: ["Clary Sage", "Mandarin"], middle: ["Caramel", "Tonka Bean"], base: ["Vetiver"] },
+    description:
+      "Herbal clary sage over sweet caramel and tonka, grounded by vetiver. Warm, a little gourmand and made to be noticed on a night out.",
+  },
+  kouros: {
+    notes: { top: ["Coriander", "Bergamot", "Artemisia"], middle: ["Clove", "Patchouli", "Jasmine"], base: ["Leather", "Oakmoss", "Vanilla"] },
+    description:
+      "A bold, old-school fougere of herbs, clove and leather over mossy woods. Classic and distinctive, for men who like a scent with a past.",
+  },
+  coco: {
+    notes: { top: ["Mandarin"], middle: ["Jasmine", "Ylang-Ylang", "Orange Blossom"], base: ["Patchouli", "Tonka Bean", "Benzoin"] },
+    description:
+      "Bright mandarin over rich jasmine and orange blossom, resting on warm patchouli and benzoin. Elegant, ambery and glamorous, made for evenings out.",
+  },
+  "red-door": {
+    notes: { top: ["Lily of the Valley", "Freesia", "Violet"], middle: ["Rose", "Orange Flower", "Jasmine", "Ylang-Ylang"], base: ["Honey", "Oakmoss", "Sandalwood"] },
+    description:
+      "A lush floral of rose, jasmine and orange flower with a honeyed, mossy base. Classic and feminine, a fit for dressed-up occasions.",
+  },
+  "white-linen": {
+    notes: { top: ["Damask Rose", "Jasmine", "Muguet"], middle: ["Violet", "Orris"], base: ["Vetiver", "Moss", "Amber"] },
+    description:
+      "Soft, powdery florals over a clean mossy base. Light, crisp and tidy, an easy daytime scent for work and weekends.",
+  },
 };
 
 export const getProfile = (id: string): PerfumeProfile | undefined => PERFUME_PROFILES[id];

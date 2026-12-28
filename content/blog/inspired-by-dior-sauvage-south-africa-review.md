@@ -1,77 +1,61 @@
 ---
 title: "Inspired by Dior Sauvage — Our South African Dupe Reviewed"
-excerpt: "Dior Sauvage costs over R3,000 in South Africa. Our oil-based \"Inspired by\" version starts at R120 — and outlasts the original in Joburg heat. Honest review inside."
+excerpt: "Our oil-based \"Inspired by\" Dior Sauvage starts at R120 for 30ml. Here is what the original smells like, what ours costs and who it suits."
 metaTitle: "Inspired by Dior Sauvage SA Review — Scent Studio"
-metaDescription: "A genuine South African review of the Scent Studio Inspired by Dior Sauvage — notes, longevity, price comparison and why it beats the original in SA heat."
+metaDescription: "Our Inspired by Dior Sauvage explained: the notes of the original, our prices from R120, how an oil-based version differs and who it suits in South Africa."
 keywords: ["inspired by Dior Sauvage South Africa","Dior Sauvage dupe","designer fragrance dupes South Africa","oil based perfume South Africa"]
 publishedAt: "2026-05-18"
-updatedAt: "2026-11-18"
+updatedAt: "2026-12-28"
 readingTime: "5 min read"
 author: "Scent Studio"
 ---
 
-Dior Sauvage is, without exaggeration, the most-worn male fragrance in South Africa. Walk into any restaurant in Sandton or any wedding in Pretoria, and you will smell it — that unmistakable spicy-fresh-woody trail. There's a reason it's been a global bestseller since 2015.
+Dior Sauvage is one of the best-known men's fragrances in South Africa: fresh, peppery and easy to like. Our oil-based **Inspired by Dior Sauvage** is our own blend, inspired by the designer scent. It is not the original, and we are not affiliated with Dior. It starts at R120 for 30ml.
 
-There's also a reason this post exists: a 100ml bottle of the original costs **R3,000+** in South Africa. For a scent worn by what feels like every second man in the country, that's a lot to pay for an everyday signature. So at Scent Studio in Roodepoort, we built our oil-based **Inspired by Dior Sauvage** to capture exactly the same character — without the four-figure receipt.
-
-This is our honest review of what we made, what it smells like, and how it actually performs on South African skin.
+This is a plain guide to what the original smells like, what ours costs and who it suits.
 
 ## What Dior Sauvage actually smells like
 
-The original is a masterclass in modern masculine fragrance design. Three things define it:
+Dior describes the Eau de Toilette as [a citrus opening anchored by ambroxan, elemi and woods](https://www.dior.com/en_int/beauty/products/sauvage-eau-de-toilette-F068522009.html), with Calabrian bergamot that has a touch of pepper. Third-party note lists add lavender, Sichuan pepper and geranium in the heart, and cedar and labdanum at the base. The exact list differs by concentration and by retailer.
 
-- **The opening:** sharp, bergamot-citrus brightness with a peppery edge
-- **The heart:** a clean, almost mineral lavender-amber that became its signature
-- **The dry-down:** the famous ambroxan — that warm, slightly salty, "expensive-skin" smell that defines half the fragrances released in the last decade
+In plain words:
 
-It's confident, modern, polished. It works in a boardroom, on a date, at a wedding.
+- **The opening:** bright bergamot with a peppery edge
+- **The heart:** lavender, pepper and geranium
+- **The dry-down:** a warm, smooth ambroxan and woods base
 
-## How our Inspired by Dior Sauvage compares
+It is clean and modern, which is why it suits an office, a date or a wedding.
 
-We rebuilt the same scent architecture in a 20%+ oil-based formula. Here's the honest comparison:
+## How our Inspired by Dior Sauvage differs
 
-### Opening
-The original hits with bright, almost effervescent bergamot. Our version is *very* close — slightly softer in the first ten seconds because oil-based perfumes don't throw the same alcoholic burst. Within a minute, you can't tell them apart.
+Our version is oil-based and alcohol-free. That changes how it behaves:
 
-### Heart
-This is where our oil base actually performs *better*. The lavender-amber heart is what people remember about Sauvage, and oil holds these notes far longer than the original alcohol formula. By hour three, the original has faded noticeably. Ours hasn't moved.
+- **Closer to the skin.** There is no alcohol burst at the start, so the opening is softer and the scent sits nearer to you than a spray does.
+- **Gentler for many people.** Without alcohol, it can feel kinder on dry or sensitive skin.
+- **Applied by dab.** A little goes a long way, so start with one or two touches.
 
-### Dry-down
-Both finish on that warm ambroxan-amber base. Skin-close, magnetic, the kind of dry-down that gets compliments at close range. Ours sits slightly closer to the skin than the original's projection — which is actually what most South African wearers prefer in a country where office aircon and taxi rides exist.
+We have not run lab tests, so we do not publish longevity hours. The best way to judge is to wear it: try it in store and see how it feels on your own skin through the day.
 
-## Longevity: 8–12 hours vs 4–6 hours
+## What does it cost?
 
-Here's the headline result every customer asks about.
+| Size | Scent Studio price |
+|---|---|
+| 30ml | R120 |
+| 50ml | R170 |
+| 100ml | R290 |
 
-In real-world South African wear — Joburg summer, Cape Town spring, Durban humidity — our **Inspired by Dior Sauvage** consistently lasts **8 to 12 hours** on most skin types. The original Dior Sauvage in the same conditions typically gives 4 to 6 hours before requiring a touch-up.
+We could not confirm a current South African shelf price for the original today, so we do not quote one. Check the price at a retailer you trust and compare it with ours.
 
-The reason isn't mysterious. Oil formulas don't flash off in heat. The science is on our side.
+## Common mistakes when buying an inspired-by perfume in SA
 
-## The price comparison
-
-| | Original Dior Sauvage | Scent Studio Inspired By |
-|---|---|---|
-| 30ml | n/a | **R120** |
-| 50ml | ~R2,400 | **R170** |
-| 100ml | **R3,200+** | **R290** |
-| Longevity in SA | 4–6 hrs | **8–12 hrs** |
-| Format | Alcohol EDP | **Oil-based** |
-
-You're looking at roughly a **90% saving** for a longer-lasting scent in the same fragrance family.
-
-## Common mistakes when buying a Sauvage dupe in SA
-
-- **Buying from supermarket "dupe" brands.** Most are 5% fragrance oil or less. Ours is 20%+.
-- **Trusting alcohol-based knockoffs.** They share Sauvage's biggest weakness — they fade fast.
-- **Assuming all dupes smell the same.** Quality varies enormously. Always ask for a sample first.
-- **Buying online from unknown sellers** with no physical store or return policy.
+- **Buying from sellers with no shop or contact.** Choose a seller you can visit or message.
+- **Assuming all inspired-by perfumes smell alike.** Quality varies, so try before you buy.
+- **Expecting an exact match.** An inspired-by scent shares the character of the original, not the identical formula.
 
 ## Who should buy this
 
-Honestly? Anyone who already loves Dior Sauvage but is tired of paying R3,000 to refill it. Anyone who wants to *try* Sauvage's character without committing to a designer bottle. Anyone who wants the same scent to last longer in South African weather.
+Anyone who likes the fresh, peppery, woody style of Sauvage and wants a lower-cost, alcohol-free way to wear it. If you want to see our full range of fresh scents, read our [best men's perfumes under R300](/blog/best-mens-perfumes-under-r300-south-africa).
 
-It's our most-reordered men's perfume for a reason.
+## Try it in store or order on WhatsApp
 
-## Discover the Scent Studio Collection
-
-Try **Inspired by Dior Sauvage** from R120 at [scentstudiosa.co.za](https://scentstudiosa.co.za), or visit us at **Flora Centre, Roodepoort** — spray it on, walk through the centre, and tell us if you can hear the difference between this and the R3,000 bottle on the Edgars counter. Most people can't.
+Try [Inspired by Dior Sauvage](/perfume/sauvage) from R120, or visit us at Flora Shopping Centre or Riverview Shopping Centre in Roodepoort. You can also [order on WhatsApp](https://wa.me/27761328213), and we deliver nationwide by Aramex (R99) or PostNet (R109).
