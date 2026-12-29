@@ -11,7 +11,6 @@ import NewsletterSection from "@/components/NewsletterSection";
 import DiscountCaptureSection from "@/components/DiscountCaptureSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import SiteFooter from "@/components/SiteFooter";
-import LiveTrafficSignal from "@/components/LiveTrafficSignal";
 import JournalPreview from "@/components/JournalPreview";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -126,10 +125,6 @@ const Index = () => {
             </Link>
           </div>
 
-          {/* Live Traffic */}
-          <div className="mt-8 text-center md:mt-12">
-            <LiveTrafficSignal />
-          </div>
         </div>
       </section>
 
