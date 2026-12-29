@@ -10,6 +10,8 @@ import type { BlogPost } from "@/lib/blog-format";
 
 export const SITE_URL = "https://www.scentstudiosa.co.za";
 export const SITE_NAME = "Scent Studio";
+/** Square brand logo at a fixed URL (public/logo.png), for structured data. */
+export const LOGO_URL = `${SITE_URL}/logo.png`;
 
 export const DISCLAIMER =
   "Scent Studio fragrances are our own oil-based compositions inspired by the scent profiles of well-known designer perfumes. We are not affiliated with, endorsed by, or associated with any of the brands mentioned. Brand names are used for descriptive comparison only.";
@@ -172,6 +174,48 @@ export function perfumeFaq(p: Perfume) {
   ];
 }
 
+const ORG_ID = `${SITE_URL}/#organization`;
+
+/** Nationwide courier options, as listed on the cart page and in llms.txt. */
+const SHIPPING_DETAILS = [
+  ["Aramex", DELIVERY_FEES.aramex],
+  ["PostNet", DELIVERY_FEES.postnet],
+].map(([name, fee]) => ({
+  "@type": "OfferShippingDetails",
+  name: `${name} delivery`,
+  shippingRate: { "@type": "MonetaryAmount", value: fee, currency: "ZAR" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "ZA" },
+}));
+
+/** Who runs the site, on every page: the brand, its logo, both stores and its profiles. */
+export function siteJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: { "@type": "ImageObject", url: LOGO_URL, width: 1024, height: 1024 },
+      email: "scentstudio.fragrance@gmail.com",
+      telephone: "+27-76-132-8213",
+      description:
+        "Oil-based, alcohol-free perfumes inspired by well-known designer fragrances, from R120, with stores at Flora Shopping Centre and Riverview Shopping Centre in Roodepoort, Johannesburg.",
+      contactPoint: { "@type": "ContactPoint", telephone: "+27-76-132-8213", contactType: "sales", areaServed: "ZA", availableLanguage: "en" },
+      sameAs: ["https://instagram.com/scentstudio_floracentre"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      inLanguage: "en-ZA",
+      publisher: { "@id": ORG_ID },
+    },
+  ];
+}
+
 const faqPage = (faq: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -179,7 +223,6 @@ const faqPage = (faq: { q: string; a: string }[]) => ({
 });
 
 export function perfumeJsonLd(p: Perfume, imageUrl?: string) {
-  const prices = Object.values(p.prices).filter((v): v is number => typeof v === "number");
   const url = `${SITE_URL}/perfume/${p.id}`;
   const designer = designerName(p);
   return [
@@ -192,15 +235,20 @@ export function perfumeJsonLd(p: Perfume, imageUrl?: string) {
       brand: { "@type": "Brand", name: SITE_NAME },
       url,
       ...(imageUrl ? { image: imageUrl } : {}),
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "ZAR",
-        lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices),
-        offerCount: prices.length,
-        availability: "https://schema.org/InStock",
-        url,
-      },
+      // One Offer per size (rather than an AggregateOffer) so each can carry shipping details.
+      offers: (["30ml", "50ml", "100ml"] as const)
+        .filter((s) => typeof p.prices[s] === "number")
+        .map((s) => ({
+          "@type": "Offer",
+          name: s,
+          price: p.prices[s],
+          priceCurrency: "ZAR",
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          url,
+          seller: { "@id": ORG_ID },
+          shippingDetails: SHIPPING_DETAILS,
+        })),
     },
     {
       "@context": "https://schema.org",
@@ -235,7 +283,7 @@ export function blogJsonLd(post: BlogPost, imageUrl?: string) {
       datePublished: post.publishedAt,
       dateModified: post.updatedAt ?? post.publishedAt,
       author: { "@type": "Organization", name: post.author, url: SITE_URL },
-      publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.png` } },
+      publisher: { "@id": ORG_ID },
       mainEntityOfPage: url,
       ...(imageUrl ? { image: imageUrl } : {}),
       ...(post.keywords.length ? { keywords: post.keywords.join(", ") } : {}),
