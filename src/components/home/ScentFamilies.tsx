@@ -1,41 +1,35 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { perfumes } from "@/data/perfumes";
-import { familyLabel, getScentFamily, type ScentFamily } from "@/lib/perfume-images";
+import { categoryLabel, getCategory, shopCategories, type ShopCategory } from "@/lib/perfume-images";
 import RiseTitle from "@/components/motion/RiseTitle";
 import { cn } from "@/lib/utils";
 import citrus from "@/assets/editorial/citrus-dark.webp";
 import citrusLight from "@/assets/editorial/citrus-light.webp";
 import rose from "@/assets/editorial/red-rose.webp";
 import roseCap from "@/assets/editorial/rose-gold-cap.webp";
-import pear from "@/assets/editorial/pear-coffee.webp";
 import marble from "@/assets/editorial/marble-flatlay.webp";
 import shelf from "@/assets/editorial/bookshelf.webp";
 import flatlay from "@/assets/editorial/black-flatlay.webp";
-import car from "@/assets/editorial/car-bonnet.webp";
-import ivory from "@/assets/editorial/ivory-driftwood.webp";
-import desk from "@/assets/editorial/desk.webp";
 import watch from "@/assets/editorial/hand-gold-watch.webp";
 
-const pair: Record<ScentFamily, [string, string]> = {
-  gourmand: [pear, marble], woody: [shelf, flatlay], floral: [rose, roseCap], citrus: [citrus, citrusLight],
-  spiced: [car, flatlay], fresh: [citrusLight, desk], aquatic: [ivory, watch],
+const pair: Record<ShopCategory, [string, string]> = {
+  luxury: [watch, marble], musky: [flatlay, shelf], fresh: [citrus, citrusLight], sweet: [rose, roseCap],
 };
-const order: ScentFamily[] = ["gourmand", "woody", "floral", "citrus", "spiced", "fresh", "aquatic"];
 
 /** Two frames and a list between them. Point at a word and both photos change to suit it. */
 const ScentFamilies = () => {
   const counts = useMemo(() => {
-    const c: Partial<Record<ScentFamily, { men: number; women: number }>> = {};
+    const c: Partial<Record<ShopCategory, { men: number; women: number }>> = {};
     perfumes.forEach((p) => {
-      const f = getScentFamily(p);
+      const f = getCategory(p);
       (c[f] ??= { men: 0, women: 0 })[p.gender] += 1;
     });
     return c;
   }, []);
-  const families = order.filter((f) => counts[f]);
-  const home: ScentFamily = families.includes("woody") ? "woody" : families[0];
-  const [active, setActive] = useState<ScentFamily>(home);
+  const families = shopCategories.filter((f) => counts[f]);
+  const home: ShopCategory = "luxury";
+  const [active, setActive] = useState<ShopCategory>(home);
   const n = counts[active] ?? { men: 0, women: 0 };
 
   const Frame = ({ side }: { side: 0 | 1 }) => (
@@ -59,12 +53,12 @@ const ScentFamilies = () => {
             return (
               <li key={f}>
                 <Link
-                  to={`/catalog/${c.women > c.men ? "women" : "men"}?family=${f}`}
+                  to={`/catalog/${c.women > c.men ? "women" : "men"}?category=${f}`}
                   onMouseEnter={() => setActive(f)}
                   onFocus={() => setActive(f)}
                   className={cn("inline-block px-4 py-1 font-display text-[clamp(2.4rem,4.2vw,3.9rem)] leading-[1.12] transition-colors duration-200", active === f ? "italic text-gold-light" : "text-foreground/45")}
                 >
-                  {familyLabel[f]}
+                  {categoryLabel[f]}
                 </Link>
               </li>
             );
@@ -72,7 +66,7 @@ const ScentFamilies = () => {
         </ul>
         {Frame({ side: 1 })}
       </div>
-      <p className="mt-10 text-center text-sm text-muted-foreground" aria-live="polite">{familyLabel[active]}: {n.men} for him, {n.women} for her</p>
+      <p className="mt-10 text-center text-sm text-muted-foreground" aria-live="polite">{categoryLabel[active]}: {n.men} for him, {n.women} for her</p>
     </section>
   );
 };

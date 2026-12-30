@@ -2,11 +2,11 @@ import type { CSSProperties } from "react";
 import type { Perfume } from "@/data/perfumes";
 import {
   BottleSize,
-  familyTint,
+  categoryTint,
   getBespokeImage,
   getBottle,
   getBottleSmall,
-  getScentFamily,
+  getCategory,
 } from "@/lib/perfume-images";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ type Props = {
 
 /**
  * One product picture, everywhere. A bespoke photo if it exists, otherwise the real bottle
- * on a studio set lit in the colour of its scent family, so no two families look alike.
+ * on a studio set lit in the colour of its category.
  */
 const ProductVisual = ({ perfume, size = "50ml", variant = "card", className, priority }: Props) => {
   const bespoke = getBespokeImage(perfume.id);
@@ -41,12 +41,12 @@ const ProductVisual = ({ perfume, size = "50ml", variant = "card", className, pr
     );
   }
 
-  const family = getScentFamily(perfume);
+  const category = getCategory(perfume);
   const src = variant === "hero" ? getBottle(perfume.gender, size) : getBottleSmall(perfume.gender, size);
   return (
     <div
       className={cn("studio-set relative flex h-full w-full items-end justify-center overflow-hidden", className)}
-      style={{ "--set-tint": familyTint[family] } as CSSProperties}
+      style={{ "--set-tint": categoryTint[category] } as CSSProperties}
     >
       <img
         src={src}

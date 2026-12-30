@@ -197,11 +197,30 @@
 }
 
 @layer components {
-  /* Loader: CSS only, so it always finishes even if a script stalls */
-  .loader { animation: loader-wipe 900ms var(--ease-in-out) 850ms forwards; }
-  .loader-line { transform-origin: left; animation: loader-line 800ms var(--ease-in-out) forwards; }
-  @keyframes loader-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes loader-wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+  /* Opening reveal: CSS only, so it always finishes even if a script stalls. Never blocks a tap. */
+  .logo-reveal { --in: 700ms; --out: 1050ms; }
+  .lr-panel { background: #0a0a0b; will-change: transform; }
+  .lr-panel-top { animation: lr-up 800ms var(--ease-in-out) var(--out) both; }
+  .lr-panel-bottom { animation: lr-down 800ms var(--ease-in-out) var(--out) both; }
+  .lr-part { transform-box: view-box; will-change: transform, opacity; }
+  .lr-top { animation: lr-top-in var(--in) var(--ease-out) both, lr-up 800ms var(--ease-in-out) var(--out) forwards; }
+  .lr-bottom { animation: lr-bottom-in var(--in) var(--ease-out) both, lr-down 800ms var(--ease-in-out) var(--out) forwards; }
+  .lr-scent { animation: lr-blur 620ms var(--ease-out) 260ms both, lr-left 800ms var(--ease-in-out) var(--out) forwards; }
+  .lr-studio { animation: lr-blur 620ms var(--ease-out) 320ms both, lr-right 800ms var(--ease-in-out) var(--out) forwards; }
+  @keyframes lr-top-in { from { transform: translate3d(0, -22vh, 0); opacity: 0; } }
+  @keyframes lr-bottom-in { from { transform: translate3d(0, 22vh, 0); opacity: 0; } }
+  @keyframes lr-blur { from { filter: blur(14px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
+  @keyframes lr-up { to { transform: translate3d(0, -101vh, 0); } }
+  @keyframes lr-down { to { transform: translate3d(0, 101vh, 0); } }
+  @keyframes lr-left { to { transform: translate3d(-100vw, 0, 0); } }
+  @keyframes lr-right { to { transform: translate3d(100vw, 0, 0); } }
+
+  /* Home hero: how much scroll the photo sequence takes. The floating button reads it too. */
+  :root { --hero-len: 400svh; }
+  @media (min-width: 768px) { :root { --hero-len: 480svh; } }
+  @media (prefers-reduced-motion: reduce) { :root { --hero-len: 100svh; } }
+  .hero-layer { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; will-change: transform, opacity; }
+  .hero-caps { font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.22; font-size: clamp(1.65rem, 3.3vw, 3.7rem); color: hsl(var(--gold)); }
 
   .ring-spin { animation: ring-spin 18s linear infinite; transform-origin: 50% 50%; }
   @keyframes ring-spin { to { transform: rotate(360deg); } }
@@ -220,7 +239,7 @@
   @keyframes story-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .loader { display: none; }
+    .logo-reveal { display: none; }
     .ring-spin, .bottle-float, .story-bar { animation: none; }
     .dust { display: none; }
   }

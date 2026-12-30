@@ -10,7 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import PerfumeCard from "@/components/PerfumeCard";
 import ProductStage from "@/components/ProductStage";
 import { getPerfumeById, perfumes } from "@/data/perfumes";
-import { familyLabel, getScentFamily } from "@/lib/perfume-images";
+import { categoryLabel, getCategory } from "@/lib/perfume-images";
 import { getPricingTier, tierLabel } from "@/lib/pricing-tiers";
 import { useCart } from "@/contexts/CartContext";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
@@ -54,11 +54,11 @@ const PerfumeDetailPage = () => {
   }
 
   const profile = getProfile(perfume.id);
-  const family = getScentFamily(perfume);
+  const category = getCategory(perfume);
   const tier = getPricingTier(perfume);
   const price = perfume.prices[selectedSize] || 0;
   const related = perfumes
-    .filter((p) => p.id !== perfume.id && p.gender === perfume.gender && getScentFamily(p) === family)
+    .filter((p) => p.id !== perfume.id && p.gender === perfume.gender && getCategory(p) === category)
     .slice(0, 4);
 
   const handleAddToCart = () => {
@@ -82,7 +82,7 @@ const PerfumeDetailPage = () => {
 
           <div className="lg:col-start-1 lg:row-start-1">
             <p className="pd-in flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span>{perfume.gender === "men" ? "For him" : "For her"}, {familyLabel[family].toLowerCase()}</span>
+              <span>{perfume.gender === "men" ? "For him" : "For her"}, {categoryLabel[category].toLowerCase()}</span>
               {tier !== "standard" && <span className="rounded-full border border-primary/40 px-3 py-0.5 text-gold-light">{tierLabel[tier]}</span>}
             </p>
             <p className="pd-in mt-6 text-sm text-muted-foreground">Inspired by</p>
@@ -169,9 +169,9 @@ const PerfumeDetailPage = () => {
           <section className="mt-28" aria-labelledby="related-title">
             <div className="mb-8 flex items-baseline justify-between border-b border-border pb-4">
               <h2 id="related-title" className="type-title text-foreground">
-                More {familyLabel[family].toLowerCase()} <span className="type-accent gold-text">{perfume.gender === "men" ? "for him" : "for her"}</span>
+                More {categoryLabel[category].toLowerCase()} <span className="type-accent gold-text">{perfume.gender === "men" ? "for him" : "for her"}</span>
               </h2>
-              <Link to={`/catalog/${perfume.gender}?family=${family}`} className="shrink-0 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">See all</Link>
+              <Link to={`/catalog/${perfume.gender}?category=${category}`} className="shrink-0 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">See all</Link>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 md:gap-x-6">
               {related.map((p) => (

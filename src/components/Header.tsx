@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Search, ShoppingBag } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
+import UrgencyBar from "@/components/UrgencyBar";
 import SearchDialog from "@/components/SearchDialog";
 import logoGold from "@/assets/logo-gold.webp";
 import { isMothersDayActive, MOTHERS_DAY_CODE } from "@/lib/promotions";
@@ -61,6 +62,7 @@ const Header = () => {
             <span className="font-semibold">{MOTHERS_DAY_CODE}</span>
           </div>
         )}
+        {!scrolled && !isOpen && !location.pathname.startsWith("/perfume/") && <UrgencyBar />}
         <nav
           aria-label="Main"
           className={cn(

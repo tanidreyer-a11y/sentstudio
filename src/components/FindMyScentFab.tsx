@@ -13,7 +13,7 @@ const FindMyScentFab = () => {
     if (pathname !== "/") return setShown(true);
     setShown(false);
     const mark = document.createElement("div");
-    mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:90vh;pointer-events:none";
+    mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:calc(var(--hero-len) - 10svh);pointer-events:none";
     document.body.prepend(mark);
     const io = new IntersectionObserver(([e]) => setShown(!e.isIntersecting));
     io.observe(mark);

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { getPerfumeById, type Perfume } from "@/data/perfumes";
 import { getProfile } from "@/data/perfume-profiles";
 import { useCart } from "@/contexts/CartContext";
-import { familyLabel, getScene, getScentFamily } from "@/lib/perfume-images";
+import { categoryLabel, getCategory, getScene } from "@/lib/perfume-images";
 import ProductVisual from "@/components/ProductVisual";
 import RiseTitle from "@/components/motion/RiseTitle";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ const LovedCard = ({ perfume, active }: { perfume: Perfume; active: boolean }) =
       <Link to={`/perfume/${perfume.id}`} className="block">
         <div className="mb-3 flex justify-between text-xs text-muted-foreground">
           <span>{perfume.gender === "men" ? "For him" : "For her"}</span>
-          <span>{familyLabel[getScentFamily(perfume)]}</span>
+          <span>{categoryLabel[getCategory(perfume)]}</span>
         </div>
         <div className="relative aspect-[1/1.08] overflow-hidden">
           <ProductVisual perfume={perfume} />

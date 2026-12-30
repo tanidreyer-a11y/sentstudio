@@ -93,6 +93,21 @@ export const familyLabel: Record<ScentFamily, string> = {
   fresh: "Fresh",
 };
 
+/** The four shop categories. */
+export type ShopCategory = "luxury" | "musky" | "fresh" | "sweet";
+export const shopCategories: ShopCategory[] = ["luxury", "musky", "fresh", "sweet"];
+export const categoryLabel: Record<ShopCategory, string> = { luxury: "Luxury", musky: "Musky", fresh: "Fresh", sweet: "Sweet" };
+export const categoryTint: Record<ShopCategory, string> = { luxury: "240 5% 42%", musky: "220 8% 36%", fresh: "200 22% 46%", sweet: "336 26% 42%" };
+
+/** No oil is tagged Musky in the data, so a Luxury oil whose real base notes hold musk is shown as Musky. */
+export const getCategory = (perfume: Pick<Perfume, "id" | "category">): ShopCategory => {
+  if (perfume.category === "Luxury") {
+    const base = getProfile(perfume.id)?.notes.base.join(" ") ?? "";
+    return perfume.id === "narciso-for-her" || /musk|ambergris|ambroxan/i.test(base) ? "musky" : "luxury";
+  }
+  return perfume.category.toLowerCase() as ShopCategory;
+};
+
 /** Kept for older callers: returns the bespoke photo if any, otherwise the product's bottle. */
 export const getPerfumeImage = (gender: Gender, _category?: string, id?: string): string =>
   (id && bespoke[id]) || bottles[gender]["50ml"];

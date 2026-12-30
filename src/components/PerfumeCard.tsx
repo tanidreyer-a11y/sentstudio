@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Perfume } from "@/data/perfumes";
 import { getPricingTier, tierLabel } from "@/lib/pricing-tiers";
-import { familyLabel, getScentFamily } from "@/lib/perfume-images";
+import { categoryLabel, getCategory } from "@/lib/perfume-images";
 import ProductVisual from "@/components/ProductVisual";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -19,7 +19,7 @@ type PerfumeCardProps = {
 const PerfumeCard = ({ perfume, cardClassName, priority }: PerfumeCardProps) => {
   const { addToCart } = useCart();
   const tier = getPricingTier(perfume);
-  const family = getScentFamily(perfume);
+  const category = getCategory(perfume);
   const defaultSize = perfume.prices["50ml"] != null ? "50ml" : perfume.prices["30ml"] != null ? "30ml" : "100ml";
   const defaultPrice = perfume.prices[defaultSize] || 0;
   const fromPrice = perfume.prices["30ml"] || perfume.prices["50ml"] || perfume.prices["100ml"];
@@ -48,7 +48,7 @@ const PerfumeCard = ({ perfume, cardClassName, priority }: PerfumeCardProps) => 
             <p className="text-[0.7rem] tracking-[0.08em] text-muted-foreground">Inspired by</p>
             <h3 className="truncate font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-gold-light">{perfume.name}</h3>
             <p className="mt-0.5 text-[0.78rem] text-muted-foreground">
-              {familyLabel[family]} · from <span className="text-primary">R{fromPrice}</span>
+              {categoryLabel[category]} · from <span className="text-primary">R{fromPrice}</span>
             </p>
           </div>
         </div>

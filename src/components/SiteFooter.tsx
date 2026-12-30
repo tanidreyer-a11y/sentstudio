@@ -101,7 +101,7 @@ const SiteFooter = () => {
         <p className="ft-word gold-text flex justify-center whitespace-nowrap font-display text-[18.5vw] leading-[0.8] tracking-[-0.03em]">
           <span>Scent</span>
           <span className="relative w-[17vw] shrink-0">
-            <img src={getBottle("men", "100ml")} alt="" loading="lazy" className="ft-bottle bottle-shadow absolute left-1/2 top-[-6vw] h-[32vw] w-auto max-w-none -translate-x-1/2" />
+            <img src={getBottle("men", "50ml")} alt="" loading="lazy" className="ft-bottle bottle-shadow absolute left-1/2 top-[-6vw] h-[32vw] w-auto max-w-none -translate-x-1/2" />
           </span>
           <span>Studio</span>
         </p>

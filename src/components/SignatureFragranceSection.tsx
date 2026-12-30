@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { perfumes } from "@/data/perfumes";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import { familyLabel, getScentFamily, type ScentFamily } from "@/lib/perfume-images";
+import { categoryLabel, getCategory, shopCategories, type ShopCategory } from "@/lib/perfume-images";
 
 type BottleSize = "30ml" | "50ml" | "100ml";
 
@@ -47,7 +47,7 @@ const packages: Array<{
 ];
 
 type GenderFilter = "all" | "men" | "women";
-type CategoryFilter = "all" | ScentFamily;
+type CategoryFilter = "all" | ShopCategory;
 
 const SignatureFragranceSection = () => {
   const [selectedSize, setSelectedSize] = useState<BottleSize>("50ml");
@@ -62,7 +62,7 @@ const SignatureFragranceSection = () => {
   const fragranceLibrary = useMemo(() => {
     let filtered = perfumes;
     if (genderFilter !== "all") filtered = filtered.filter((p) => p.gender === genderFilter);
-    if (categoryFilter !== "all") filtered = filtered.filter((p) => getScentFamily(p) === categoryFilter);
+    if (categoryFilter !== "all") filtered = filtered.filter((p) => getCategory(p) === categoryFilter);
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       filtered = filtered.filter(
@@ -127,7 +127,7 @@ const SignatureFragranceSection = () => {
 
   const categoryOptions: { value: CategoryFilter; label: string }[] = [
     { value: "all", label: "Any scent" },
-    ...(["woody", "gourmand", "floral", "citrus", "spiced", "fresh", "aquatic"] as ScentFamily[]).map((f) => ({ value: f, label: familyLabel[f] })),
+    ...shopCategories.map((c) => ({ value: c, label: categoryLabel[c] })),
   ];
 
   return (

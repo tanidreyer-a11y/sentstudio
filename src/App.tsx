@@ -33,7 +33,6 @@ import FindMyScentFab from "./components/FindMyScentFab";
 import ScrollToTop from "./components/ScrollToTop";
 import SmoothScroll from "./components/motion/SmoothScroll";
 import DiscountPopup from "./components/DiscountPopup";
-import UrgencyBar from "./components/UrgencyBar";
 
 const queryClient = new QueryClient();
 
@@ -50,7 +49,6 @@ const App = () => (
         <Router>
           <SmoothScroll />
           <ScrollToTop />
-          <UrgencyBar />
           <FindMyScentFab />
           <DiscountPopup />
           <Suspense fallback={null}>

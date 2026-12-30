@@ -22,7 +22,7 @@ const MatchMoment = () => {
       <div className="mm-panel absolute inset-0" style={{ background: "radial-gradient(62% 74% at 50% 50%, #4a4a52, #29292d 46%, #17171a 86%)" }}>
         <Dust />
         <div className="absolute inset-0 grid place-items-center">
-          <img src={getBottle("women", "100ml")} alt="" loading="lazy" className="mm-bottle bottle-shadow h-[62svh] w-auto rotate-[11deg] brightness-[0.62]" />
+          <img src={getBottle("women", "50ml")} alt="" loading="lazy" className="mm-bottle bottle-shadow h-[62svh] w-auto rotate-[11deg] brightness-[0.62]" />
         </div>
       </div>
       <div className="relative flex h-full flex-col items-center justify-center px-5 text-center">

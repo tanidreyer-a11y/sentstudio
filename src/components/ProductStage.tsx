@@ -1,5 +1,5 @@
 import type { Perfume } from "@/data/perfumes";
-import { getBespokeImage, getBottle, familyTint, getScentFamily, type BottleSize } from "@/lib/perfume-images";
+import { getBespokeImage, getBottle, categoryTint, getCategory, type BottleSize } from "@/lib/perfume-images";
 import { cn } from "@/lib/utils";
 
 const files = import.meta.glob("@/assets/ingredients/*.webp", { eager: true, import: "default" }) as Record<string, string>;
@@ -19,7 +19,7 @@ const ProductStage = ({ perfume, size, notes }: { perfume: Perfume; size: Bottle
   const bespoke = getBespokeImage(perfume.id);
   if (bespoke) return <img src={bespoke} alt={`Scent Studio oil inspired by ${perfume.name}`} {...{ fetchpriority: "high" }} className="h-full w-full object-cover" />;
   return (
-    <div className="studio-set relative h-full w-full overflow-hidden" style={{ "--set-tint": familyTint[getScentFamily(perfume)] } as React.CSSProperties}>
+    <div className="studio-set relative h-full w-full overflow-hidden" style={{ "--set-tint": categoryTint[getCategory(perfume)] } as React.CSSProperties}>
       <img
         key={size}
         src={getBottle(perfume.gender, size)}

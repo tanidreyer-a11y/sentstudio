@@ -53,7 +53,7 @@ const NewsletterSection = () => {
         <div className="relative flex h-[62svh] max-h-[640px] items-center justify-center">
           <div aria-hidden className="key-light absolute inset-0" />
           <Dust />
-          <img src={getBottle("women", "100ml")} alt="Scent Studio 100ml bottle with a gold cap" loading="lazy" className="nl-bottle bottle-shadow relative h-[90%] w-auto rotate-[14deg]" />
+          <img src={getBottle("women", "50ml")} alt="Scent Studio 50ml bottle with a gold cap" loading="lazy" className="nl-bottle bottle-shadow relative h-[90%] w-auto rotate-[14deg]" />
         </div>
       </div>
     </section>

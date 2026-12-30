@@ -39,7 +39,7 @@ const Spotlight = ({ id = "aventus" }: { id?: string }) => {
           <p className="text-[19vw] text-foreground md:text-[13vw]">Inspired by</p>
           <p className="sp-two gold-text text-[27vw] md:pl-[13vw] md:text-[18vw]">Aventus</p>
         </div>
-        <img src={getBottle("men", "100ml")} alt={`Scent Studio 100ml oil inspired by ${perfume.name}`} loading="lazy" className="sp-bottle bottle-shadow absolute right-[12vw] top-[34svh] h-[52svh] w-auto rotate-[13deg] md:right-[9vw] md:top-[12svh] md:h-[80svh]" />
+        <img src={getBottle("men", "50ml")} alt={`Scent Studio 50ml oil inspired by ${perfume.name}`} loading="lazy" className="sp-bottle bottle-shadow absolute right-[12vw] top-[34svh] h-[52svh] w-auto rotate-[13deg] md:right-[9vw] md:top-[12svh] md:h-[80svh]" />
       </div>
       <div className="sp-info relative mx-auto grid max-w-[1500px] gap-12 px-5 pb-24 md:grid-cols-[1fr_1fr_auto] md:items-end md:gap-16 md:px-10 md:pb-28">
         <div className="sp-left">
