@@ -16,14 +16,14 @@ import roseCap from "@/assets/editorial/rose-gold-cap.webp";
 import amberStone from "@/assets/editorial/amber-stone.webp";
 import flatlay from "@/assets/editorial/black-flatlay.webp";
 
-const frames = [
+const frames: Array<{ src: string; alt: string; pos?: string }> = [
   { src: handWatch, alt: "A man's hand with a gold watch holding a Scent Studio bottle" },
   { src: necklace, alt: "A woman with a gold chain holding a Scent Studio bottle" },
   { src: carBonnet, alt: "An amber Scent Studio oil on the bonnet of a black car" },
   { src: pearCoffee, alt: "Two Scent Studio bottles on marble with a pear and coffee beans" },
   { src: bracelet, alt: "A hand with a gold bracelet holding a gold-capped bottle in warm light" },
   { src: rose, alt: "A Scent Studio bottle beside a red rose in low light" },
-  { src: ivory, alt: "A clear Scent Studio oil set into a piece of driftwood" },
+  { src: ivory, alt: "A clear Scent Studio oil set into a piece of driftwood", pos: "100% 50%" },
   { src: citrus, alt: "A Scent Studio bottle lying with lemon, mint and vanilla pods" },
   { src: roseCap, alt: "Close-up of a rose gold knurled cap beside a rose petal" },
   { src: marble, alt: "A Scent Studio bottle on marble with coffee, jasmine and vanilla" },
@@ -80,10 +80,7 @@ const CurvedGallery = () => {
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
-      end: () => `+=${loop * 0.7}`,
-      pin: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
+      end: "bottom bottom",
       onRefresh: (self) => { measure(); bend(self.progress); },
       onUpdate: (self) => bend(self.progress),
     });
@@ -92,7 +89,8 @@ const CurvedGallery = () => {
   });
 
   return (
-    <section ref={root} className="relative flex h-[100svh] min-h-[640px] flex-col justify-between overflow-hidden bg-noir pb-[7svh] pt-[13svh]" aria-labelledby="gallery-title">
+    <section ref={root} className="relative h-[300svh] bg-noir motion-reduce:h-auto" aria-labelledby="gallery-title">
+      <div className="sticky top-0 flex h-[100svh] min-h-[560px] flex-col justify-between overflow-hidden pb-[7svh] pt-[13svh]">
       <div className="px-5 text-center">
         <RiseTitle id="gallery-title" parts={[{ text: "Worn every day," }, { text: "noticed every time", em: true, br: true }]} />
         <Link to="/catalog/men" className="btn-gold mt-7">Browse all 147 oils <ArrowRight size={16} aria-hidden /></Link>
@@ -100,11 +98,12 @@ const CurvedGallery = () => {
       <div className="[perspective:1500px] motion-reduce:overflow-x-auto" style={{ perspectiveOrigin: "50% 50%" }}>
         <div ref={track} className="flex w-max gap-3 [transform-style:preserve-3d] md:gap-4">
           {frames.map((f) => (
-            <figure key={f.src} className="cg-card aspect-[9/16] h-[41svh] shrink-0 overflow-hidden bg-card will-change-transform">
-              <img src={f.src} alt={f.alt} className="h-full w-full object-cover" loading={near ? "eager" : "lazy"} decoding="async" />
+            <figure key={f.src} className="cg-card group aspect-[9/16] h-[44svh] shrink-0 overflow-hidden bg-card will-change-transform">
+              <img src={f.src} alt={f.alt} style={{ objectPosition: f.pos }} className="col-img h-full w-full object-cover" loading={near ? "eager" : "lazy"} decoding="async" />
             </figure>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

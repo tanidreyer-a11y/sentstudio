@@ -122,7 +122,9 @@ const HomeHero = () => {
       by = phone ? drop : (vh - H * k) * 0.7;
       poseA = { x: ax + LABEL_A.x * k, y: ay + LABEL_A.y * k, w: LABEL_A.w * k };
       poseB = { x: bx + LABEL_B.x * k, y: by + LABEL_B.y * k, w: LABEL_B.w * k };
-      const wide = phone ? Math.min(vw * 0.42, vh * 0.2) : Math.min(vh * 0.31, vw * 0.2);
+      const wide = phone ? Math.min(vw * 0.42, vh * 0.2) : Math.min(vh * 0.27, vw * 0.2);
+      // Half the drawn bottle, so SCENT and STUDIO can sit right beside it at any screen shape
+      box.style.setProperty("--half", `${wide * 0.69}px`);
       poseC = { x: vw / 2, y: vh * (phone ? 0.555 : 0.6), w: wide };
 
       size(el.light, W * k, H * k);
@@ -184,8 +186,8 @@ const HomeHero = () => {
 
         <div aria-hidden className="absolute inset-x-0 top-0 h-[24svh] bg-gradient-to-b from-[#0a0a0b] from-15% via-[#0a0a0b]/75 via-50% to-transparent" />
         <div data-l="fade" aria-hidden className="hero-layer !bottom-0 !top-auto h-[46%] w-full bg-gradient-to-t from-[#0a0a0b] from-35% via-[#0a0a0b]/80 via-60% to-transparent" />
-        <p data-l="scent" aria-hidden className="hero-layer !top-[14svh] w-full select-none text-center font-display text-[min(37vw,17svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-[3vw] md:!top-[38svh] md:text-left md:text-[14.2vw]">SCENT</p>
-        <p data-l="studio" aria-hidden className="hero-layer !top-[65svh] w-full select-none text-center font-display text-[min(32vw,14.8svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-auto md:!right-[3vw] md:!top-[38svh] md:w-auto md:text-[14.2vw]">STUDIO</p>
+        <p data-l="scent" aria-hidden className="hero-layer !top-[14svh] w-full select-none text-center font-display text-[min(37vw,17svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-auto md:!right-[calc(50%_+_var(--half)_+_2vw)] md:!top-[43svh] md:w-auto md:text-[10.4vw]">SCENT</p>
+        <p data-l="studio" aria-hidden className="hero-layer !top-[65svh] w-full select-none text-center font-display text-[min(32vw,14.8svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-[calc(50%_+_var(--half)_+_2vw)] md:!top-[43svh] md:w-auto md:text-[10.4vw]">STUDIO</p>
 
         <div data-l="one" className="hero-layer !bottom-8 !top-auto w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[36vw] md:pl-10 md:pr-0">
           <p className="hero-caps">{lines("A scent", "that stays")}</p>

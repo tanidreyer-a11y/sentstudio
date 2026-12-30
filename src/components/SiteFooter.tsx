@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { gsap, useMotion } from "@/lib/motion";
-import { getBottle } from "@/lib/perfume-images";
+import { LOGO_VIEWBOX, logoPaths } from "@/lib/logo-paths";
 import { STORES } from "@/data/stores";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
@@ -13,7 +13,7 @@ const columns = [
       { label: "For him", path: "/catalog/men" },
       { label: "For her", path: "/catalog/women" },
       { label: "Exclusive collection", path: "/exclusive" },
-      { label: "Craft your own", path: "/#signature" },
+      { label: "Craft your own", path: "/craft-your-own" },
     ],
   },
   {
@@ -37,15 +37,17 @@ const columns = [
 const SiteFooter = () => {
   const mark = useRef<HTMLDivElement>(null);
   useMotion(mark, (el) => {
-    const scrollTrigger = { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true };
-    gsap.from(".ft-word", { yPercent: 38, ease: "none", scrollTrigger });
-    gsap.from(".ft-bottle", { yPercent: 62, ease: "none", scrollTrigger: { ...scrollTrigger } });
+    gsap.timeline({ defaults: { ease: "power2.out", duration: 1 }, scrollTrigger: { trigger: el, start: "top bottom", end: "bottom 97%", scrub: true } })
+      .from(".ft-top", { y: -190, opacity: 0 }, 0)
+      .from(".ft-bottom", { y: 190, opacity: 0 }, 0)
+      .from(".ft-scent", { x: -420, opacity: 0 }, 0)
+      .from(".ft-studio", { x: 420, opacity: 0 }, 0);
   });
   return (
     <footer className="relative overflow-hidden border-t border-border bg-background">
-      <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-20 md:px-10">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+      <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-16 md:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 max-w-sm md:col-span-1">
             <p className="font-display text-3xl leading-tight text-foreground">
               Designer character, made to stay on your skin.
             </p>
@@ -63,10 +65,10 @@ const SiteFooter = () => {
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="mb-5 text-sm text-muted-foreground">{col.title}</h2>
-              <ul className="space-y-3">
+              <ul>
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.path} className="text-[0.95rem] text-foreground/85 transition-colors hover:text-primary">
+                    <Link to={link.path} className="inline-flex min-h-10 items-center text-[0.95rem] text-foreground/85 transition-[color,transform] duration-200 hover:translate-x-1 hover:text-primary">
                       {link.label}
                     </Link>
                   </li>
@@ -76,7 +78,7 @@ const SiteFooter = () => {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-8 border-t border-border pt-10 text-sm text-muted-foreground md:grid-cols-3">
+        <div className="mt-12 grid gap-8 border-t border-border pt-10 text-sm text-muted-foreground md:grid-cols-3">
           {STORES.map((store) => (
             <div key={store.id}>
               <p className="text-foreground">{store.name}</p>
@@ -96,19 +98,15 @@ const SiteFooter = () => {
         </div>
       </div>
 
-      {/* The wordmark closes the page with the bottle standing in front of it */}
-      <div ref={mark} aria-hidden className="pointer-events-none relative select-none overflow-hidden px-3 pt-[9vw] leading-none">
-        <p className="ft-word gold-text flex justify-center whitespace-nowrap font-display text-[18.5vw] leading-[0.8] tracking-[-0.03em]">
-          <span>Scent</span>
-          <span className="relative w-[17vw] shrink-0">
-            <img src={getBottle("men", "50ml")} alt="" loading="lazy" className="ft-bottle bottle-shadow absolute left-1/2 top-[-6vw] h-[32vw] w-auto max-w-none -translate-x-1/2" />
-          </span>
-          <span>Studio</span>
-        </p>
+      {/* The opening's logo comes back together: the page ends the way it began */}
+      <div ref={mark} aria-hidden className="pointer-events-none select-none overflow-hidden px-5 pb-12 pt-6 md:pb-16">
+        <svg viewBox={LOGO_VIEWBOX} className="mx-auto w-[min(62vw,360px)] overflow-visible text-[hsl(var(--gold))]">
+          {(["top", "bottom", "scent", "studio"] as const).map((k) => <path key={k} className={`ft-${k}`} d={logoPaths[k]} fill="currentColor" fillRule="evenodd" />)}
+        </svg>
       </div>
 
       <div className="relative bg-background"><div className="mx-auto max-w-[1500px] border-t border-border px-5 py-6 md:px-10">
-        <p className="max-w-3xl text-[0.72rem] leading-relaxed text-muted-foreground/80">{DISCLAIMER}</p>
+        <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground/80">{DISCLAIMER}</p>
         <p className="mt-3 text-xs text-muted-foreground">© {new Date().getFullYear()} Scent Studio. All rights reserved.</p>
       </div></div>
     </footer>

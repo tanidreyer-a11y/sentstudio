@@ -55,6 +55,7 @@
     @apply border-border;
   }
 
+  html { overflow-x: clip; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -162,15 +163,43 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
     min-height: 3rem; padding: 0 1.75rem; border-radius: 999px;
     font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+    position: relative; overflow: hidden;
     transition: transform 160ms var(--ease-out), filter 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
   .btn-gold { background: linear-gradient(180deg, #f3d9ae, #dcb482 58%, #c8aa6e); color: hsl(var(--primary-foreground)); }
   .btn-ghost { border: 1px solid hsl(var(--gold) / 0.45); color: hsl(var(--foreground)); }
   .btn-gold:active, .btn-ghost:active { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-gold:hover { filter: brightness(1.08); }
+    /* Light travels once across the metal */
+    .btn-gold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-110%); }
+    .btn-gold:hover::after { transform: translateX(110%); transition: transform 650ms var(--ease-out); }
+    .btn-gold svg, .btn-ghost svg { transition: transform 200ms var(--ease-out); }
+    .btn-gold:hover svg, .btn-ghost:hover svg { transform: translateX(4px); }
+    .group:hover .col-img { transform: scale(1.05); }
+    .group:hover .col-go { background-color: hsl(var(--gold)); color: hsl(var(--primary-foreground)); }
+    .nav-line:hover::after { transform: scaleX(1); transform-origin: left; }
+    .link-line:hover::after { transform: scaleX(0); }
+    .group:hover .title-line { background-size: 100% 1px; }
     .btn-ghost:hover { border-color: hsl(var(--gold)); color: hsl(var(--gold-light)); }
   }
+
+  .col-img { transition: transform 700ms var(--ease-out); }
+  .col-go { transition: background-color 200ms ease, color 200ms ease; }
+  .nav-line::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: hsl(var(--gold)); transform: scaleX(0); transform-origin: right; transition: transform 300ms var(--ease-out); }
+  .link-line { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; color: hsl(var(--gold-light)); }
+  .link-line::after { content: ""; position: absolute; inset: auto 0 0.55rem; height: 1px; background: hsl(var(--gold) / 0.6); transform-origin: right; transition: transform 300ms var(--ease-out); }
+  .title-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 400ms var(--ease-out); }
+
+  /* Review deck: --d is how far back a card sits (0 is in front) */
+  .rv-deck { perspective: 1300px; }
+  .rv-card { transform: translate3d(0, calc(var(--d) * -46px), calc(var(--d) * -110px)); filter: brightness(calc(1 - var(--d) * 0.24)); transition: transform 600ms var(--ease-out), filter 600ms var(--ease-out), border-color 300ms ease; }
+  .rv-leave { animation: rv-leave 620ms var(--ease-in-out); }
+  @keyframes rv-leave { 0% { transform: none; z-index: 9; } 48% { transform: translate3d(-58%, -10px, 40px) rotateY(24deg) rotate(-4deg); z-index: 9; } 49% { z-index: 0; } }
+  .sf-in { animation: sf-in 650ms var(--ease-out); }
+  @keyframes sf-in { from { clip-path: var(--from); } to { clip-path: inset(0); } }
+  .pop-in { animation: pop-in 320ms var(--ease-out); }
+  @keyframes pop-in { from { opacity: 0; transform: scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .rv-leave, .sf-in, .pop-in { animation: none; } .rv-card { transition: none; } }
 
   /* Film grain over dark photography so flat blacks never look digital */
   .grain::after {

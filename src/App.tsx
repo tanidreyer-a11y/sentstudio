@@ -17,6 +17,7 @@ const ReviewsPage = lazy(() => import("./pages/ReviewsPage"));
 const QuizPage = lazy(() => import("./pages/QuizPage"));
 const FindMyScentPage = lazy(() => import("./pages/FindMyScentPage"));
 const ExclusivePage = lazy(() => import("./pages/ExclusivePage"));
+const CraftPage = lazy(() => import("./pages/CraftPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -66,6 +67,7 @@ const App = () => (
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="/find-my-scent" element={<FindMyScentPage />} />
             <Route path="/exclusive" element={<ExclusivePage />} />
+            <Route path="/craft-your-own" element={<CraftPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/login" element={<LoginPage />} />

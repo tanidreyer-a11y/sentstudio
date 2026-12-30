@@ -20,9 +20,9 @@ const UrgencyBar = () => {
 
   return (
     <div className="flex items-center bg-primary pl-12 text-primary-foreground">
-      <p className="flex-1 text-center font-sans text-[0.8rem] font-medium leading-snug">First visit? You get 10% off, valid sitewide.</p>
-      <button onClick={dismiss} aria-label="Dismiss offer" className="grid h-11 w-12 shrink-0 place-items-center">
-        <X className="h-4 w-4" />
+      <p className="flex-1 text-center font-sans py-1 text-[0.75rem] font-medium leading-snug">First visit? You get 10% off, valid sitewide.</p>
+      <button onClick={dismiss} aria-label="Dismiss offer" className="relative grid h-7 w-12 shrink-0 place-items-center after:absolute after:inset-x-0 after:-bottom-4 after:top-0">
+        <X className="h-3.5 w-3.5" />
       </button>
     </div>
   );

@@ -13,7 +13,7 @@ export const navLinks = [
   { label: "Men", path: "/catalog/men" },
   { label: "Women", path: "/catalog/women" },
   { label: "Exclusive", path: "/exclusive" },
-  { label: "Craft your own", path: "/#signature" },
+  { label: "Craft your own", path: "/craft-your-own" },
   { label: "Find my scent", path: "/find-my-scent" },
   { label: "Journal", path: "/blog" },
 ];
@@ -72,9 +72,9 @@ const Header = () => {
               : "border-b border-transparent bg-transparent",
           )}
         >
-          <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
+          <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between gap-6 px-5 md:h-[60px] md:px-10">
             <Link to="/" aria-label="Scent Studio home" className="shrink-0">
-              <img src={logoGold} alt="Scent Studio Fine Fragrances" width={520} height={317} className="h-9 w-auto md:h-11" />
+              <img src={logoGold} alt="Scent Studio Fine Fragrances" width={520} height={317} className="h-8 w-auto md:h-9" />
             </Link>
 
             <div className="hidden items-center gap-8 lg:flex">
@@ -83,7 +83,7 @@ const Header = () => {
                   key={item.label}
                   to={item.path}
                   className={cn(
-                    "relative font-sans text-[0.78rem] tracking-[0.06em] transition-colors duration-200",
+                    "nav-line relative py-2 font-sans text-[0.8rem] tracking-[0.06em] transition-colors duration-200",
                     isActive(item.path) ? "text-primary" : "text-foreground/75 hover:text-foreground",
                   )}
                 >
@@ -130,7 +130,7 @@ const Header = () => {
         {/* Mobile and tablet menu: a full sheet, links rise in a short stagger */}
         <div
           className={cn(
-            "fixed inset-x-0 bottom-0 top-16 bg-background lg:hidden",
+            "fixed inset-x-0 bottom-0 top-14 bg-background lg:hidden",
             "transition-[opacity,visibility] duration-300",
             isOpen ? "visible opacity-100" : "invisible opacity-0",
           )}

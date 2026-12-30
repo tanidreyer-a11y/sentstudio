@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { staticMeta } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -11,7 +12,6 @@ import Spotlight from "@/components/home/Spotlight";
 import ScentFamilies from "@/components/home/ScentFamilies";
 import MatchMoment from "@/components/home/MatchMoment";
 import WhyScentStudio from "@/components/WhyScentStudio";
-import SignatureFragranceSection from "@/components/SignatureFragranceSection";
 import DiscountCaptureSection from "@/components/DiscountCaptureSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import JournalPreview from "@/components/JournalPreview";
@@ -19,10 +19,13 @@ import NewsletterSection from "@/components/NewsletterSection";
 import SiteFooter from "@/components/SiteFooter";
 
 /**
- * Section order follows Tanid's reference recording. The curved gallery is his addition;
- * why oil, the offer, reviews and journal are Scent Studio's own and sit before the sign-up.
+ * The order is the argument: promise (hero), proof (reviews), the ways in (collections, scent type),
+ * the oils themselves, why they last, help for the undecided, then the offer and the sign-up.
  */
-const Index = () => (
+const Index = () => {
+  // Old links to the blend builder, which used to be a section of this page
+  if (window.location.hash === "#signature") return <Navigate to="/craft-your-own" replace />;
+  return (
   <div className="min-h-screen bg-background">
     <Header />
     <Seo meta={staticMeta("/")} />
@@ -30,21 +33,21 @@ const Index = () => (
       <HomeHero />
       <Marquee />
       <Statement />
+      <TestimonialsSection />
       <Collections />
+      <ScentFamilies />
       <Classics />
       <Spotlight id="aventus" />
       <CurvedGallery />
-      <SignatureFragranceSection />
-      <ScentFamilies />
-      <MatchMoment />
       <WhyScentStudio />
+      <MatchMoment />
       <DiscountCaptureSection />
-      <TestimonialsSection />
       <JournalPreview />
       <NewsletterSection />
     </main>
     <SiteFooter />
   </div>
-);
+  );
+};
 
 export default Index;

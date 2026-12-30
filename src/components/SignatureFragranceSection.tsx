@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sparkles, Droplets, FlaskConical, Search, ShoppingCart, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Search, ShoppingCart, Check, X } from "lucide-react";
 import CraftStory from "@/components/home/CraftStory";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
@@ -18,33 +16,7 @@ const blendLimits: Record<BottleSize, { maxFragrances: number; minOil: number; m
   "100ml": { maxFragrances: 3, minOil: 10, maxOil: 40, price: 490 },
 };
 
-const packages: Array<{
-  size: BottleSize;
-  title: string;
-  description: string;
-  points: string[];
-  highlight?: string;
-}> = [
-  {
-    size: "30ml",
-    title: "Perfect for experimenting with your own scent.",
-    description: "A playful entry into custom blending.",
-    points: ["Choose up to 2 fragrances to blend", "Select oil concentration between 10% and 20%"],
-  },
-  {
-    size: "50ml",
-    title: "The ideal balance of creativity and longevity.",
-    description: "Craft your personal signature with full expression.",
-    points: ["Choose up to 3 fragrances to blend", "Select oil concentration between 10% and 40%"],
-    highlight: "Most Popular",
-  },
-  {
-    size: "100ml",
-    title: "Create a bold, long-lasting signature scent.",
-    description: "Your identity bottled for everyday wear.",
-    points: ["Choose up to 3 fragrances to blend", "Select oil concentration between 10% and 40%"],
-  },
-];
+const packages: Array<{ size: BottleSize }> = [{ size: "30ml" }, { size: "50ml" }, { size: "100ml" }];
 
 type GenderFilter = "all" | "men" | "women";
 type CategoryFilter = "all" | ShopCategory;
@@ -131,90 +103,46 @@ const SignatureFragranceSection = () => {
   ];
 
   return (
-    <section id="signature" className="relative scroll-mt-24 overflow-hidden bg-background px-0 py-28 md:py-40">
+    <section id="signature" className="relative scroll-mt-24 overflow-hidden bg-background px-0 pb-24 pt-28 md:pb-36 md:pt-32">
       <div className="relative mx-auto max-w-[1500px] space-y-12 px-5 md:space-y-16 md:px-10">
         <CraftStory />
 
-        {/* Package cards */}
-        <div id="blend-builder" className="grid scroll-mt-24 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-          {packages.map((pkg) => {
-            const isActive = selectedSize === pkg.size;
-            return (
-              <Card
-                key={pkg.size}
-                className={`relative overflow-hidden border transition-all duration-300 ${
-                  isActive ? "border-primary shadow-xl" : "border-border hover:border-primary/60 hover:shadow-lg"
-                }`}
-              >
-                {pkg.highlight && (
-                  <span className="absolute right-3 top-3 rounded-full border border-primary/40 bg-primary/15 px-2 py-0.5 font-sans text-sm text-primary md:right-4 md:top-4 md:px-3 md:py-1">
-                    {pkg.highlight}
-                  </span>
-                )}
-                <CardContent className="space-y-3 p-4 md:space-y-4 md:p-6">
-                  <button onClick={() => handleSizeSelect(pkg.size)} className="w-full text-left">
-                    <p className="font-sans text-sm text-muted-foreground">{pkg.size}</p>
-                    <p className="mt-1 font-display text-2xl text-foreground md:mt-2 md:text-3xl">R{blendLimits[pkg.size].price}</p>
-                    <p className="mt-1 font-body text-sm text-foreground md:mt-2 md:text-base">{pkg.title}</p>
-                    <p className="mt-0.5 font-body text-sm text-muted-foreground md:mt-1 md:text-sm">{pkg.description}</p>
-                  </button>
-                  <ul className="space-y-1.5 md:space-y-2">
-                    {pkg.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2 font-body text-sm text-muted-foreground md:text-sm">
-                        <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-primary md:h-3.5 md:w-3.5" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-
-        {/* Customization Builder */}
-        <Card className="border-border bg-card/80 shadow-xl backdrop-blur-sm">
-          <CardContent className="space-y-5 p-3 sm:p-4 md:space-y-8 md:p-8">
-            <div>
-              <h3 className="mt-1 font-display text-lg font-light text-foreground sm:text-xl md:mt-2 md:text-3xl">Build your blend</h3>
-            </div>
-
-            <div className="grid gap-5 md:gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-              <div className="space-y-5 md:space-y-6">
-                {/* Step 1 – Bottle Size */}
-                <div>
-                  <p className="mb-2 font-sans text-sm text-muted-foreground md:mb-3">1. Choose Bottle Size</p>
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-                    {(Object.keys(blendLimits) as BottleSize[]).map((size) => (
-                      <button
-                        key={size}
-                        onClick={() => handleSizeSelect(size)}
-                        className={`rounded-lg border px-2 py-2.5 font-sans text-sm transition-colors sm:px-3 sm:py-3 ${
-                          selectedSize === size
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-secondary text-muted-foreground hover:border-primary hover:text-primary"
-                        }`}
-                      >
-                        {size}
+        <div id="blend-builder" className="scroll-mt-24">
+          <h2 className="type-title mb-8 text-foreground">Build your <span className="gold-text italic">blend</span></h2>
+          <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
+            <div className="space-y-12">
+              <fieldset>
+                <legend className="mb-4 font-display text-2xl text-foreground">1. Choose your bottle</legend>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {packages.map((pkg) => {
+                    const on = selectedSize === pkg.size;
+                    return (
+                      <button key={pkg.size} type="button" aria-pressed={on} onClick={() => handleSizeSelect(pkg.size)}
+                        className={`flex items-start justify-between gap-4 border p-5 text-left transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] sm:flex-col ${on ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/60"}`}>
+                        <span>
+                          <span className="block font-display text-4xl leading-none text-foreground">{pkg.size}</span>
+                          <span className="mt-3 block text-sm leading-relaxed text-muted-foreground">Up to {blendLimits[pkg.size].maxFragrances} oils, {blendLimits[pkg.size].minOil} to {blendLimits[pkg.size].maxOil}% strength</span>
+                        </span>
+                        <span className="text-lg text-gold-light">R{blendLimits[pkg.size].price}</span>
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
+              </fieldset>
 
                 {/* Step 2 – Fragrance Picker with Search & Filters */}
                 <div>
-                  <p className="mb-2 font-sans text-sm text-muted-foreground md:mb-3">
-                    2. Select Fragrances
-                  </p>
+                  <h3 className="mb-4 font-display text-2xl text-foreground">2. Pick your oils</h3>
 
                   {/* Search input */}
                   <div className="relative mb-2 md:mb-3">
                     <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground sm:h-4 sm:w-4" />
                     <Input
-                      placeholder="Search fragrances…"
+                      aria-label="Search oils"
+                      placeholder="Search by name"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="h-9 pl-8 font-body text-sm sm:h-10 sm:pl-9 sm:text-sm"
+                      className="h-12 pl-10 font-body text-base"
                     />
                   </div>
 
@@ -224,7 +152,7 @@ const SignatureFragranceSection = () => {
                       <button
                         key={opt.value}
                         onClick={() => setGenderFilter(opt.value)}
-                        className={`min-h-[36px] rounded-full border px-3.5 py-1.5 font-sans text-sm transition-colors md:px-4 md:py-2 ${
+                        className={`min-h-11 rounded-full border px-3.5 py-1.5 font-sans text-sm transition-colors md:px-4 md:py-2 ${
                           genderFilter === opt.value
                             ? "border-primary bg-primary/15 text-primary"
                             : "border-border text-muted-foreground hover:border-primary/60"
@@ -238,7 +166,7 @@ const SignatureFragranceSection = () => {
                       <button
                         key={opt.value}
                         onClick={() => setCategoryFilter(opt.value)}
-                        className={`min-h-[36px] rounded-full border px-3.5 py-1.5 font-sans text-sm transition-colors md:px-4 md:py-2 ${
+                        className={`min-h-11 rounded-full border px-3.5 py-1.5 font-sans text-sm transition-colors md:px-4 md:py-2 ${
                           categoryFilter === opt.value
                             ? "border-primary bg-primary/15 text-primary"
                             : "border-border text-muted-foreground hover:border-primary/60"
@@ -250,7 +178,7 @@ const SignatureFragranceSection = () => {
                   </div>
 
                   {/* Fragrance grid */}
-                  <div data-lenis-prevent className="max-h-64 overflow-y-auto rounded-lg border border-border bg-background/60 p-2 sm:p-3">
+                  <div data-lenis-prevent className="max-h-80 overflow-y-auto rounded-lg border border-border bg-background/60 p-2 sm:p-3">
                     {fragranceLibrary.length === 0 ? (
                       <p className="py-3 text-center font-body text-sm text-muted-foreground sm:text-sm">No fragrances match your search.</p>
                     ) : (
@@ -263,7 +191,7 @@ const SignatureFragranceSection = () => {
                             key={p.id}
                             onClick={() => toggleFragrance(p.name)}
                             disabled={disabled}
-                            className={`flex w-full min-h-[40px] items-center justify-between rounded-md border px-3 py-2 text-left font-body text-sm transition-colors sm:text-sm ${
+                            className={`flex w-full min-h-11 items-center justify-between rounded-md border px-3 py-2 text-left font-body text-sm transition-colors sm:text-sm ${
                               selected
                                 ? "border-primary bg-primary/15 text-foreground"
                                 : "border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground"
@@ -284,9 +212,7 @@ const SignatureFragranceSection = () => {
 
                 {/* Step 3 – Oil Concentration */}
                 <div>
-                  <p className="mb-2 font-sans text-sm text-muted-foreground md:mb-3">
-                    3. Oil Concentration
-                  </p>
+                  <h3 className="mb-4 font-display text-2xl text-foreground">3. Set the strength</h3>
                   <div className="rounded-lg border border-border bg-background/60 p-3 sm:p-4">
                     <Slider
                       value={[oilConcentration]}
@@ -303,57 +229,38 @@ const SignatureFragranceSection = () => {
                   </div>
                 </div>
 
-                <p className="rounded-lg border border-border bg-background/50 px-3 py-2.5 font-body text-sm leading-relaxed text-muted-foreground sm:px-4 sm:py-3 sm:text-sm">
-                  30ml: up to 2 fragrances, 10 to 20% oil. 50ml & 100ml: up to 3 fragrances, 10 to 40% oil.
-                </p>
-              </div>
+            </div>
 
-              {/* Preview panel */}
-              <div className="space-y-3 rounded-xl border border-border bg-background/50 p-3 sm:space-y-4 sm:p-5">
-                <p className="font-sans text-sm text-primary">4. Preview Your Blend</p>
-                <div className="space-y-2.5 sm:space-y-3">
-                  <div className="flex items-center gap-2 text-sm text-foreground sm:text-sm">
-                    <FlaskConical className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
-                    <span className="font-body">Bottle Size: {selectedSize}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-foreground sm:text-sm">
-                    <Droplets className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
-                    <span className="font-body">Oil: {oilConcentration}%</span>
-                  </div>
-                  <div>
-                    <p className="mb-1.5 font-sans text-sm text-muted-foreground sm:mb-2">Selected Fragrances</p>
-                    {selectedFragrances.length > 0 ? (
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {selectedFragrances.map((name) => (
-                          <span key={name} className="rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 font-body text-sm text-foreground sm:px-3 sm:py-1">
-                            {name}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="font-body text-sm text-muted-foreground sm:text-sm">Pick fragrances to preview your blend.</p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-lg border border-border bg-card/60 px-3 py-2.5 sm:px-4 sm:py-3">
-                    <span className="font-sans text-sm text-muted-foreground">Price</span>
-                    <span className="font-display text-xl text-primary sm:text-2xl">R{limits.price}</span>
+            {/* Live preview: the vial fills to the chosen strength, split between the chosen oils */}
+            <aside className="border border-border bg-card p-6 lg:sticky lg:top-24 lg:self-start" aria-label="Your blend">
+              <h3 className="font-display text-2xl text-foreground">Your blend</h3>
+              <div className="mt-6 flex gap-6">
+                <div aria-hidden className="relative h-52 w-20 shrink-0 overflow-hidden rounded-b-2xl rounded-t-md border border-foreground/35 bg-noir">
+                  <div className="absolute inset-x-0 bottom-0 flex h-full origin-bottom flex-col-reverse transition-transform duration-500" style={{ transform: `scaleY(${selectedFragrances.length ? 0.2 + (oilConcentration / 40) * 0.72 : 0})`, transitionTimingFunction: "var(--ease-out)" }}>
+                    {selectedFragrances.map((name, i) => <span key={name} className="pop-in flex-1" style={{ background: ["#dcb482", "#f0c88c", "#f8e8cb"][i] }} />)}
                   </div>
                 </div>
-
-                <Button
-                  size="default"
-                  onClick={handleAddToCart}
-                  className="mt-1.5 w-full gap-1.5 font-sans text-sm sm:mt-2 sm:gap-2"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  Add Blend to Cart
-                </Button>
-                <p className="text-center font-body text-sm text-muted-foreground sm:text-sm">Your scent. Your identity. Your signature</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-muted-foreground">{selectedSize} at {oilConcentration}% oil</p>
+                  <ul className="mt-3 space-y-1.5" aria-live="polite">
+                    {selectedFragrances.map((name) => (
+                      <li key={name}>
+                        <button type="button" onClick={() => toggleFragrance(name)} aria-label={`Remove ${name}`} className="pop-in flex min-h-11 w-full items-center justify-between gap-2 border-b border-border text-left text-foreground transition-colors hover:text-primary">
+                          <span className="truncate">{name}</span><X size={15} aria-hidden className="shrink-0" />
+                        </button>
+                      </li>
+                    ))}
+                    {selectedFragrances.length === 0 && <li className="leading-relaxed text-muted-foreground">Pick an oil and watch the vial fill.</li>}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+              <button type="button" onClick={handleAddToCart} className="btn-gold mt-7 w-full">
+                <ShoppingCart className="h-4 w-4" aria-hidden /> {selectedFragrances.length ? `Add to cart, R${limits.price}` : `Pick up to ${limits.maxFragrances} oils`}
+              </button>
+              <p className="mt-4 text-center text-sm text-muted-foreground">We blend it once you order.</p>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
   );

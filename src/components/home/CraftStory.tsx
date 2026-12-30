@@ -31,9 +31,9 @@ const CraftStory = () => {
 
   return (
     <div>
-      <RiseTitle className="mb-10 text-center md:mb-14" parts={[{ text: "Craft your" }, { text: "own", em: true }]} />
+      <RiseTitle as="h1" className="mb-8 md:mb-10" parts={[{ text: "Craft your" }, { text: "own", em: true }]} />
       <div className="grid gap-8 md:grid-cols-[0.92fr_1fr] md:gap-10">
-        <div ref={frame} className="relative aspect-[4/5] overflow-hidden bg-card md:aspect-auto md:h-[min(84svh,760px)]">
+        <div ref={frame} className="relative aspect-[4/5] overflow-hidden bg-card md:aspect-auto md:h-[min(72svh,680px)]">
           {slides.map((s, i) => (
             <img key={s.src} src={s.src} alt="" loading="lazy" className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-700", i === active ? "opacity-100" : "opacity-0")} />
           ))}
@@ -58,9 +58,9 @@ const CraftStory = () => {
         </div>
         <div className="flex flex-col justify-between gap-8">
           <div>
-            <h3 className="font-display text-3xl leading-tight text-foreground md:text-[2.6rem]">One bottle, blended for you</h3>
+            <h2 className="font-display text-3xl leading-tight text-foreground md:text-[2.6rem]">One bottle, blended for you</h2>
             <p className="mt-5 max-w-[58ch] leading-relaxed text-muted-foreground">Mix two or three of our oils into a scent that is yours. Choose the bottle, choose the oils, and set how strong you want it.</p>
-            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted-foreground">30ml is R180, 50ml is R250 and 100ml is R490. We make it up once you order.</p>
+            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted-foreground">30ml is R180, 50ml is R250 and 100ml is R490.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:gap-5">
             <img src={cap} alt="Close view of a knurled gold cap" loading="lazy" className="aspect-square w-full object-cover" />

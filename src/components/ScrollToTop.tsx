@@ -8,7 +8,7 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     if (hash) {
-      // e.g. /#signature: wait a frame for the section to mount
+      // e.g. /#shop-collection: wait a frame for the section to mount
       const id = window.setTimeout(() => scrollToTarget(hash), 60);
       return () => window.clearTimeout(id);
     }

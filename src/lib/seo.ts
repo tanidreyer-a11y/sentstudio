@@ -54,6 +54,13 @@ export const STATIC_PAGES: PageMeta[] = [
     heading: "Exclusive collection",
   },
   {
+    path: "/craft-your-own",
+    title: "Craft Your Own Perfume Oil Blend from R180 | Scent Studio",
+    description:
+      "Blend up to three of our alcohol-free perfume oils into a scent of your own. Choose 30, 50 or 100ml and set how strong you want it, from R180.",
+    heading: "Craft your own scent",
+  },
+  {
     path: "/blog",
     title: "The Scent Studio Journal: Perfume Guides & Dupe Reviews",
     description:

@@ -31,6 +31,7 @@ const NAV = [
   ["Men", "/catalog/men"],
   ["Women", "/catalog/women"],
   ["Exclusive", "/exclusive"],
+  ["Craft your own", "/craft-your-own"],
   ["Blog", "/blog"],
   ["Reviews", "/reviews"],
   ["About", "/about"],
