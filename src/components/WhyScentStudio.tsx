@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Droplets, Heart, Sparkles, Clock, Gem, Shield } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import dropper from "@/assets/editorial/dropper.webp";
 
 const pillars = [
   {
@@ -35,49 +35,34 @@ const pillars = [
   },
 ];
 
-const WhyScentStudio = () => {
-  return (
-    <section className="py-20 md:py-28 bg-secondary">
-      <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12 md:mb-16">
-            <p className="font-sans text-xs md:text-sm tracking-[0.4em] uppercase text-primary mb-4">
-              Why Scent Studio
-            </p>
-            <h2 className="font-display text-3xl md:text-5xl font-light text-foreground">
-              Designer Fragrance,<br />
-              <span className="italic">Re-Engineered</span>
-            </h2>
-            <div className="w-16 h-px bg-primary mx-auto mt-8" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="flex flex-col items-center text-center p-6 border border-border rounded-lg bg-card"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="font-display text-lg font-medium text-foreground mb-2">{title}</h3>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">{text}</p>
+const WhyScentStudio = () => (
+  <section className="bg-noir px-5 py-28 md:px-10 md:py-40" aria-labelledby="why-title">
+    <div className="mx-auto grid max-w-[1500px] gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+      <div className="relative aspect-[4/5] overflow-hidden md:sticky md:top-24 md:self-start">
+        <img src={dropper} alt="Golden perfume oil falling from a dropper into a Scent Studio bottle" className="h-full w-full object-cover" loading="lazy" />
+      </div>
+      <div>
+        <h2 id="why-title" className="type-title text-foreground">
+          Why oil, <span className="type-accent gold-text">and why it lasts</span>
+        </h2>
+        <ul className="mt-12 border-t border-border">
+          {pillars.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border py-6">
+              <Icon className="mt-1 h-5 w-5 text-primary" strokeWidth={1.4} aria-hidden />
+              <div>
+                <h3 className="font-display text-2xl text-foreground">{title}</h3>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">{text}</p>
               </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12 md:mt-14">
-            <Button asChild size="lg" className="font-sans text-xs tracking-[0.2em] uppercase">
-              <Link to="/catalog/men">Shop the Catalog</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="font-sans text-xs tracking-[0.2em] uppercase">
-              <Link to="/find-my-scent">Find My Scent AI</Link>
-            </Button>
-          </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/catalog/men" className="btn-gold">Shop the collection</Link>
+          <Link to="/find-my-scent" className="btn-ghost">Find my scent</Link>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default WhyScentStudio;

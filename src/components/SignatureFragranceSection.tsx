@@ -7,8 +7,7 @@ import { Input } from "@/components/ui/input";
 import { perfumes } from "@/data/perfumes";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import heroPerfumeBg from "@/assets/hero-perfume-bg.jpeg";
-import signatureBg from "@/assets/signature-bg.png";
+import { familyLabel, getBottleSmall, getScentFamily, type ScentFamily } from "@/lib/perfume-images";
 
 type BottleSize = "30ml" | "50ml" | "100ml";
 
@@ -47,7 +46,7 @@ const packages: Array<{
 ];
 
 type GenderFilter = "all" | "men" | "women";
-type CategoryFilter = "all" | "Luxury" | "Fresh" | "Musky" | "Sweet";
+type CategoryFilter = "all" | ScentFamily;
 
 const SignatureFragranceSection = () => {
   const [selectedSize, setSelectedSize] = useState<BottleSize>("50ml");
@@ -62,7 +61,7 @@ const SignatureFragranceSection = () => {
   const fragranceLibrary = useMemo(() => {
     let filtered = perfumes;
     if (genderFilter !== "all") filtered = filtered.filter((p) => p.gender === genderFilter);
-    if (categoryFilter !== "all") filtered = filtered.filter((p) => p.category === categoryFilter);
+    if (categoryFilter !== "all") filtered = filtered.filter((p) => getScentFamily(p) === categoryFilter);
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       filtered = filtered.filter(
@@ -126,41 +125,36 @@ const SignatureFragranceSection = () => {
   ];
 
   const categoryOptions: { value: CategoryFilter; label: string }[] = [
-    { value: "all", label: "All" },
-    { value: "Luxury", label: "Luxury" },
-    { value: "Fresh", label: "Fresh" },
-    { value: "Musky", label: "Musky" },
-    { value: "Sweet", label: "Sweet" },
+    { value: "all", label: "Any scent" },
+    ...(["woody", "gourmand", "floral", "citrus", "spiced", "fresh", "aquatic"] as ScentFamily[]).map((f) => ({ value: f, label: familyLabel[f] })),
   ];
 
   return (
-    <section id="signature" className="relative overflow-hidden bg-background py-12 md:py-24 scroll-mt-24">
-      <div className="absolute inset-0 opacity-20">
-        <img src={heroPerfumeBg} alt="Luxury fragrance atmosphere" className="h-full w-full object-cover" loading="lazy" />
-      </div>
-      <div className="absolute inset-0 bg-background/85" />
-
-      <div className="relative container mx-auto space-y-8 px-4 md:space-y-14 md:px-6">
-        {/* Hero intro */}
-        <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="text-center lg:text-left">
-            <p className="mb-2 font-sans text-[0.65rem] uppercase tracking-[0.35em] text-primary md:mb-3 md:text-xs">Signature Fragrance</p>
-            <h2 className="font-display text-2xl font-light text-foreground sm:text-3xl md:text-5xl">Craft Your Own Fragrance</h2>
-            <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-muted-foreground md:mt-6 md:text-lg">
-              Create a fragrance that is uniquely yours.
-              <br className="hidden md:block" />
-              Choose your favourite scents from our fragrance library and blend them into a personalised signature perfume.
-              Whether you prefer something bold, fresh, or seductive, this is your chance to craft a scent that tells your
-              story.
+    <section id="signature" className="relative scroll-mt-24 overflow-hidden bg-background px-0 py-28 md:py-40">
+      <div className="relative mx-auto max-w-[1500px] space-y-12 px-5 md:space-y-16 md:px-10">
+        {/* Intro: the three real bottles, the chosen size stands forward */}
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <h2 className="type-display text-foreground">
+              Craft your <span className="type-accent gold-text">own</span>
+            </h2>
+            <p className="mt-6 max-w-lg text-[1rem] leading-relaxed text-muted-foreground">
+              Blend two or three of our oils into one bottle that nobody else wears. Pick a size, pick your scents, set how strong the oil is, and we make it up for you.
             </p>
           </div>
-
-          <div className="relative overflow-hidden rounded-xl border border-border bg-card/70 p-3 shadow-xl backdrop-blur-sm md:p-4">
-            <img src={signatureBg} alt="Signature perfume bottle" className="h-48 w-full rounded-lg object-cover sm:h-60 md:h-72" loading="lazy" />
-            <div className="absolute bottom-6 left-6 right-6 rounded-lg border border-border bg-background/75 px-3 py-2 backdrop-blur-sm md:bottom-8 md:left-8 md:right-8 md:px-4 md:py-3">
-              <p className="font-sans text-[0.55rem] uppercase tracking-[0.3em] text-primary md:text-[0.65rem]">Luxury Blend Experience</p>
-              <p className="mt-0.5 font-body text-xs text-foreground md:mt-1 md:text-sm">Glass bottle elegance, built around your story and mood.</p>
-            </div>
+          <div className="studio-set grain relative flex h-[300px] items-end justify-center gap-6 overflow-hidden md:h-[380px] md:gap-10">
+            {(["30ml", "50ml", "100ml"] as BottleSize[]).map((size, i) => (
+              <button
+                key={size}
+                onClick={() => handleSizeSelect(size)}
+                aria-label={`Choose the ${size} bottle, R${blendLimits[size].price}`}
+                className="relative z-[1] mb-8 flex flex-col items-center transition-[transform,opacity] duration-500"
+                style={{ transform: selectedSize === size ? "translateY(-10px)" : "translateY(0)", opacity: selectedSize === size ? 1 : 0.55, transitionTimingFunction: "var(--ease-out)" }}
+              >
+                <img src={getBottleSmall(i === 1 ? "men" : "women", size)} alt="" className="bottle-shadow w-auto" style={{ height: size === "30ml" ? 150 : size === "50ml" ? 185 : 230 }} loading="lazy" />
+                <span className="mt-3 text-xs tracking-[0.1em] text-foreground/80">{size}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -280,7 +274,7 @@ const SignatureFragranceSection = () => {
                   </div>
 
                   {/* Fragrance grid */}
-                  <div className="max-h-64 overflow-y-auto rounded-lg border border-border bg-background/60 p-2 sm:p-3">
+                  <div data-lenis-prevent className="max-h-64 overflow-y-auto rounded-lg border border-border bg-background/60 p-2 sm:p-3">
                     {fragranceLibrary.length === 0 ? (
                       <p className="py-3 text-center font-body text-xs text-muted-foreground sm:text-sm">No fragrances match your search.</p>
                     ) : (

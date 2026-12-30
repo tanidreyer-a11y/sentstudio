@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, HashRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedAdminRoute from "@/components/ProtectedAdminRoute";
@@ -31,10 +31,14 @@ const OrderStatusPage = lazy(() => import("./pages/OrderStatusPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 import FindMyScentFab from "./components/FindMyScentFab";
 import ScrollToTop from "./components/ScrollToTop";
+import SmoothScroll from "./components/motion/SmoothScroll";
 import DiscountPopup from "./components/DiscountPopup";
 import UrgencyBar from "./components/UrgencyBar";
 
 const queryClient = new QueryClient();
+
+// Hash routing only for a self-contained review build (VITE_HASH_ROUTER=true); the live site keeps real URLs.
+const Router = import.meta.env.VITE_HASH_ROUTER === "true" ? HashRouter : BrowserRouter;
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -43,7 +47,8 @@ const App = () => (
       <CartProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <Router>
+          <SmoothScroll />
           <ScrollToTop />
           <UrgencyBar />
           <FindMyScentFab />
@@ -75,7 +80,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
-        </BrowserRouter>
+        </Router>
       </CartProvider>
       </AuthProvider>
     </TooltipProvider>

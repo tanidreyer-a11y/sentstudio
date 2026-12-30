@@ -6,62 +6,67 @@ import { Send, Sparkles, ShoppingCart } from "lucide-react";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import { perfumes, Perfume } from "@/data/perfumes";
-import { getPerfumeImage } from "@/lib/perfume-images";
+import { getScentFamily } from "@/lib/perfume-images";
+import { getProfile } from "@/data/perfume-profiles";
+import ProductVisual from "@/components/ProductVisual";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
-// ─── Name → DB ID mapping ───
+// ─── Name → shop product id ───
+// Every value is a real product id in src/data. Where the stylist names a scent the shop
+// doesn't carry, the closest scent the shop does carry stands in (noted on the line).
 const menNameMap: Record<string, string> = {
-  "Acqua Di Gio": "armani-acqua-di-gio",
-  "CK1": "calvin-klein-ck1",
-  "1 Million Elixir": "paco-rabanne-one-million-elixir",
-  "Issey Miyake": "issey-miyake-leau-dissey",
-  "Terre D'Hermes": "hermes-terre-dhermes",
-  "JPG Scandal Men": "jpg-scandal-pour-homme",
-  "Mugler Angel Men": "thierry-mugler-angel-men",
-  "Arabian White Oud": "montale-arabian-white-oud",
-  "Baccarat Rouge": "mfk-baccarat-rouge-540",
-  "Invictus": "paco-rabanne-invictus",
-  "Ted Lapidus": "ted-lapidus-pour-homme",
+  "Acqua Di Gio": "light-blue", // not stocked: nearest aquatic citrus
+  "CK1": "ck-one",
+  "1 Million Elixir": "one-million-elixir",
+  "Issey Miyake": "issey-miyake-pour-homme-l-eau-d",
+  "Terre D'Hermes": "terre-d-hermes",
+  "JPG Scandal Men": "scandal-for-men",
+  "Mugler Angel Men": "le-male", // not stocked: nearest sweet lavender-vanilla
+  "Arabian White Oud": "arabian-white-oud",
+  "Baccarat Rouge": "baccarat-rouge-540",
+  "Invictus": "invictus",
+  "Ted Lapidus": "lapidus-pour-homme",
   "Aramis 900": "aramis-900",
-  "Dior Sauvage": "dior-sauvage",
-  "Versace Dylan Blue": "versace-dylan-blue",
-  "Mont Blanc Legend": "mont-blanc-legend",
-  "Valentino Uomo": "valentino-uomo",
-  "Diesel Fuel For Life": "diesel-fuel-for-life",
-  "Versace Eros": "versace-eros",
-  "Tom Ford Black Orchid": "tom-ford-black-orchid",
-  "Bvlgari Man In Black": "bvlgari-man-in-black",
-  "Davidoff Cool Water": "davidoff-cool-water",
+  "Dior Sauvage": "sauvage",
+  "Versace Dylan Blue": "dylan-blue",
+  "Mont Blanc Legend": "legend",
+  "Valentino Uomo": "stronger-with-you", // not stocked: nearest warm sweet woody
+  "Diesel Fuel For Life": "fuel-for-life",
+  "Versace Eros": "eros-male",
+  "Tom Ford Black Orchid": "black-orchid",
+  "Bvlgari Man In Black": "bvlgari-man",
+  "Davidoff Cool Water": "cool-water",
   "Lacoste Essential": "lacoste-essential",
-  "Hugo Boss Bottled Tonic": "hugo-boss-bottled-tonic",
-  "Creed Aventus": "creed-aventus",
-  "Montale Black Aoud": "montale-black-aoud",
+  "Hugo Boss Bottled Tonic": "boss-bottled",
+  "Creed Aventus": "aventus",
+  "Montale Black Aoud": "black-aoud",
 };
 
 const womenNameMap: Record<string, string> = {
-  "D&G Light Blue": "dg-light-blue-women",
-  "D&G The One Women": "dg-the-one-women",
-  "Green Tea": "elizabeth-arden-green-tea",
-  "Elizabeth Arden Green Tea": "elizabeth-arden-green-tea",
-  "Tommy Girl": "tommy-hilfiger-tommy-girl",
-  "Lady Million": "paco-rabanne-lady-million",
-  "La Vie Est Belle": "lancome-la-vie-est-belle",
-  "CH Good Girl": "carolina-herrera-good-girl",
-  "Coco Mademoiselle": "chanel-coco-mademoiselle",
-  "J'adore": "dior-jadore",
-  "Dior Hypnotic Poison": "dior-hypnotic-poison",
-  "Portrait of a Lady": "frederic-malle-portrait-of-a-lady",
-  "YSL Black Opium": "ysl-black-opium",
-  "JPG Scandal Women": "jpg-scandal",
-  "Versace Eros Women": "versace-eros-pour-femme",
-  "Mugler Alien": "thierry-mugler-alien",
-  "Chanel No. 5": "chanel-no5",
-  "Mancera Rose Vanilla": "mancera-rose-vanille",
+  "D&G Light Blue": "light-blue-femme",
+  "D&G The One Women": "armani-si", // not stocked: nearest warm floral
+  "Green Tea": "happy", // not stocked: nearest bright citrus
+  "Elizabeth Arden Green Tea": "happy",
+  "Tommy Girl": "tommy-girl",
+  "Lady Million": "lady-million",
+  "La Vie Est Belle": "la-vie-est-belle",
+  "CH Good Girl": "good-girl",
+  "Coco Mademoiselle": "coco-mademoiselle",
+  "J'adore": "jadore",
+  "Dior Hypnotic Poison": "hypnotic-poison",
+  "Portrait of a Lady": "portrait-of-a-lady",
+  "YSL Black Opium": "black-opium",
+  "JPG Scandal Women": "scandal",
+  "Versace Eros Women": "eros-pour-femme",
+  "Mugler Alien": "alien",
+  "Chanel No. 5": "chanel-no-5",
+  "Mancera Rose Vanilla": "mod-vanilla", // not stocked: nearest vanilla
   "Gucci Rush": "gucci-rush",
   "Burberry Her": "burberry-her",
-  "Lacoste Touch of Pink": "lacoste-touch-of-pink",
+  "Lacoste Touch of Pink": "touch-of-pink",
+  "Arabian White Oud": "black-opium", // the oud is in the men's range; nearest dark women's scent
 };
 
 function resolveId(shortName: string, gender: "men" | "women" | "unisex"): string {
@@ -130,11 +135,9 @@ const womenMatrix: Record<string, string[]> = {
 
 // ─── Longevity scores ───
 const longevityMap: Record<string, number> = {
-  "tom-ford-black-orchid": 10, "mfk-baccarat-rouge-540": 10, "montale-arabian-white-oud": 10,
-  "montale-black-aoud": 10, "arabian-white-oud-women": 10, "mancera-rose-vanille": 10,
-  "dior-sauvage": 9, "creed-aventus": 9, "dior-hypnotic-poison": 9, "hermes-terre-dhermes": 9,
-  "paco-rabanne-one-million": 8, "paco-rabanne-one-million-elixir": 8, "thierry-mugler-alien": 8,
-  "chanel-no5": 8, "paco-rabanne-invictus": 8, "paco-rabanne-lady-million": 8,
+  "black-orchid": 10, "baccarat-rouge-540": 10, "arabian-white-oud": 10, "black-aoud": 10, "mod-vanilla": 10,
+  "sauvage": 9, "aventus": 9, "hypnotic-poison": 9, "terre-d-hermes": 9,
+  "one-million": 8, "one-million-elixir": 8, "alien": 8, "chanel-no-5": 8, "invictus": 8, "lady-million": 8,
 };
 
 function getLongevity(id: string): number {
@@ -445,7 +448,6 @@ const FindMyScentPage = () => {
     names = [...new Set(names)].slice(0, 3);
 
     // Resolve to perfume objects
-    const resolveGender = g === "unisex" ? "men" : g;
     const matchTypes: ("PERFECT" | "SAFE" | "WILDCARD")[] = ["PERFECT", "SAFE", "WILDCARD"];
     const persLabels: Record<string, string> = {
       Q: "quiet depth", C: "confident energy", M: "mysterious aura", A: "ambitious drive", P: "playful spirit",
@@ -454,28 +456,33 @@ const FindMyScentPage = () => {
       A: "confidence", B: "mystery", C: "warmth", D: "power", E: "elegance",
     };
 
-    return names.map((name, i) => {
+    const shopGender = g === "unisex" ? undefined : g;
+    const chosen: Perfume[] = [];
+    for (const name of names) {
       const id = resolveId(name, g === "unisex" ? "unisex" : g);
       const perfume = perfumes.find((p) => p.id === id);
-      if (!perfume) {
-        // fallback
-        const fallback = perfumes.find((p) => p.gender === resolveGender) || perfumes[0];
-        return {
-          perfume: fallback,
-          matchType: matchTypes[i] || "WILDCARD",
-          whyItFits: `Selected for your ${persLabels[pers] || "unique"} personality that radiates ${ampLabels[amp] || "style"}.`,
-          bestOccasion: occasionLabels[occ] || "Everyday",
-          longevity: getLongevity(fallback.id),
-        };
+      if (perfume && !chosen.some((c) => c.id === perfume.id)) chosen.push(perfume);
+    }
+    // A short list (two names landing on one product) is topped up from the same scent family, never at random
+    if (chosen.length < 3) {
+      const family = chosen[0] ? getScentFamily(chosen[0]) : undefined;
+      const pool = perfumes.filter(
+        (p) => (!shopGender || p.gender === shopGender) && !chosen.some((c) => c.id === p.id) && getProfile(p.id),
+      );
+      const sameFamily = pool.filter((p) => family && getScentFamily(p) === family);
+      for (const p of [...sameFamily, ...pool]) {
+        if (chosen.length >= 3) break;
+        if (!chosen.some((c) => c.id === p.id)) chosen.push(p);
       }
-      return {
-        perfume,
-        matchType: matchTypes[i] || "WILDCARD",
-        whyItFits: `Selected for your ${persLabels[pers] || "unique"} personality that radiates ${ampLabels[amp] || "style"}.`,
-        bestOccasion: occasionLabels[occ] || "Everyday",
-        longevity: getLongevity(perfume.id),
-      };
-    });
+    }
+
+    return chosen.slice(0, 3).map((perfume, i) => ({
+      perfume,
+      matchType: matchTypes[i] || "WILDCARD",
+      whyItFits: `Selected for your ${persLabels[pers] || "unique"} personality that radiates ${ampLabels[amp] || "style"}.`,
+      bestOccasion: occasionLabels[occ] || "Everyday",
+      longevity: getLongevity(perfume.id),
+    }));
   };
 
   const handleSend = () => {
@@ -648,6 +655,7 @@ const ResultCards = ({
 const ChatbotDiscountCapture = ({ userName }: { userName: string }) => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [code, setCode] = useState<string | null>(null);
 
@@ -662,6 +670,10 @@ const ChatbotDiscountCapture = ({ userName }: { userName: string }) => {
     e.preventDefault();
     if (!email.trim() || !phone.trim()) {
       toast.error("Please add your email and phone number.");
+      return;
+    }
+    if (!consent) {
+      toast.error("Please tick the box so we may send you your code and offers.");
       return;
     }
     setSubmitting(true);
@@ -742,9 +754,21 @@ const ChatbotDiscountCapture = ({ userName }: { userName: string }) => {
           maxLength={20}
           className="w-full border border-border bg-background px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none rounded-lg"
         />
+        <label className="flex items-start gap-3 py-1 text-left text-xs leading-relaxed text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
+            required
+          />
+          <span>
+            I agree that Scent Studio may email and WhatsApp me my code and occasional offers. I can unsubscribe at any time.
+          </span>
+        </label>
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || !consent}
           className="w-full bg-primary px-6 py-3 font-sans text-xs uppercase tracking-[0.25em] text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-60"
         >
           {submitting ? "Generating…" : "Claim 10% Off"}
@@ -786,7 +810,7 @@ const ResultCard = ({
     window.open(`https://wa.me/27761328213?text=${encodeURIComponent(message)}`, "_blank");
   };
 
-  const image = getPerfumeImage(perfume.gender, perfume.category);
+  const profile = getProfile(perfume.id);
 
   return (
     <div className="bg-card border border-border rounded-xl overflow-hidden">
@@ -805,33 +829,25 @@ const ResultCard = ({
             </h3>
             <p className="font-sans text-xs tracking-wider text-muted-foreground uppercase">{perfume.category}</p>
           </div>
-          {image && (
-            <img
-              src={image}
-              alt={perfume.name}
-              className="w-16 h-20 object-cover rounded-lg"
-            />
-          )}
+          <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg">
+            <ProductVisual perfume={perfume} />
+          </div>
         </div>
 
         {/* Why it fits */}
         <p className="font-body text-sm text-muted-foreground mb-3 italic">"{whyItFits}"</p>
 
-        {/* Notes */}
-        <div className="grid grid-cols-3 gap-2 mb-3 text-xs">
-          <div>
-            <p className="font-sans text-[10px] tracking-wider text-primary uppercase mb-1">Top</p>
-            <p className="font-body text-muted-foreground">{perfume.notes.top.join(", ")}</p>
+        {/* Notes: only the real pyramid from perfume-profiles; nothing shown where we have none yet */}
+        {profile && (
+          <div className="grid grid-cols-3 gap-2 mb-3 text-xs">
+            {([["Top", profile.notes.top], ["Heart", profile.notes.middle], ["Base", profile.notes.base]] as const).map(([label, notes]) => (
+              <div key={label}>
+                <p className="font-sans text-[10px] tracking-wider text-primary uppercase mb-1">{label}</p>
+                <p className="font-body text-muted-foreground">{notes.join(", ")}</p>
+              </div>
+            ))}
           </div>
-          <div>
-            <p className="font-sans text-[10px] tracking-wider text-primary uppercase mb-1">Heart</p>
-            <p className="font-body text-muted-foreground">{perfume.notes.middle.join(", ")}</p>
-          </div>
-          <div>
-            <p className="font-sans text-[10px] tracking-wider text-primary uppercase mb-1">Base</p>
-            <p className="font-body text-muted-foreground">{perfume.notes.base.join(", ")}</p>
-          </div>
-        </div>
+        )}
 
         {/* Occasion + Longevity */}
         <div className="flex items-center gap-4 mb-4 text-xs">

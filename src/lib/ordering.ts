@@ -1,9 +1,11 @@
 // How customers can order right now.
 //
-// Online card payments (Yoco) are switched off while the payment system is being
-// fixed; every order goes through WhatsApp instead. Flip this to true once Yoco
-// payments are confirmed working end to end.
-export const ONLINE_PAYMENTS_ENABLED = false;
+// Online card payments (Yoco) stay off unless the build sets VITE_ONLINE_PAYMENTS=true.
+// While off, every order goes through WhatsApp. To test: put a Yoco *test* secret key in
+// the create-order function's YOCO_SECRET_KEY, build a preview with VITE_ONLINE_PAYMENTS=true,
+// and pay with Yoco's test card. Go live by swapping in the live key and setting the
+// variable in the production build.
+export const ONLINE_PAYMENTS_ENABLED = import.meta.env.VITE_ONLINE_PAYMENTS === "true";
 
 export const WHATSAPP_NUMBER = "27761328213";
 export const WHATSAPP_DISPLAY = "076 132 8213";

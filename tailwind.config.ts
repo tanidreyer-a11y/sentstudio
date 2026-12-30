@@ -14,9 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Cormorant Garamond', 'serif'],
-        sans: ['Raleway', 'sans-serif'],
+        display: ['Bodoni Moda', 'Didot', 'serif'],
+        body: ['Manrope', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        accent: ['Cormorant Garamond', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

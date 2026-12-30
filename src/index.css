@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,54 +6,60 @@
 
 @layer base {
   :root {
-    --background: 20 10% 7%;
-    --foreground: 40 20% 90%;
+    /* Night atelier: warm black, antique gold, ivory. Sampled from the brand references. */
+    --background: 30 12% 4%;
+    --foreground: 38 30% 88%;
 
-    --card: 20 8% 12%;
-    --card-foreground: 40 20% 90%;
+    --card: 30 9% 8%;
+    --card-foreground: 38 30% 88%;
 
-    --popover: 20 8% 12%;
-    --popover-foreground: 40 20% 90%;
+    --popover: 30 9% 8%;
+    --popover-foreground: 38 30% 88%;
 
-    --primary: 40 60% 55%;
-    --primary-foreground: 20 10% 7%;
+    --primary: 39 48% 58%;
+    --primary-foreground: 30 12% 5%;
 
-    --secondary: 20 8% 16%;
-    --secondary-foreground: 40 20% 85%;
+    --secondary: 30 8% 10%;
+    --secondary-foreground: 38 25% 84%;
 
-    --muted: 20 6% 18%;
-    --muted-foreground: 30 10% 55%;
+    --muted: 30 6% 13%;
+    --muted-foreground: 36 10% 62%;
 
-    --accent: 40 60% 55%;
-    --accent-foreground: 20 10% 7%;
+    --accent: 39 48% 58%;
+    --accent-foreground: 30 12% 5%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 38 30% 96%;
 
-    --border: 30 8% 20%;
-    --input: 30 8% 20%;
-    --ring: 40 60% 55%;
+    --border: 36 12% 17%;
+    --input: 36 12% 19%;
+    --ring: 39 48% 58%;
 
-    --radius: 0.25rem;
+    --radius: 0.125rem;
 
-    --gold: 40 60% 55%;
-    --gold-light: 40 50% 70%;
-    --gold-dark: 35 55% 40%;
-    --cream: 40 30% 92%;
-    --noir: 20 10% 4%;
+    --gold: 39 48% 58%;
+    --gold-light: 40 55% 74%;
+    --gold-dark: 37 45% 38%;
+    --cream: 38 33% 90%;
+    --noir: 30 14% 3%;
 
-    --sidebar-background: 20 10% 7%;
-    --sidebar-foreground: 40 20% 90%;
-    --sidebar-primary: 40 60% 55%;
-    --sidebar-primary-foreground: 20 10% 7%;
-    --sidebar-accent: 20 8% 16%;
-    --sidebar-accent-foreground: 40 20% 90%;
-    --sidebar-border: 30 8% 20%;
-    --sidebar-ring: 40 60% 55%;
+    --sidebar-background: 30 12% 4%;
+    --sidebar-foreground: 38 30% 88%;
+    --sidebar-primary: 39 48% 58%;
+    --sidebar-primary-foreground: 30 12% 5%;
+    --sidebar-accent: 30 8% 10%;
+    --sidebar-accent-foreground: 38 30% 88%;
+    --sidebar-border: 36 12% 17%;
+    --sidebar-ring: 39 48% 58%;
 
-    --font-display: 'Playfair Display', serif;
-    --font-body: 'Cormorant Garamond', serif;
-    --font-sans: 'Raleway', sans-serif;
+    --font-display: 'Bodoni Moda', 'Didot', serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-accent: 'Cormorant Garamond', serif;
+
+    /* Motion tokens (Emil Kowalski's curves) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
 }
 
@@ -62,16 +68,29 @@
     @apply border-border;
   }
 
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  ::selection { background: hsl(var(--primary) / 0.85); color: hsl(var(--primary-foreground)); }
+  :focus-visible { outline: 1px solid hsl(var(--primary)); outline-offset: 3px; }
+  html { scrollbar-color: hsl(var(--gold-dark)) hsl(var(--background)); scrollbar-width: thin; }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     font-weight: 400;
+    font-feature-settings: "ss01", "tnum" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 }
 
@@ -131,4 +150,55 @@
     animation: fade-up 0.8s ease-out 0.6s forwards;
     opacity: 0;
   }
+}
+
+@layer components {
+  /* Display type, sized off the viewport so the wordmark carries the page */
+  .type-mega { font-family: var(--font-display); font-weight: 400; line-height: 0.82; letter-spacing: -0.035em; font-size: clamp(4.5rem, 19vw, 21rem); }
+  .type-display { font-family: var(--font-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.025em; font-size: clamp(2.75rem, 7vw, 6rem); }
+  .type-title { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; font-size: clamp(2rem, 4.2vw, 3.75rem); }
+  .type-accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .type-label { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+
+  .gold-text { color: hsl(var(--gold-light)); }
+  .gold-foil {
+    background: linear-gradient(180deg, hsl(42 62% 80%) 0%, hsl(39 50% 60%) 46%, hsl(36 46% 40%) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Buttons: one primary, one quiet. Press feedback per Emil Kowalski. */
+  .btn-gold, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding: 0 1.75rem; border-radius: 999px;
+    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .btn-gold { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .btn-ghost { border: 1px solid hsl(var(--gold) / 0.45); color: hsl(var(--foreground)); }
+  .btn-gold:active, .btn-ghost:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-gold:hover { background: hsl(var(--gold-light)); }
+    .btn-ghost:hover { border-color: hsl(var(--gold)); color: hsl(var(--gold-light)); }
+  }
+
+  /* Film grain over dark photography so flat blacks never look digital */
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Studio set behind a cut-out bottle: one warm key light from the left, floor falling to black */
+  .studio-set {
+    background:
+      radial-gradient(60% 55% at 38% 38%, hsl(var(--set-tint, 39 40% 40%) / 0.28), transparent 70%),
+      radial-gradient(80% 30% at 50% 92%, hsl(30 10% 12%), transparent 70%),
+      hsl(var(--noir));
+  }
+  .bottle-shadow { filter: drop-shadow(0 30px 28px rgb(0 0 0 / 0.55)) drop-shadow(-14px 6px 22px rgb(0 0 0 / 0.35)); }
+
+  .marquee-track { animation: marquee 38s linear infinite; }
+  @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation-duration: 120s; } }
+
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent); }
 }
