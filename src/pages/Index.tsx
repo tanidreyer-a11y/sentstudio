@@ -6,7 +6,6 @@ import HomeHero from "@/components/home/HomeHero";
 import Marquee from "@/components/home/Marquee";
 import Statement from "@/components/home/Statement";
 import Collections from "@/components/home/Collections";
-import CurvedGallery from "@/components/home/CurvedGallery";
 import Classics from "@/components/home/Classics";
 import Spotlight from "@/components/home/Spotlight";
 import ScentFamilies from "@/components/home/ScentFamilies";
@@ -38,7 +37,6 @@ const Index = () => {
       <ScentFamilies />
       <Classics />
       <Spotlight id="aventus" />
-      <CurvedGallery />
       <WhyScentStudio />
       <MatchMoment />
       <DiscountCaptureSection />

@@ -68,7 +68,7 @@ const Header = () => {
           className={cn(
             "transition-[background-color,border-color,backdrop-filter] duration-300",
             scrolled || isOpen
-              ? "border-b border-border/60 bg-background/75 backdrop-blur-xl"
+              ? "border-b border-border/60 bg-background/95 backdrop-blur-xl"
               : "border-b border-transparent bg-transparent",
           )}
         >

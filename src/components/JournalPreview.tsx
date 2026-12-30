@@ -6,7 +6,7 @@ const JournalPreview = () => {
   if (posts.length === 0) return null;
 
   return (
-    <section className="bg-background px-5 pb-20 pt-4 md:px-10 md:pb-28">
+    <section className="sec !pt-0 bg-background">
       <div className="mx-auto max-w-[1500px]">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="type-title text-foreground">From the <span className="italic gold-text">journal</span></h2>

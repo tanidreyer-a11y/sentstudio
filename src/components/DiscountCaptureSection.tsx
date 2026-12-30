@@ -79,7 +79,7 @@ const DiscountCaptureSection = () => {
     : "#";
 
   return (
-    <section className="bg-background px-5 py-24 md:px-10 md:py-32" aria-labelledby="offer-title">
+    <section className="sec bg-background" aria-labelledby="offer-title">
       <div className="mx-auto max-w-[1500px]">
         <div className="grid items-center gap-10 border border-primary/35 p-6 md:grid-cols-2 md:gap-16 md:p-14">
           <div>

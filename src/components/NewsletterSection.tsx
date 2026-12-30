@@ -42,7 +42,7 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-background px-5 py-20 md:px-10 md:py-32" aria-labelledby="newsletter-title">
+    <section ref={root} className="relative sec !pt-0 overflow-hidden bg-background" aria-labelledby="newsletter-title">
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
         <div className="nl-fan flex justify-center py-6 md:order-none">
           <Tilt max={9} className="relative aspect-[4/5] w-[52vw] max-w-[330px] [transform-style:preserve-3d] md:w-[23vw]">

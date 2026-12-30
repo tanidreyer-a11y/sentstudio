@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { getPerfumeById, type Perfume } from "@/data/perfumes";
 import { getProfile } from "@/data/perfume-profiles";
 import { useCart } from "@/contexts/CartContext";
 import { categoryLabel, getCategory } from "@/lib/perfume-images";
+import { gsap, prefersReducedMotion } from "@/lib/motion";
 import RiseTitle from "@/components/motion/RiseTitle";
-import { cn } from "@/lib/utils";
-
 import shelf from "@/assets/editorial/bookshelf.webp";
 import roseCap from "@/assets/editorial/rose-gold-cap.webp";
 import citrus from "@/assets/editorial/citrus-dark.webp";
@@ -17,81 +15,139 @@ import rose from "@/assets/editorial/red-rose.webp";
 import desk from "@/assets/editorial/desk.webp";
 import pear from "@/assets/editorial/pear-coffee.webp";
 import car from "@/assets/editorial/car-bonnet.webp";
+import necklace from "@/assets/editorial/gold-necklace.webp";
+import watch from "@/assets/editorial/hand-gold-watch.webp";
+import marble from "@/assets/editorial/marble-flatlay.webp";
+import flatlay from "@/assets/editorial/black-flatlay.webp";
+import bracelet from "@/assets/editorial/hand-bracelet.webp";
 
 const photo: Record<string, string> = {
-  aventus: shelf, "lady-million": roseCap, sauvage: citrus, "good-girl": rose, "bleu-de-chanel": desk, "black-opium": pear, "one-million": car,
+  aventus: shelf, "lady-million": roseCap, sauvage: citrus, "good-girl": rose, "bleu-de-chanel": desk, "black-opium": pear,
+  "one-million": car, jadore: necklace, "eros-male": watch, "la-vie-est-belle": marble, "baccarat-rouge-540": flatlay, "coco-mademoiselle": bracelet,
 };
-const ids = Object.keys(photo);
+const items = Object.keys(photo).map((id) => getPerfumeById(id)).filter(Boolean) as Perfume[];
+const n = items.length;
+const wrap = gsap.utils.wrap(0, n);
 
-const LovedCard = ({ perfume, active, side }: { perfume: Perfume; active: boolean; side: number }) => {
-  const { addToCart } = useCart();
-  const size = perfume.prices["50ml"] != null ? "50ml" : "30ml";
-  const price = perfume.prices[size] ?? 0;
-  const add = () => {
-    addToCart({ perfumeId: perfume.id, name: perfume.name, size, price, gender: perfume.gender });
-    toast.success(`${perfume.name} ${size} added to your cart`);
-  };
-  return (
-    <article className={cn("group relative border p-3 transition-[transform,opacity,border-color] duration-500 md:p-4", active ? "border-foreground/25" : "border-border opacity-45")} style={{ transitionTimingFunction: "var(--ease-out)", transform: active ? "perspective(1100px)" : `perspective(1100px) rotateY(${side * -20}deg) scale(0.92)` }}>
-      <Link to={`/perfume/${perfume.id}`} className="block">
-        <div className="mb-3 flex justify-between text-xs text-muted-foreground">
-          <span>{perfume.gender === "men" ? "For him" : "For her"}</span>
-          <span>{categoryLabel[getCategory(perfume)]}</span>
-        </div>
-        <div className="relative aspect-[4/4.6] md:aspect-auto md:h-[clamp(240px,44svh,460px)] overflow-hidden">
-          <img src={photo[perfume.id]} alt={`Scent Studio oil inspired by ${perfume.name}`} loading="lazy" decoding="async" draggable={false} className="col-img h-full w-full object-cover" />
-        </div>
-        <div className="mt-4 flex items-baseline justify-between gap-3">
-          <h3 className="truncate font-display text-2xl text-foreground"><span className="block font-sans text-xs text-muted-foreground">Inspired by</span>{perfume.name}</h3>
-          <span className="shrink-0 text-sm text-gold-light">{size} R{price}</span>
-        </div>
-        <p className="mt-1 line-clamp-2 min-h-[2.8em] text-sm leading-[1.4] text-muted-foreground">{getProfile(perfume.id)?.description.split(/[:.]/)[0]}.</p>
-      </Link>
-      <button
-        onClick={add}
-        tabIndex={active ? 0 : -1}
-        className={cn("mt-3 flex min-h-11 w-full items-center justify-center gap-2 border border-primary/50 text-sm text-gold-light transition-[background-color,color,transform] duration-200 hover:bg-primary hover:text-primary-foreground active:scale-[0.98]", !active && "pointer-events-none")}
-      >
-        <Plus size={16} aria-hidden /> Add to cart
-      </button>
-    </article>
-  );
-};
-
-/** Three across: the middle card is lit, its neighbours wait in the dark. */
+/**
+ * Photos hung on the inside of a curved wall. It is one still object: scrolling passes it by.
+ * Arrows, a swipe or a tap on a photo turn the wall.
+ */
 const Classics = () => {
-  const items = ids.map((id) => getPerfumeById(id)).filter(Boolean) as Perfume[];
-  const [viewport, embla] = useEmblaCarousel({ loop: true, align: "center", skipSnaps: false, duration: 26 });
+  const stage = useRef<HTMLDivElement>(null);
+  const pos = useRef({ v: 0 });
+  const drag = useRef<{ x: number; from: number; t: number; lastX: number; speed: number } | null>(null);
+  const moved = useRef(false);
+  const unit = useRef(1);
   const [selected, setSelected] = useState(0);
-  const onSelect = useCallback(() => embla && setSelected(embla.selectedScrollSnap()), [embla]);
+  // Photos turned out of sight must still be ready, so they all load together one screen early
+  const [near, setNear] = useState(false);
   useEffect(() => {
-    if (!embla) return;
-    onSelect();
-    embla.on("select", onSelect);
-    return () => { embla.off("select", onSelect); };
-  }, [embla, onSelect]);
-  const arrow = "grid h-11 w-11 place-items-center text-foreground/80 transition-[color,transform] duration-200 hover:text-primary active:scale-[0.94]";
+    if (!stage.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "120% 0px" });
+    io.observe(stage.current);
+    return () => io.disconnect();
+  }, []);
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
+
+  const draw = useCallback(() => {
+    const el = stage.current;
+    if (!el) return;
+    const W = el.clientWidth;
+    const phone = W < 768;
+    const w = phone ? W * 0.215 : Math.min(W * 0.125, 220);
+    const step = w + (phone ? 8 : W * 0.012);
+    const radius = W * (phone ? 0.6 : 0.46);
+    unit.current = step;
+    el.style.perspective = `${W * (phone ? 0.62 : 0.52)}px`;
+    Array.from(el.children).forEach((c, i) => {
+      const card = c as HTMLElement;
+      const s = gsap.utils.wrap(-n / 2, n / 2, i - pos.current.v) * step;
+      const a = s / radius;
+      const off = Math.abs(a) > 1.3;
+      card.style.visibility = off ? "hidden" : "visible";
+      if (off) return;
+      card.style.width = `${w}px`;
+      card.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * radius}px,0,${(1 - Math.cos(a)) * radius}px) rotateY(${-a}rad)`;
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    draw();
+    const ro = new ResizeObserver(draw);
+    if (stage.current) ro.observe(stage.current);
+    return () => ro.disconnect();
+  }, [draw]);
+  useEffect(() => { const p = pos.current; return () => gsap.killTweensOf(p); }, []);
+
+  const turnTo = (target: number) => {
+    setSelected(wrap(target));
+    gsap.to(pos.current, { v: target, duration: prefersReducedMotion() ? 0 : 0.75, ease: "power3.out", overwrite: true, onUpdate: draw });
+  };
+  const turn = (by: number) => turnTo(Math.round(pos.current.v) + by);
+
+  const down = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    gsap.killTweensOf(pos.current);
+    moved.current = false;
+    drag.current = { x: e.clientX, from: pos.current.v, t: e.timeStamp, lastX: e.clientX, speed: 0 };
+  };
+  const move = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!moved.current && Math.abs(dx) > 6) { moved.current = true; stage.current?.setPointerCapture(e.pointerId); }
+    if (!moved.current) return;
+    const dt = Math.max(1, e.timeStamp - d.t);
+    d.speed = (e.clientX - d.lastX) / dt;
+    d.t = e.timeStamp;
+    d.lastX = e.clientX;
+    pos.current.v = d.from - dx / unit.current;
+    draw();
+  };
+  const up = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    // A quick flick carries on for a photo or two
+    turnTo(Math.round(pos.current.v - gsap.utils.clamp(-2, 2, (d.speed * 140) / unit.current)));
+  };
+  const tap = (i: number) => {
+    if (moved.current) return;
+    if (i === selected) navigate(`/perfume/${items[i].id}`);
+    else turnTo(Math.round(pos.current.v) + gsap.utils.wrap(-n / 2, n / 2, i - selected));
+  };
+
+  const p = items[selected];
+  const size = p.prices["50ml"] != null ? "50ml" : "30ml";
+  const price = p.prices[size] ?? 0;
+  const arrow = "absolute z-10 grid h-12 w-12 max-md:-bottom-[4.4rem] md:top-1/2 md:-translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_24px_rgb(0_0_0/0.5)] transition-transform duration-200 hover:scale-105 active:scale-95 md:h-14 md:w-14";
 
   return (
-    <section className="overflow-hidden bg-background pb-24 md:pb-40" aria-labelledby="classics-title">
-      <RiseTitle id="classics-title" className="mb-10 px-5 text-center md:mb-14" parts={[{ text: "Start with a" }, { text: "classic", em: true }]} />
-      <div ref={viewport} className="mx-auto max-w-[1500px]">
-        <div className="flex touch-pan-y">
-          {items.map((p, i) => (
-            <div key={p.id} className="min-w-0 shrink-0 grow-0 basis-[78%] px-1.5 sm:basis-[46%] md:px-4 lg:basis-[27%]">
-              <LovedCard perfume={p} active={i === selected} side={Math.sign(((i - selected + items.length + 3) % items.length) - 3)} />
-            </div>
+    <section className="sec !px-0 overflow-hidden bg-background" aria-labelledby="classics-title">
+      <RiseTitle id="classics-title" className="px-5 text-center" parts={[{ text: "Start with a" }, { text: "classic", em: true }]} />
+      <div className="relative mt-4 md:mt-2">
+        <div ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+          className="relative h-[70vw] max-h-[440px] cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[min(34vw,64svh)] md:max-h-none">
+          {items.map((x, i) => (
+            <button key={x.id} onClick={() => tap(i)} aria-label={i === selected ? `See ${x.name}` : `Show ${x.name}`} tabIndex={i === selected ? 0 : -1}
+              className="group absolute left-1/2 top-1/2 aspect-[10/20] overflow-hidden bg-card will-change-transform md:aspect-[4/5]">
+              <img src={photo[x.id]} alt={`Scent Studio oil inspired by ${x.name}`} loading={near ? "eager" : "lazy"} decoding="async" draggable={false} className="col-img h-full w-full object-cover" />
+            </button>
           ))}
         </div>
+        <button onClick={() => turn(-1)} aria-label="Previous fragrance" className={`${arrow} left-3 md:left-8`}><ArrowLeft size={20} strokeWidth={1.75} /></button>
+        <button onClick={() => turn(1)} aria-label="Next fragrance" className={`${arrow} right-3 md:right-8`}><ArrowRight size={20} strokeWidth={1.75} /></button>
       </div>
-      <div className="mt-8 flex items-center justify-center">
-        <button onClick={() => embla?.scrollPrev()} className={arrow} aria-label="Previous fragrance"><ArrowLeft size={18} strokeWidth={1.5} /></button>
-        {items.map((p, i) => (
-          <button key={p.id} onClick={() => embla?.scrollTo(i)} aria-label={`Show ${p.name}`} aria-current={i === selected} className="grid h-11 w-6 place-items-center">
-            <span className={cn("h-2 w-2 rounded-full border border-foreground/60 transition-colors duration-200", i === selected && "border-primary bg-primary")} />
-          </button>
-        ))}
-        <button onClick={() => embla?.scrollNext()} className={arrow} aria-label="Next fragrance"><ArrowRight size={18} strokeWidth={1.5} /></button>
+      <div key={p.id} className="pop-in mx-auto max-w-md px-5 text-center" aria-live="polite">
+        <p className="text-sm text-muted-foreground">{p.gender === "men" ? "For him" : "For her"}, {categoryLabel[getCategory(p)].toLowerCase()}</p>
+        <h3 className="mt-1 font-display text-[1.9rem] leading-[1.15] text-foreground md:text-5xl">{p.name}</h3>
+        <p className="mx-auto mt-3 min-h-[3em] max-w-[30ch] md:max-w-[36ch] leading-relaxed text-muted-foreground">{getProfile(p.id)?.description.split(/[:.]/)[0]}.</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <button className="btn-gold" onClick={() => { addToCart({ perfumeId: p.id, name: p.name, size, price, gender: p.gender }); toast.success(`${p.name} ${size} added to your cart`); }}><Plus size={16} aria-hidden /> Add {size}, R{price}</button>
+          <Link to={`/perfume/${p.id}`} className="btn-ghost">See the notes</Link>
+        </div>
       </div>
     </section>
   );

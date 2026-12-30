@@ -43,7 +43,7 @@ const Statement = () => {
     gsap.from(".st-after", { opacity: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: ".st-after", start: "top 82%", once: true } });
   });
   return (
-    <section ref={root} className="bg-background px-5 pb-20 pt-24 md:px-10 md:pb-28 md:pt-36">
+    <section ref={root} className="sec bg-background">
       {/* the hidden copy holds the finished height, so opening photos never push the page */}
       <div className="mx-auto grid max-w-[1120px]"><Line /><Line live /></div>
       <div className="st-after mx-auto mt-12 max-w-md text-center">

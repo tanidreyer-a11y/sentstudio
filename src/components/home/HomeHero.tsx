@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { gsap, prefersReducedMotion, scrollToTarget, ScrollTrigger } from "@/lib/motion";
-import RingBadge from "@/components/motion/RingBadge";
 import LogoReveal, { REVEAL_OPENS, shouldReveal } from "@/components/motion/LogoReveal";
 import light from "@/assets/hero/a-light.webp";
 import wallLeft from "@/assets/hero/a-left.webp";
@@ -12,6 +11,7 @@ import gap from "@/assets/hero/a-gap.webp";
 import rock from "@/assets/hero/b-rock.webp";
 import bottleB from "@/assets/hero/b-bottle.webp";
 import closeUp from "@/assets/hero/c-close.webp";
+import closeBottle from "@/assets/hero/c-bottle.webp";
 
 /* Everything below is in the pixels of the original photos (2720 x 1530; the close-up is 2336 x 1752).
    All three bottles are lined up on the printed SCENT STUDIO line: its centre, its width, its angle. */
@@ -40,7 +40,7 @@ const HomeHero = () => {
     if (!section || !box) return;
     const q = (name: string) => box.querySelector<HTMLElement>(`[data-l="${name}"]`)!;
     const el = {
-      light: q("light"), gap: q("gap"), left: q("left"), right: q("right"), a: q("a"), rock: q("rock"), word: q("word"), b: q("b"), c: q("c"),
+      light: q("light"), gap: q("gap"), left: q("left"), right: q("right"), a: q("a"), rock: q("rock"), word: q("word"), b: q("b"), c: q("c"), front: q("front"), top: q("top"),
       one: q("one"), two: q("two"), scent: q("scent"), studio: q("studio"), end: q("end"), fade: q("fade"),
     };
     const still = prefersReducedMotion();
@@ -89,6 +89,8 @@ const HomeHero = () => {
       paint(el.a, 1 - step(p, 0.245, 0.255), at(LABEL_A.x - 960, LABEL_A.y - 150, sizeA, LABEL_A.w, tilt - LABEL_A.tilt));
       paint(el.b, toB * (1 - step(p, 0.735, 0.77)), at(LABEL_B.x - 1720, LABEL_B.y - 280, sizeB, LABEL_B.w, tilt));
       paint(el.c, toC, at(LABEL_C.x, LABEL_C.y, sizeC, LABEL_C.w, 0));
+      // The same bottle again, on its own layer, so SCENT can pass behind it
+      paint(el.front, toC, at(LABEL_C.x - 880, LABEL_C.y - 440, sizeC, LABEL_C.w, 0));
 
       // Words
       const one = 1 - step(p, 0.05, 0.13);
@@ -97,8 +99,9 @@ const HomeHero = () => {
       const end = step(p, 0.82, 0.9);
       paint(el.one, one, `translate3d(0,${(1 - one) * -40}px,0)`);
       paint(el.two, two, `translate3d(${p < 0.44 ? (1 - two) * -36 : 0}px,0,0)`);
-      paint(el.scent, name, `translate3d(${(name - 1) * 14}vw,0,0)`);
-      paint(el.studio, name, `translate3d(${(1 - name) * 14}vw,0,0)`);
+      paint(el.scent, name, `translate3d(0,${(1 - name) * 0.7}em,0)`);
+      paint(el.studio, name, `translate3d(0,${(1 - name) * 0.7}em,0) scale(${mix(1.12, 1, name)})`);
+      paint(el.top, 1 - name);
       paint(el.end, end, `translate3d(0,${(1 - end) * 20}px,0)`);
       paint(el.fade, Math.max(phone ? 1 - clear : 0, end));
     };
@@ -122,10 +125,12 @@ const HomeHero = () => {
       by = phone ? drop : (vh - H * k) * 0.7;
       poseA = { x: ax + LABEL_A.x * k, y: ay + LABEL_A.y * k, w: LABEL_A.w * k };
       poseB = { x: bx + LABEL_B.x * k, y: by + LABEL_B.y * k, w: LABEL_B.w * k };
-      const wide = phone ? Math.min(vw * 0.42, vh * 0.2) : Math.min(vh * 0.27, vw * 0.2);
-      // Half the drawn bottle, so SCENT and STUDIO can sit right beside it at any screen shape
-      box.style.setProperty("--half", `${wide * 0.69}px`);
-      poseC = { x: vw / 2, y: vh * (phone ? 0.555 : 0.6), w: wide };
+      const wide = phone ? Math.min(vw * 0.46, vh * 0.215) : Math.min(vh * 0.265, vw * 0.2);
+      poseC = { x: vw / 2, y: vh * (phone ? 0.53 : 0.68), w: wide };
+      // The words are placed from the bottle itself: SCENT at the cap, STUDIO across the base
+      box.style.setProperty("--name", `${phone ? Math.min(vw * 0.196, vh * 0.13) : Math.min(vh * 0.19, vw * 0.115)}px`);
+      box.style.setProperty("--cap", `${poseC.y - wide * 1.555}px`);
+      box.style.setProperty("--base", `${poseC.y + wide * 0.29}px`);
 
       size(el.light, W * k, H * k);
       size(el.left, 1500 * k, H * k);
@@ -138,6 +143,8 @@ const HomeHero = () => {
       size(el.a, 760 * sizeA, 1260 * sizeA);
       size(el.b, 460 * sizeB, 1030 * sizeB);
       size(el.c, 2336 * sizeC, 1752 * sizeC);
+      size(el.front, 580 * sizeC, 850 * sizeC);
+      el.front.style.transformOrigin = `${(LABEL_C.x - 880) * sizeC}px ${(LABEL_C.y - 440) * sizeC}px`;
       el.a.style.transformOrigin = `${(LABEL_A.x - 960) * sizeA}px ${(LABEL_A.y - 150) * sizeA}px`;
       el.b.style.transformOrigin = `${(LABEL_B.x - 1720) * sizeB}px ${(LABEL_B.y - 280) * sizeB}px`;
       el.c.style.transformOrigin = `${LABEL_C.x * sizeC}px ${LABEL_C.y * sizeC}px`;
@@ -181,13 +188,14 @@ const HomeHero = () => {
         <img data-l="right" src={wallRight} alt="" className="hero-layer" />
 
         <img data-l="c" src={closeUp} alt="" className="hero-layer" />
+        <p data-l="scent" aria-hidden className="hero-layer hero-name hero-glow select-none !top-[calc(var(--cap)_-_0.76em)]">SCENT</p>
+        <img data-l="front" src={closeBottle} alt="" className="hero-layer" />
         <img data-l="b" src={bottleB} alt="" className="hero-layer" />
         <img data-l="a" src={bottleA} alt="Scent Studio perfume bottle with a black knurled cap, held in a crack between two walls of black rock" {...{ fetchpriority: "high" }} className="hero-layer" />
 
-        <div aria-hidden className="absolute inset-x-0 top-0 h-[24svh] bg-gradient-to-b from-[#0a0a0b] from-15% via-[#0a0a0b]/75 via-50% to-transparent" />
+        <div data-l="top" aria-hidden className="hero-layer h-[24svh] w-full bg-gradient-to-b from-[#0a0a0b] from-15% via-[#0a0a0b]/75 via-50% to-transparent" />
         <div data-l="fade" aria-hidden className="hero-layer !bottom-0 !top-auto h-[46%] w-full bg-gradient-to-t from-[#0a0a0b] from-35% via-[#0a0a0b]/80 via-60% to-transparent" />
-        <p data-l="scent" aria-hidden className="hero-layer !top-[14svh] w-full select-none text-center font-display text-[min(37vw,17svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-auto md:!right-[calc(50%_+_var(--half)_+_2vw)] md:!top-[43svh] md:w-auto md:text-[10.4vw]">SCENT</p>
-        <p data-l="studio" aria-hidden className="hero-layer !top-[65svh] w-full select-none text-center font-display text-[min(32vw,14.8svh)] leading-[0.8] tracking-[-0.03em] text-[hsl(var(--gold))] md:!left-[calc(50%_+_var(--half)_+_2vw)] md:!top-[43svh] md:w-auto md:text-[10.4vw]">STUDIO</p>
+        <p data-l="studio" aria-hidden className="hero-layer hero-name select-none !top-[var(--base)]">STUDIO</p>
 
         <div data-l="one" className="hero-layer !bottom-8 !top-auto w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[36vw] md:pl-10 md:pr-0">
           <p className="hero-caps">{lines("A scent", "that stays")}</p>
@@ -201,16 +209,13 @@ const HomeHero = () => {
           <Link to="/find-my-scent" className="btn-ghost mt-5 md:mt-8">Find my scent</Link>
         </div>
 
-        <div data-l="end" className="hero-layer !bottom-0 !top-auto w-full">
-          <div className="mx-auto grid max-w-[1500px] items-end gap-6 px-5 pb-8 md:grid-cols-[1fr_auto_1fr] md:px-10 md:pb-10">
-            <p className="hidden font-display text-3xl leading-[1.05] text-foreground md:block">Made to be<br />remembered.</p>
-            <div className="text-center">
-              <p className="mx-auto mb-5 max-w-[24rem] leading-relaxed text-foreground/85">Musky, fresh, luxury and sweet.</p>
+        <div data-l="end" className="hero-layer !bottom-0 !top-auto w-full md:!bottom-auto md:!top-[40svh]">
+          <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-5 px-5 pb-10 text-center md:flex-row md:items-start md:justify-between md:px-10 md:pb-0 md:text-left">
+            <div className="md:w-[17rem]">
+              <p className="mx-auto mb-5 max-w-[24rem] leading-relaxed text-foreground/85">Musky, fresh, luxury and sweet. Pure perfume oil, from R120.</p>
               <a href="#shop-collection" onClick={shop} className="btn-gold">Shop the collection <ArrowRight size={16} aria-hidden /></a>
             </div>
-            <div className="hidden justify-self-end md:block">
-              <RingBadge id="ring-hero" to="/find-my-scent" label="Find my scent" text="Find my scent • Find my scent • " />
-            </div>
+            <p className="hidden w-[17rem] leading-relaxed text-foreground/85 md:block">Made to be remembered. It sinks into your skin instead of evaporating into the air.</p>
           </div>
         </div>
       </div>

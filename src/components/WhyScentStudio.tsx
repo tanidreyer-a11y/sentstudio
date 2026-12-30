@@ -19,7 +19,7 @@ const WhyScentStudio = () => {
     });
   });
   return (
-    <section ref={root} className="bg-background px-5 py-24 md:px-10 md:py-40" aria-labelledby="why-title">
+    <section ref={root} className="on-light sec" aria-labelledby="why-title">
       <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-24">
         <div className="md:sticky md:top-24 md:self-start">
           <h2 id="why-title" className="type-title text-foreground">Why oil, <span className="gold-text italic">and why it lasts</span></h2>
