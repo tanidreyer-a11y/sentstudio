@@ -101,9 +101,9 @@ const HomeHero = () => {
       paint(el.two, two, `translate3d(${p < 0.44 ? (1 - two) * -36 : 0}px,0,0)`);
       paint(el.scent, name, `translate3d(0,${(1 - name) * 0.7}em,0)`);
       paint(el.studio, name, `translate3d(0,${(1 - name) * 0.7}em,0) scale(${mix(1.12, 1, name)})`);
-      paint(el.top, 1 - name);
+      paint(el.top, phone ? 0 : 1 - name);
       paint(el.end, end, `translate3d(0,${(1 - end) * 20}px,0)`);
-      paint(el.fade, Math.max(phone ? 1 - clear : 0, end));
+      paint(el.fade, end);
     };
 
     const size = (node: HTMLElement, w: number, h: number) => {
@@ -115,14 +115,16 @@ const HomeHero = () => {
       vw = box.clientWidth;
       vh = box.clientHeight;
       phone = vw < 768;
-      // Phones draw the photo a little smaller than the screen, so the bottle clears the menu and the words
-      k = Math.max(vw / W, vh / H) * (phone ? 0.8 : 1);
-      const drop = vh * 0.05;
+      // Phones: a wide band showing the middle 72% of the landscape photo, like the headset site
+      const band = phone ? (vw / 0.72) * (H / W) : vh;
+      const bandTop = (vh - band) / 2;
+      box.style.setProperty("--band", `${bandTop}px`);
+      k = Math.max(vw / W, band / H);
       const place = (focus: number, at: number) => Math.min(0, Math.max(vw - W * k, vw * at - focus * k));
       ax = place(LABEL_A.x - 40, phone ? 0.5 : 0.56);
-      ay = phone ? drop : (vh - H * k) / 2;
+      ay = phone ? bandTop : (vh - H * k) / 2;
       bx = place(LABEL_B.x, phone ? 0.5 : 0.72);
-      by = phone ? drop : (vh - H * k) * 0.7;
+      by = phone ? bandTop : (vh - H * k) * 0.7;
       poseA = { x: ax + LABEL_A.x * k, y: ay + LABEL_A.y * k, w: LABEL_A.w * k };
       poseB = { x: bx + LABEL_B.x * k, y: by + LABEL_B.y * k, w: LABEL_B.w * k };
       const wide = phone ? Math.min(vw * 0.46, vh * 0.215) : Math.min(vh * 0.265, vw * 0.2);
@@ -180,12 +182,15 @@ const HomeHero = () => {
       <h1 id="hero-title" className="sr-only">Scent Studio: designer-inspired perfume oils from R120</h1>
 
       <div ref={stage} className="sticky top-0 h-[100svh] overflow-hidden">
-        <img data-l="rock" src={rock} alt="" className="hero-layer max-md:[mask-image:linear-gradient(#000_70%,transparent)]" />
-        <p data-l="word" aria-hidden className="hero-layer !top-[10svh] w-full select-none whitespace-nowrap text-center font-display text-[46vw] leading-[0.8] text-white/[0.045] md:!top-[16svh] md:text-[34vw]">Scent</p>
-        <img data-l="light" src={light} alt="" className="hero-layer" />
-        <img data-l="left" src={wallLeft} alt="" className="hero-layer" />
-        <img data-l="gap" src={gap} alt="" className="hero-layer" />
-        <img data-l="right" src={wallRight} alt="" className="hero-layer" />
+        {/* Phones: the landscape photo plays in a band across the middle, words above and below it */}
+        <div className="hero-band absolute inset-0">
+          <img data-l="rock" src={rock} alt="" className="hero-layer" />
+          <p data-l="word" aria-hidden className="hero-layer !top-[calc(50svh_-_24vw)] w-full select-none whitespace-nowrap text-center font-display text-[46vw] leading-[0.8] text-white/[0.045] md:!top-[16svh] md:text-[34vw]">Scent</p>
+          <img data-l="light" src={light} alt="" className="hero-layer" />
+          <img data-l="left" src={wallLeft} alt="" className="hero-layer" />
+          <img data-l="gap" src={gap} alt="" className="hero-layer" />
+          <img data-l="right" src={wallRight} alt="" className="hero-layer" />
+        </div>
 
         <img data-l="c" src={closeUp} alt="" className="hero-layer" />
         <p data-l="scent" aria-hidden className="hero-layer hero-name hero-glow select-none !top-[calc(var(--cap)_-_0.76em)]">SCENT</p>
@@ -197,13 +202,13 @@ const HomeHero = () => {
         <div data-l="fade" aria-hidden className="hero-layer !bottom-0 !top-auto h-[46%] w-full bg-gradient-to-t from-[#0a0a0b] from-35% via-[#0a0a0b]/80 via-60% to-transparent" />
         <p data-l="studio" aria-hidden className="hero-layer hero-name select-none !top-[var(--base)]">STUDIO</p>
 
-        <div data-l="one" className="hero-layer !bottom-8 !top-auto w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[36vw] md:pl-10 md:pr-0">
+        <div data-l="one" className="hero-layer hero-split !bottom-8 w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[36vw] md:pl-10 md:pr-0">
           <p className="hero-caps">{lines("A scent", "that stays")}</p>
           <p className="hero-copy mt-4 max-w-[21rem] leading-relaxed text-foreground/85 md:mt-6">Perfume oils inspired by the scents you already love. From R120.</p>
           <a href="#shop-collection" onClick={shop} className="hero-copy btn-gold mt-5 md:mt-8">Shop the collection <ArrowRight size={16} aria-hidden /></a>
         </div>
 
-        <div data-l="two" className="hero-layer !bottom-8 !top-auto w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[46vw] md:pl-10 md:pr-0">
+        <div data-l="two" className="hero-layer hero-split !bottom-8 w-full px-5 md:!bottom-auto md:!top-[34svh] md:w-[46vw] md:pl-10 md:pr-0">
           <p className="hero-caps">Pure oil.<br />No harsh alcohol.</p>
           <p className="mt-4 max-w-[21rem] leading-relaxed text-foreground/85 md:mt-6">It sinks into your skin instead of evaporating into the air.</p>
           <Link to="/find-my-scent" className="btn-ghost mt-5 md:mt-8">Find my scent</Link>
