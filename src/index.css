@@ -1,61 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Night atelier: warm black, antique gold, ivory. Sampled from the brand references. */
-    --background: 30 12% 4%;
-    --foreground: 38 30% 88%;
-
-    --card: 30 9% 8%;
-    --card-foreground: 38 30% 88%;
-
-    --popover: 30 9% 8%;
-    --popover-foreground: 38 30% 88%;
-
-    --primary: 39 48% 58%;
-    --primary-foreground: 30 12% 5%;
-
-    --secondary: 30 8% 10%;
-    --secondary-foreground: 38 25% 84%;
-
-    --muted: 30 6% 13%;
-    --muted-foreground: 36 10% 62%;
-
-    --accent: 39 48% 58%;
-    --accent-foreground: 30 12% 5%;
-
-    --destructive: 0 70% 56%;
-    --destructive-foreground: 38 30% 96%;
-
-    --border: 36 12% 17%;
-    --input: 36 12% 19%;
-    --ring: 39 48% 58%;
-
+    /* Charcoal and pale metal gold, measured from Tanid's two colour references. No brown anywhere. */
+    --background: 240 7% 9%;
+    --foreground: 38 26% 91%;
+    --card: 240 5% 11%;
+    --card-foreground: 38 26% 91%;
+    --popover: 240 5% 11%;
+    --popover-foreground: 38 26% 91%;
+    --primary: 36 67% 71%;
+    --primary-foreground: 240 7% 9%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 38 20% 88%;
+    --muted: 240 4% 15%;
+    --muted-foreground: 240 4% 68%;
+    --accent: 36 67% 71%;
+    --accent-foreground: 240 7% 9%;
+    --destructive: 0 70% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 21%;
+    --input: 240 4% 40%;
+    --ring: 36 67% 71%;
     --radius: 0.125rem;
+    --gold: 36 67% 71%;
+    --gold-light: 38 72% 80%;
+    --gold-dark: 40 45% 61%;
+    --cream: 38 26% 91%;
+    --noir: 240 5% 5%;
+    --sidebar-background: 240 7% 9%;
+    --sidebar-foreground: 38 26% 91%;
+    --sidebar-primary: 36 67% 71%;
+    --sidebar-primary-foreground: 240 7% 9%;
+    --sidebar-accent: 240 5% 12%;
+    --sidebar-accent-foreground: 38 26% 91%;
+    --sidebar-border: 240 4% 21%;
+    --sidebar-ring: 36 67% 71%;
 
-    --gold: 39 48% 58%;
-    --gold-light: 40 55% 74%;
-    --gold-dark: 37 45% 38%;
-    --cream: 38 33% 90%;
-    --noir: 30 14% 3%;
-
-    --sidebar-background: 30 12% 4%;
-    --sidebar-foreground: 38 30% 88%;
-    --sidebar-primary: 39 48% 58%;
-    --sidebar-primary-foreground: 30 12% 5%;
-    --sidebar-accent: 30 8% 10%;
-    --sidebar-accent-foreground: 38 30% 88%;
-    --sidebar-border: 36 12% 17%;
-    --sidebar-ring: 39 48% 58%;
-
-    --font-display: 'Bodoni Moda', 'Didot', serif;
+    --font-display: 'Instrument Serif', 'Times New Roman', serif;
     --font-body: 'Manrope', system-ui, sans-serif;
     --font-sans: 'Manrope', system-ui, sans-serif;
-    --font-accent: 'Cormorant Garamond', serif;
+    --font-accent: 'Instrument Serif', 'Times New Roman', serif;
 
     /* Motion tokens (Emil Kowalski's curves) */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -161,23 +148,27 @@
   .type-label { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
 
   .gold-text { color: hsl(var(--gold-light)); }
-  .gold-foil {
-    background: linear-gradient(180deg, hsl(42 62% 80%) 0%, hsl(39 50% 60%) 46%, hsl(36 46% 40%) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* iOS paints transformed background-clip text blank, so it keeps the flat gold */
+  .gold-foil { color: hsl(var(--gold)); }
+  @supports not (-webkit-touch-callout: none) {
+    .gold-foil {
+      background: linear-gradient(180deg, #f8e8cb 12%, #e6be82 58%, #c8aa6e 92%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
   }
 
   /* Buttons: one primary, one quiet. Press feedback per Emil Kowalski. */
   .btn-gold, .btn-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
     min-height: 3rem; padding: 0 1.75rem; border-radius: 999px;
-    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-    transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+    transition: transform 160ms var(--ease-out), filter 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
-  .btn-gold { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .btn-gold { background: linear-gradient(180deg, #f3d9ae, #dcb482 58%, #c8aa6e); color: hsl(var(--primary-foreground)); }
   .btn-ghost { border: 1px solid hsl(var(--gold) / 0.45); color: hsl(var(--foreground)); }
   .btn-gold:active, .btn-ghost:active { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-gold:hover { background: hsl(var(--gold-light)); }
+    .btn-gold:hover { filter: brightness(1.08); }
     .btn-ghost:hover { border-color: hsl(var(--gold)); color: hsl(var(--gold-light)); }
   }
 
@@ -187,13 +178,15 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
-  /* Studio set behind a cut-out bottle: one warm key light from the left, floor falling to black */
+  /* Studio set behind a cut-out bottle: neutral light, tinted by the scent family */
   .studio-set {
     background:
-      radial-gradient(60% 55% at 38% 38%, hsl(var(--set-tint, 39 40% 40%) / 0.28), transparent 70%),
-      radial-gradient(80% 30% at 50% 92%, hsl(30 10% 12%), transparent 70%),
-      hsl(var(--noir));
+      radial-gradient(60% 52% at 50% 46%, hsl(var(--set-tint, 240 4% 40%) / 0.5), transparent 72%),
+      radial-gradient(80% 30% at 50% 94%, hsl(240 5% 17%), transparent 70%),
+      hsl(240 6% 8%);
   }
+  /* Cool grey light. A dark gold glow reads as brown, so the gold stays on metal and type. */
+  .key-light { background: radial-gradient(50% 58% at 50% 48%, hsl(240 5% 32%), hsl(240 6% 15%) 52%, transparent 76%); }
   .bottle-shadow { filter: drop-shadow(0 30px 28px rgb(0 0 0 / 0.55)) drop-shadow(-14px 6px 22px rgb(0 0 0 / 0.35)); }
 
   .marquee-track { animation: marquee 38s linear infinite; }
@@ -201,4 +194,34 @@
   @media (prefers-reduced-motion: reduce) { .marquee-track { animation-duration: 120s; } }
 
   .hairline { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent); }
+}
+
+@layer components {
+  /* Loader: CSS only, so it always finishes even if a script stalls */
+  .loader { animation: loader-wipe 900ms var(--ease-in-out) 850ms forwards; }
+  .loader-line { transform-origin: left; animation: loader-line 800ms var(--ease-in-out) forwards; }
+  @keyframes loader-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes loader-wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
+  .ring-spin { animation: ring-spin 18s linear infinite; transform-origin: 50% 50%; }
+  @keyframes ring-spin { to { transform: rotate(360deg); } }
+
+  .bottle-float { animation: bottle-float 7s ease-in-out infinite alternate; }
+  @keyframes bottle-float { from { transform: translate3d(0, -6px, 0) rotate(-0.8deg); } to { transform: translate3d(0, 8px, 0) rotate(1deg); } }
+
+  .dust i { position: absolute; border-radius: 50%; background: hsl(var(--gold-light)); animation: dust linear infinite; }
+  @keyframes dust {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    20%, 70% { opacity: 0.55; }
+    100% { transform: translate3d(26px, -130px, 0); opacity: 0; }
+  }
+
+  .story-bar { transform-origin: left; animation: story-bar 5s linear forwards; }
+  @keyframes story-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader { display: none; }
+    .ring-spin, .bottle-float, .story-bar { animation: none; }
+    .dust { display: none; }
+  }
 }

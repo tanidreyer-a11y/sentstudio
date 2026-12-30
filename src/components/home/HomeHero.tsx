@@ -1,104 +1,78 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { gsap, prefersReducedMotion } from "@/lib/motion";
+import { ArrowRight } from "lucide-react";
+import { gsap, prefersReducedMotion, useMotion } from "@/lib/motion";
 import { getBottle } from "@/lib/perfume-images";
+import Dust from "@/components/motion/Dust";
+import RingBadge from "@/components/motion/RingBadge";
 
-/**
- * The wordmark carries the page: SCENT over STUDIO in gold Bodoni, the real men's bottle standing
- * in front. Scrolling pulls the two words apart and brings the women's bottle up beside his.
- */
+let loaderPlayed = false;
+
+/** Curtain, then the wordmark letter by letter behind a tilted bottle that floats in front of it. */
 const HomeHero = () => {
   const root = useRef<HTMLElement>(null);
+  const [loading, setLoading] = useState(() => !loaderPlayed && !prefersReducedMotion());
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const reduce = prefersReducedMotion();
-    const ctx = gsap.context(() => {
-      // Arrival: letters rise out of their own line, the bottle settles out of a soft blur
-      if (!reduce) {
-        gsap.from(".hero-letter", { yPercent: 105, duration: 1.15, ease: "expo.out", stagger: 0.04, delay: 0.1 });
-        gsap.from(".hero-bottle-him", { y: 60, opacity: 0, filter: "blur(10px)", duration: 1.4, ease: "expo.out", delay: 0.35 });
-        gsap.from(".hero-copy", { y: 18, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.8 });
-      }
-      if (reduce) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=120%", scrub: 0.8, pin: true, anticipatePin: 1 },
-        });
-        tl.to(".hero-word-top", { xPercent: -14, yPercent: -10, opacity: 0.18, ease: "none" }, 0)
-          .to(".hero-word-bottom", { xPercent: 14, yPercent: 10, opacity: 0.18, ease: "none" }, 0)
-          .to(".hero-bottle-him", { xPercent: -34, scale: 0.86, rotate: -4, ease: "none" }, 0)
-          .fromTo(".hero-bottle-her", { yPercent: 70, xPercent: 34, opacity: 0, rotate: 6 }, { yPercent: 0, opacity: 1, rotate: 3, ease: "none" }, 0.05)
-          .to(".hero-copy", { opacity: 0, y: -20, ease: "none" }, 0)
-          .fromTo(".hero-duo-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "none" }, 0.45);
-      });
-      mm.add("(max-width: 767px)", () => {
-        gsap.to(".hero-word-top", { xPercent: -8, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
-        gsap.to(".hero-word-bottom", { xPercent: 8, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
-        gsap.to(".hero-bottle-him", { yPercent: 12, scale: 0.94, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
+  useMotion(root, (el) => {
+    const wait = loading ? 1.1 : 0.1;
+    loaderPlayed = true;
+    gsap.from(".hero-letter", { yPercent: 14, opacity: 0, filter: "blur(10px)", duration: 0.9, ease: "power3.out", stagger: 0.045, delay: wait, clearProps: "all" });
+    gsap.from(".hero-copy", { opacity: 0, y: 14, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: wait + 0.5, clearProps: "all" });
+    gsap.to(".hero-stage", { yPercent: 9, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
+  });
 
   const word = (text: string) =>
-    text.split("").map((ch, i) => (
-      <span key={i} className="inline-block overflow-hidden align-bottom">
-        <span className="hero-letter gold-foil inline-block">{ch}</span>
-      </span>
-    ));
+    text.split("").map((ch, i) => <span key={i} className="hero-letter gold-foil inline-block">{ch}</span>);
 
   return (
-    <section ref={root} className="grain relative h-[100svh] min-h-[620px] overflow-hidden bg-background" aria-labelledby="hero-title">
-      {/* key light behind the bottle */}
-      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(42% 48% at 50% 46%, hsl(36 42% 26% / 0.55), transparent 72%)" }} />
+    <section ref={root} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-background" aria-labelledby="hero-title">
+      {loading && (
+        <div aria-hidden className="loader fixed inset-0 z-[70] grid place-items-center bg-noir" onAnimationEnd={(e) => e.target === e.currentTarget && setLoading(false)}>
+          <div className="text-center">
+            <p className="font-display text-6xl text-gold-light md:text-7xl">Scent Studio</p>
+            <div className="mx-auto mt-6 h-px w-40 bg-border"><div className="loader-line h-full bg-primary" /></div>
+          </div>
+        </div>
+      )}
 
       <h1 id="hero-title" className="sr-only">Scent Studio: designer-inspired perfume oils from R120</h1>
-      <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center select-none">
-        <p className="hero-word-top type-mega -mb-[0.02em]">{word("Scent")}</p>
-        <p className="hero-word-bottom type-mega">{word("Studio")}</p>
+      <div aria-hidden className="key-light absolute inset-0" />
+
+      <div aria-hidden className="absolute inset-x-0 top-[13svh] flex select-none flex-col items-center font-display leading-[0.8] tracking-[-0.03em] md:top-[17svh] md:flex-row md:justify-center md:gap-[13vw]">
+        <p className="whitespace-nowrap text-[39vw] md:text-[15.4vw]">{word("SCENT")}</p>
+        <p className="whitespace-nowrap text-[33.5vw] md:text-[15.4vw]">{word("STUDIO")}</p>
       </div>
 
-      <div className="absolute inset-0 flex items-end justify-center pb-[13svh] md:items-center md:pb-0">
-        <img
-          src={getBottle("men", "100ml")}
-          alt="Scent Studio 100ml oil with the black knurled cap"
-          width={493}
-          height={1150}
-          fetchPriority="high"
-          className="hero-bottle-him bottle-shadow relative z-[2] h-[52svh] w-auto md:h-[64svh]"
-        />
-        <img
-          src={getBottle("women", "100ml")}
-          alt="Scent Studio 100ml oil with the gold knurled cap"
-          width={496}
-          height={1163}
-          loading="lazy"
-          className="hero-bottle-her bottle-shadow absolute z-[1] hidden h-[60svh] w-auto opacity-0 md:block"
-        />
-      </div>
-
-      <div className="hero-duo-line pointer-events-none absolute inset-x-0 bottom-[10svh] z-[3] hidden text-center opacity-0 md:block">
-        <p className="font-display text-4xl text-foreground">
-          One for him, one for her, <span className="type-accent gold-text">147 to choose from.</span>
-        </p>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 z-[3] mx-auto flex max-w-[1500px] flex-col gap-5 px-5 pb-8 md:flex-row md:items-end md:justify-between md:px-10 md:pb-10">
-        <p className="hero-copy max-w-[19rem] text-[0.95rem] leading-relaxed text-foreground/80">
-          Perfume oils inspired by the scents you already love. From R120.
-        </p>
-        <div className="hero-copy flex flex-wrap gap-3">
-          <Link to="/catalog/men" className="btn-gold">Shop for him</Link>
-          <Link to="/catalog/women" className="btn-ghost">Shop for her</Link>
+      <Dust />
+      <div className="hero-stage absolute inset-x-0 md:-left-[11vw] top-[27svh] flex justify-center md:top-[11svh]">
+        <div className="bottle-float">
+          <img
+            src={getBottle("men", "100ml")}
+            alt="Scent Studio 100ml perfume oil with a black knurled cap"
+            width={472}
+            height={1100}
+            {...{ fetchpriority: "high" }}
+            className="bottle-shadow h-[43svh] w-auto rotate-[13deg] md:h-[66svh]"
+          />
         </div>
-        <p className="hero-copy type-label hidden text-muted-foreground md:block">Scroll</p>
+      </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-background via-background/80 to-transparent" />
+
+      <div className="absolute inset-x-0 bottom-0 mx-auto grid max-w-[1500px] items-end gap-6 px-5 pb-8 md:grid-cols-[1fr_auto_1fr] md:px-10 md:pb-10">
+        <p className="hero-copy hidden font-display text-3xl leading-[1.05] text-foreground md:block">A scent<br />that stays.</p>
+        <div className="hero-copy text-center">
+          <p className="mx-auto mb-5 max-w-[24rem] text-[0.95rem] leading-relaxed text-foreground/85">
+            Perfume oils inspired by the scents you already love. From R120.
+          </p>
+          <a href="#shop-collection" onClick={(e) => { e.preventDefault(); document.getElementById("shop-collection")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-gold">
+            Shop the collection <ArrowRight size={16} aria-hidden />
+          </a>
+        </div>
+        <div className="hero-copy hidden justify-self-end md:block">
+          <RingBadge id="ring-hero" to="/find-my-scent" label="Find my scent" text="Find my scent • Find my scent • " />
+        </div>
       </div>
     </section>
   );
 };
-
 export default HomeHero;

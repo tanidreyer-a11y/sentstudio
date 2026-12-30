@@ -1,60 +1,58 @@
-import { useLayoutEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "@/lib/motion";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { gsap, useMotion } from "@/lib/motion";
 import necklace from "@/assets/editorial/gold-necklace.webp";
 import dropper from "@/assets/editorial/dropper.webp";
+import watch from "@/assets/editorial/hand-gold-watch.webp";
 
-const lineA = "A good scent is not something you save for Saturday.";
-const lineB = "It is the oil you put on before work, and the compliment you get at six.";
+type Token = string | { em: string } | { img: string; w: number; pos: string };
+const tokens: Token[] = [
+  ..."A good scent".split(" "), { img: necklace, w: 1.8, pos: "50% 45%" }, ..."is not saved for".split(" "), { em: "Saturday." },
+  ..."It is the oil".split(" "), { img: dropper, w: 2.5, pos: "50% 62%" }, ..."you wear to work, and the".split(" "),
+  { em: "compliment" }, ..."you get".split(" "), { img: watch, w: 1.8, pos: "50% 45%" }, { em: "at six." },
+];
 
-/** Words come up from dim to full as the reader scrolls through them: reading pace, set by the reader. */
+const Line = ({ live }: { live?: boolean }) => (
+  <p aria-hidden={!live} className={`col-start-1 row-start-1 text-center font-display text-[clamp(2.1rem,5.1vw,4.9rem)] leading-[1.14] tracking-[-0.015em] text-foreground ${live ? "" : "invisible"}`}>
+    {tokens.map((t, i) =>
+      typeof t === "string" ? (
+        <span key={i}><span className={live ? "st-step" : ""}>{t}</span> </span>
+      ) : "em" in t ? (
+        <span key={i}><span className={`italic gold-text ${live ? "st-step" : ""}`}>{t.em}</span> </span>
+      ) : (
+        <span key={i}>
+          <span className={`inline-block h-[0.74em] overflow-hidden rounded-full align-[-0.06em] ${live ? "st-step st-pill" : ""}`} data-w={t.w} style={{ width: `${t.w}em` }}>
+            {live && <img src={t.img} alt="" className="h-full w-full object-cover" style={{ objectPosition: t.pos }} loading="lazy" />}
+          </span>{" "}
+        </span>
+      ),
+    )}
+  </p>
+);
+
+/** Words light up in reading order; when a photo's turn comes it opens inside the sentence and the line makes room. */
 const Statement = () => {
   const root = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".st-word",
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.08,
-          scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 55%", scrub: true },
-        },
-      );
-      gsap.fromTo(".st-pill", { scale: 0.6, opacity: 0 }, {
-        scale: 1, opacity: 1, ease: "expo.out", stagger: 0.2,
-        scrollTrigger: { trigger: el, start: "top 65%", end: "center 55%", scrub: true },
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
-  const words = (text: string) =>
-    text.split(" ").map((w, i) => (
-      <span key={i} className="st-word inline-block pr-[0.25em]">
-        {w}
-      </span>
-    ));
-
-  const pill = (src: string, alt: string) => (
-    <span className="st-pill mx-1 inline-block h-[0.78em] w-[1.7em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline">
-      <img src={src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
-    </span>
-  );
-
+  useMotion(root, (el) => {
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 78%", scrub: true } });
+    gsap.utils.toArray<HTMLElement>(".st-step").forEach((step, i) => {
+      if (step.classList.contains("st-pill")) tl.fromTo(step, { width: 0 }, { width: `${step.dataset.w}em`, duration: 2.4 }, i);
+      else tl.fromTo(step, { opacity: 0.13 }, { opacity: 1, duration: 2 }, i);
+    });
+    gsap.from(".st-after", { opacity: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: ".st-after", start: "top 82%", once: true } });
+  });
   return (
     <section ref={root} className="bg-background px-5 py-28 md:px-10 md:py-44">
-      <p className="mx-auto max-w-[1180px] text-center font-display text-[clamp(2rem,4.6vw,4.4rem)] leading-[1.08] tracking-[-0.02em] text-foreground">
-        {words(lineA)}
-        {pill(necklace, "A woman wearing a gold chain, holding a Scent Studio bottle")}
-        <span className="type-accent gold-text">{words(lineB)}</span>
-        {pill(dropper, "Golden perfume oil falling from a dropper into a bottle")}
-      </p>
+      {/* the hidden copy holds the finished height, so opening photos never push the page */}
+      <div className="mx-auto grid max-w-[1120px]"><Line /><Line live /></div>
+      <div className="st-after mx-auto mt-12 max-w-md text-center">
+        <p className="text-[0.98rem] leading-relaxed text-muted-foreground">We work in oil, without alcohol. It sits on the skin and wears close, and it starts at R120 a bottle.</p>
+        <Link to="/about" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-primary/50 text-sm text-gold-light transition-colors hover:border-primary">
+          Our story <ArrowRight size={15} aria-hidden />
+        </Link>
+      </div>
     </section>
   );
 };
-
 export default Statement;

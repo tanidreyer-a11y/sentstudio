@@ -181,7 +181,7 @@ const FindMyScentPage = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      content: "Welcome to Scent Studio. I'm your Personal Fragrance Stylist — here to find the scent that was made for you. ✨\n\nWhat's your name?",
+      content: "Welcome to Scent Studio. I'm your fragrance stylist, here to find the scent that was made for you.\n\nWhat's your name?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -221,7 +221,7 @@ const FindMyScentPage = () => {
           options: [
             { label: "For Him 🧔", value: "man" },
             { label: "For Her 👩", value: "woman" },
-            { label: "Surprise Me ✨", value: "surprise" },
+            { label: "Surprise Me", value: "surprise" },
           ],
         }
       );
@@ -510,7 +510,6 @@ const FindMyScentPage = () => {
         <div className="container mx-auto px-4 flex-1 flex flex-col max-w-3xl">
           {/* Title */}
           <div className="text-center mb-6">
-            <p className="font-sans text-xs tracking-[0.4em] uppercase text-primary mb-2">AI-Powered</p>
             <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
               Find My <span className="italic">Scent</span>
             </h1>
@@ -589,7 +588,7 @@ const FindMyScentPage = () => {
                 onClick={() => {
                   setMessages([{
                     role: "assistant",
-                    content: "Welcome back! Let's find another perfect scent for you. ✨\n\nWhat's your name?",
+                    content: "Welcome back! Let's find another perfect scent for you.\n\nWhat's your name?",
                   }]);
                   setStep(0);
                   setInput("");
@@ -819,7 +818,7 @@ const ResultCard = ({
         <div className="flex items-start justify-between mb-3">
           <div>
             <span className={`inline-block px-3 py-1 rounded-full font-sans text-[10px] tracking-[0.2em] uppercase mb-2 ${badgeColor}`}>
-              {matchType === "PERFECT" ? "✨ Perfect Match" : matchType === "SAFE" ? "🎯 Safe Pick" : "🔥 Wildcard"}
+              {matchType === "PERFECT" ? " Perfect Match" : matchType === "SAFE" ? "🎯 Safe Pick" : "🔥 Wildcard"}
             </span>
             <h3
               className="font-display text-xl text-foreground cursor-pointer hover:text-primary transition-colors"

@@ -32,10 +32,12 @@ const Header = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const mark = document.createElement("div");
+    mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";
+    document.body.prepend(mark);
+    const io = new IntersectionObserver(([e]) => setScrolled(!e.isIntersecting));
+    io.observe(mark);
+    return () => { io.disconnect(); mark.remove(); };
   }, []);
 
   // The menu sheet owns scrolling while it is open

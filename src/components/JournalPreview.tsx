@@ -6,23 +6,18 @@ const JournalPreview = () => {
   if (posts.length === 0) return null;
 
   return (
-    <section className="bg-background py-16 md:py-24 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="mb-2 font-sans text-xs uppercase tracking-[0.4em] text-muted-foreground">The Journal</p>
-            <h2 className="font-display text-3xl font-light text-foreground md:text-4xl">Fragrance Notes &amp; Guides</h2>
-          </div>
-          <Link to="/blog" className="font-sans text-xs uppercase tracking-[0.3em] text-primary hover:text-gold-light transition-colors">
-            View all articles →
-          </Link>
+    <section className="bg-background px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="type-title text-foreground">From the <span className="italic gold-text">journal</span></h2>
+          <Link to="/blog" className="inline-flex min-h-11 items-center border-b border-primary/50 text-sm text-gold-light transition-colors hover:border-primary">All articles</Link>
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {posts.map((post) => (
             <Link key={post.slug} to={`/blog/${post.slug}`} className="group block">
               {post.cover && (
-                <div className="mb-4 overflow-hidden border border-border">
+                <div className="mb-4 overflow-hidden">
                   <img
                     src={post.cover}
                     alt={post.coverAlt ?? post.title}
@@ -32,9 +27,9 @@ const JournalPreview = () => {
                 </div>
               )}
               {post.readingTime && (
-                <p className="mb-2 font-sans text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">{post.readingTime}</p>
+                <p className="mb-2 text-sm text-muted-foreground">{post.readingTime}</p>
               )}
-              <h3 className="font-display text-xl font-light text-foreground transition-colors group-hover:text-primary">
+              <h3 className="font-display text-2xl leading-snug text-foreground transition-colors group-hover:text-primary">
                 {post.title}
               </h3>
               <p className="mt-2 font-body text-sm text-muted-foreground line-clamp-3">{post.excerpt}</p>

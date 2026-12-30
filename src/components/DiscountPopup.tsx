@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Copy, Check, X, ArrowRight, ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import ConsentCheck from "@/components/ConsentCheck";
 import { toast } from "@/hooks/use-toast";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
@@ -56,6 +57,7 @@ const DiscountPopup = () => {
   const [occasion, setOccasion] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [code, setCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -105,6 +107,7 @@ const DiscountPopup = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consent) return;
     const parsed = schema.safeParse({ email, phone });
     if (!parsed.success) {
       toast({ title: "Check your details", description: parsed.error.issues[0].message, variant: "destructive" });
@@ -113,7 +116,7 @@ const DiscountPopup = () => {
     setSubmitting(true);
     const discountCode = generateCode();
     const cleanEmail = parsed.data.email.toLowerCase();
-    const source = `quiz:${gender}/${mood}/${occasion}`;
+    const source = `quiz:${gender}/${mood}/${occasion}+consent`;
 
     const { error } = await supabase.from("leads").insert({
       email: cleanEmail,
@@ -200,14 +203,11 @@ const DiscountPopup = () => {
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15">
                 <Sparkles className="h-6 w-6 text-primary" />
               </div>
-              <p className="mb-2 font-sans text-[0.65rem] uppercase tracking-[0.4em] text-primary">
-                30-Second Scent Quiz
-              </p>
               <h2 className="mb-2 font-display text-2xl font-light text-foreground sm:text-3xl">
-                Find Your Match + Get 10% Off
+                Find your match, get 10% off
               </h2>
               <p className="mb-5 font-body text-xs leading-relaxed text-muted-foreground">
-                Join 2,400+ scent lovers — answer 3 quick questions to unlock your discount.
+                Three quick questions, then your code.
               </p>
             </>
           ) : null}
@@ -269,7 +269,7 @@ const DiscountPopup = () => {
           {step === "email" && (
             <form onSubmit={handleSubmit} className="flex flex-col gap-3 text-left">
               <p className="text-center font-body text-sm font-medium text-foreground">
-                Almost done — unlock your 10% off.
+                Last step: where should we send it?
               </p>
               <p className="text-center font-body text-xs text-muted-foreground -mt-1 mb-1">
                 We'll save your results so you can pick up where you left off.
@@ -294,6 +294,7 @@ const DiscountPopup = () => {
                 maxLength={20}
                 className="w-full border border-border bg-background px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
               />
+              <ConsentCheck checked={consent} onChange={setConsent}>Scent Studio may email and WhatsApp me my code and occasional offers. I can opt out at any time.</ConsentCheck>
               <button
                 type="submit"
                 disabled={submitting}
@@ -317,7 +318,7 @@ const DiscountPopup = () => {
               </h2>
               <p className="mb-4 font-body text-sm text-muted-foreground">
                 {returning
-                  ? "Here's your existing 10% code — still good to use."
+                  ? "Here's your existing 10% code, still good to use."
                   : "Your scent match is ready. Use this code at checkout."}
               </p>
               <div className="mb-4 border border-primary/40 bg-secondary p-4">

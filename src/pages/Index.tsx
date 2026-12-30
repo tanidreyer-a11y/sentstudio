@@ -9,7 +9,7 @@ import CurvedGallery from "@/components/home/CurvedGallery";
 import Classics from "@/components/home/Classics";
 import Spotlight from "@/components/home/Spotlight";
 import ScentFamilies from "@/components/home/ScentFamilies";
-import FindYourScent from "@/components/home/FindYourScent";
+import MatchMoment from "@/components/home/MatchMoment";
 import WhyScentStudio from "@/components/WhyScentStudio";
 import SignatureFragranceSection from "@/components/SignatureFragranceSection";
 import DiscountCaptureSection from "@/components/DiscountCaptureSection";
@@ -19,9 +19,8 @@ import NewsletterSection from "@/components/NewsletterSection";
 import SiteFooter from "@/components/SiteFooter";
 
 /**
- * The page in one breath: the wordmark and the bottle, why oil, three ways in, the curved wall of
- * photographs, the classics, one scent up close, shop by smell, craft your own, get matched, then the
- * offer, the people who bought, the journal and the footer.
+ * Section order follows Tanid's reference recording. The curved gallery is his addition;
+ * why oil, the offer, reviews and journal are Scent Studio's own and sit before the sign-up.
  */
 const Index = () => (
   <div className="min-h-screen bg-background">
@@ -32,13 +31,13 @@ const Index = () => (
       <Marquee />
       <Statement />
       <Collections />
-      <CurvedGallery />
       <Classics />
       <Spotlight id="aventus" />
-      <ScentFamilies />
-      <WhyScentStudio />
+      <CurvedGallery />
       <SignatureFragranceSection />
-      <FindYourScent />
+      <ScentFamilies />
+      <MatchMoment />
+      <WhyScentStudio />
       <DiscountCaptureSection />
       <TestimonialsSection />
       <JournalPreview />

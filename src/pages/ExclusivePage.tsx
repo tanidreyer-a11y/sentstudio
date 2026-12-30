@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import PerfumeCard from "@/components/PerfumeCard";
 import { perfumes } from "@/data/perfumes";
-import driftwood from "@/assets/editorial/dark-driftwood-gold.webp";
+import heroPhoto from "@/assets/editorial/black-flatlay.webp";
 
 /** Premium (from R150) and ultra premium (from R200) oils, his then hers. */
 const ExclusivePage = () => {
@@ -19,7 +19,7 @@ const ExclusivePage = () => {
       <Header />
       <Seo meta={staticMeta("/exclusive")} />
       <section className="relative h-[78svh] min-h-[520px] overflow-hidden">
-        <img src={driftwood} alt="A gold-capped Scent Studio bottle set inside dark driftwood" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
+        <img src={heroPhoto} alt="A Scent Studio bottle lying on black stone" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-5 pb-14 md:px-10">
           <h1 className="type-display max-w-3xl text-foreground">

@@ -1,5 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "@/lib/motion";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { gsap, ScrollTrigger, useMotion } from "@/lib/motion";
+import RiseTitle from "@/components/motion/RiseTitle";
 import carBonnet from "@/assets/editorial/car-bonnet.webp";
 import necklace from "@/assets/editorial/gold-necklace.webp";
 import handWatch from "@/assets/editorial/hand-gold-watch.webp";
@@ -29,78 +32,76 @@ const frames = [
 ];
 
 /**
- * Inspired by the jewellery reference: a row of portraits that bends away from the viewer at both ends,
- * as if hung on the inside of a curved wall. Scroll moves the row sideways; every frame's turn and depth
- * come from its distance to the centre of the screen, so the curve stays still while the photos travel.
+ * The Exotica strip: photos hung on the inside of a curved wall. The middle is small and flat, the
+ * edges come towards you and turn in. Scroll travels the row; the curve itself never moves.
  */
 const CurvedGallery = () => {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const el = root.current;
-    const row = track.current;
-    if (!el || !row || prefersReducedMotion()) return;
-    const cards = Array.from(row.querySelectorAll<HTMLElement>(".cg-card"));
-    const setters = cards.map((c) => ({
-      rot: gsap.quickSetter(c, "rotationY", "deg"),
-      z: gsap.quickSetter(c, "z", "px"),
-      y: gsap.quickSetter(c, "y", "px"),
-    }));
-
-    // Layout positions (offsetLeft ignores transforms), cached so a scroll frame reads nothing from the DOM
-    let centres: number[] = [];
-    const measure = () => {
-      centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
-    };
-    const bend = () => {
-      const mid = window.innerWidth / 2;
-      const x = gsap.getProperty(row, "x") as number;
-      cards.forEach((_, i) => {
-        // -1 at the left edge of the screen, 0 in the middle, 1 at the right edge
-        const d = gsap.utils.clamp(-1.6, 1.6, (centres[i] + x - mid) / mid);
-        setters[i].rot(d * -32);
-        setters[i].z(-(Math.abs(d) ** 1.6) * 260);
-        setters[i].y(Math.abs(d) * 24);
-      });
-    };
-
-    const ctx = gsap.context(() => {
-      const distance = () => row.scrollWidth - window.innerWidth + window.innerWidth * 0.1;
-      gsap.to(row, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          scrub: 0.6,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: bend,
-          onRefresh: () => { measure(); bend(); },
-        },
-      });
-      gsap.from(".cg-head > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 70%" } });
-    }, el);
-    measure();
-    bend();
-    return () => ctx.revert();
+  // Every card can be swung into view at once, so they all load together one screen before the section
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!root.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "120% 0px" });
+    io.observe(root.current);
+    return () => io.disconnect();
   }, []);
 
+  useMotion(root, (el) => {
+    const row = track.current;
+    if (!row) return;
+    const cards = Array.from(row.querySelectorAll<HTMLElement>(".cg-card"));
+    let centres: number[] = [];
+    let mid = 0;
+    let radius = 1;
+    let loop = 1;
+    const measure = () => {
+      mid = el.clientWidth / 2;
+      radius = Math.max(el.clientWidth * 0.74, 460);
+      centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+      // one full lap of the wall, so it is never empty at either end
+      loop = centres[centres.length - 1] - centres[0] + (centres[1] - centres[0]);
+    };
+    // Each card's place along the row becomes an angle on the wall
+    const bend = (progress: number) => {
+      const shift = centres[0] + loop * progress * 0.7;
+      cards.forEach((card, i) => {
+        const s = gsap.utils.wrap(-loop / 2, loop / 2, centres[i] - shift);
+        const a = gsap.utils.clamp(-1.25, 1.25, s / radius);
+        const hidden = Math.abs(s / radius) > 1.25;
+        card.style.visibility = hidden ? "hidden" : "visible";
+        if (hidden) return;
+        const x = mid + Math.sin(a) * radius - centres[i];
+        const z = (1 - Math.cos(a)) * radius;
+        card.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${-a}rad)`;
+      });
+    };
+    measure();
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: () => `+=${loop * 0.7}`,
+      pin: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onRefresh: (self) => { measure(); bend(self.progress); },
+      onUpdate: (self) => bend(self.progress),
+    });
+    bend(st.progress);
+    return () => cards.forEach((c) => c.removeAttribute("style"));
+  });
+
   return (
-    <section ref={root} className="relative flex h-[100svh] min-h-[640px] flex-col justify-center overflow-hidden bg-noir" aria-labelledby="gallery-title">
-      <div className="cg-head mx-auto mb-8 w-full max-w-[1500px] px-5 md:mb-12 md:px-10">
-        <h2 id="gallery-title" className="type-title text-foreground">
-          Worn every day, <span className="type-accent gold-text">noticed every time.</span>
-        </h2>
+    <section ref={root} className="relative flex h-[100svh] min-h-[640px] flex-col justify-between overflow-hidden bg-noir pb-[7svh] pt-[13svh]" aria-labelledby="gallery-title">
+      <div className="px-5 text-center">
+        <RiseTitle id="gallery-title" parts={[{ text: "Worn every day," }, { text: "noticed every time", em: true, br: true }]} />
+        <Link to="/catalog/men" className="btn-gold mt-7">Browse all 147 oils <ArrowRight size={16} aria-hidden /></Link>
       </div>
-      <div className="[perspective:1400px] motion-reduce:overflow-x-auto" data-lenis-prevent-touch>
-        <div ref={track} className="flex w-max gap-4 px-[8vw] [transform-style:preserve-3d] md:gap-6">
+      <div className="[perspective:1500px] motion-reduce:overflow-x-auto" style={{ perspectiveOrigin: "50% 50%" }}>
+        <div ref={track} className="flex w-max gap-3 [transform-style:preserve-3d] md:gap-4">
           {frames.map((f) => (
-            <figure key={f.src} className="cg-card relative h-[52svh] w-[64vw] shrink-0 overflow-hidden will-change-transform sm:w-[42vw] md:h-[56svh] md:w-[22vw]">
-              <img src={f.src} alt={f.alt} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+            <figure key={f.src} className="cg-card aspect-[9/16] h-[41svh] shrink-0 overflow-hidden bg-card will-change-transform">
+              <img src={f.src} alt={f.alt} className="h-full w-full object-cover" loading={near ? "eager" : "lazy"} decoding="async" />
             </figure>
           ))}
         </div>

@@ -45,7 +45,7 @@ const ProductVisual = ({ perfume, size = "50ml", variant = "card", className, pr
   const src = variant === "hero" ? getBottle(perfume.gender, size) : getBottleSmall(perfume.gender, size);
   return (
     <div
-      className={cn("studio-set grain relative flex h-full w-full items-end justify-center overflow-hidden", className)}
+      className={cn("studio-set relative flex h-full w-full items-end justify-center overflow-hidden", className)}
       style={{ "--set-tint": familyTint[family] } as CSSProperties}
     >
       <img

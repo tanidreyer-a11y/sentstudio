@@ -1,4 +1,3 @@
-import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const testimonials = [
@@ -8,53 +7,23 @@ const testimonials = [
   { name: "Leila", text: "Scent Studio has created a beautiful experience for me. Their scents not only smell phenomenal, but last incredibly long. I get countless compliments and questions about what scent I'm wearing.", perfume: "Good Girl" },
 ];
 
-const TestimonialsSection = () => {
-  return (
-    <section className="py-20 md:py-24 bg-secondary">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="font-sans text-sm tracking-[0.4em] uppercase text-primary mb-4">Testimonials</p>
-          <h2 className="font-display text-3xl md:text-4xl font-light text-foreground">What Our Clients Say</h2>
-          <div className="w-16 h-px bg-primary mx-auto mt-8" />
-        </div>
-
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
-            {testimonials.map((t) => (
-              <div
-                key={t.name}
-                className="flex flex-col rounded-lg border border-border bg-card p-6 text-left"
-              >
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star key={j} size={14} className="text-primary fill-primary" />
-                  ))}
-                </div>
-                <p className="font-body text-sm md:text-base text-muted-foreground leading-relaxed mb-6 italic">
-                  "{t.text}"
-                </p>
-                <div className="mt-auto">
-                  <p className="font-display text-base text-foreground">{t.name}</p>
-                  <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary mt-1">
-                    Inspired by {t.perfume}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              to="/reviews"
-              className="font-sans text-sm tracking-[0.2em] uppercase text-primary hover:text-gold-light transition-colors border-b border-primary pb-1"
-            >
-              Read All Reviews
-            </Link>
-          </div>
-        </div>
+const TestimonialsSection = () => (
+  <section className="bg-background px-5 py-24 md:px-10 md:py-32" aria-labelledby="reviews-title">
+    <div className="mx-auto max-w-[1500px]">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
+        <h2 id="reviews-title" className="type-title text-foreground">What people <span className="italic gold-text">say</span></h2>
+        <Link to="/reviews" className="inline-flex min-h-11 items-center border-b border-primary/50 text-sm text-gold-light transition-colors hover:border-primary">Read all reviews</Link>
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-x-16 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <figure key={t.name} className="flex flex-col justify-between border-b border-border py-9">
+            <blockquote className="font-display text-2xl leading-snug text-foreground md:text-[1.75rem]">{t.text}</blockquote>
+            <figcaption className="mt-6 text-sm text-muted-foreground"><span className="text-foreground">{t.name}</span>, wears our oil inspired by {t.perfume}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default TestimonialsSection;

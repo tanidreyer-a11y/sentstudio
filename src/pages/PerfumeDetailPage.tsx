@@ -8,7 +8,7 @@ import { getProfile } from "@/data/perfume-profiles";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import PerfumeCard from "@/components/PerfumeCard";
-import ProductVisual from "@/components/ProductVisual";
+import ProductStage from "@/components/ProductStage";
 import { getPerfumeById, perfumes } from "@/data/perfumes";
 import { familyLabel, getScentFamily } from "@/lib/perfume-images";
 import { getPricingTier, tierLabel } from "@/lib/pricing-tiers";
@@ -20,8 +20,8 @@ import { toast } from "sonner";
 type Size = "30ml" | "50ml" | "100ml";
 
 /**
- * The Aventus card as a page: the bottle (or its bespoke photo) holds the left, the name, notes,
- * sizes and buy button stack on the right and stay in view while the picture scrolls past.
+ * The Aventus card as a page: bottle in the middle with its ingredients around it,
+ * name and buying on the left, the note pyramid on the right.
  */
 const PerfumeDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -36,8 +36,11 @@ const PerfumeDetailPage = () => {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      gsap.from(".pd-in", { y: 24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06 });
-      gsap.from(".pd-visual", { opacity: 0, scale: 0.98, duration: 1.2, ease: "expo.out" });
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.from(".ps-bottle", { yPercent: 8, opacity: 0, duration: 1.1, clearProps: "opacity" })
+        .from(".pd-in", { opacity: 0, duration: 0.7, stagger: 0.05, ease: "power2.out" }, 0.1)
+        .from(".ps-note", { opacity: 0, scale: 0.92, duration: 0.7, stagger: 0.07 }, 0.35)
+        .from(".pd-note", { opacity: 0, x: 20, duration: 0.8, stagger: 0.1 }, 0.4);
     }, el);
     return () => ctx.revert();
   }, [id]);
@@ -72,38 +75,19 @@ const PerfumeDetailPage = () => {
           <ArrowLeft size={16} strokeWidth={1.5} /> Back
         </button>
 
-        <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-          <div className="pd-visual relative aspect-[4/5] overflow-hidden md:sticky md:top-24 md:self-start">
-            <ProductVisual perfume={perfume} size={selectedSize} variant="hero" priority />
-            <p aria-hidden className="pointer-events-none absolute inset-x-0 top-6 select-none text-center font-display text-[clamp(3rem,9vw,8rem)] leading-none tracking-[-0.03em] text-foreground/[0.07]">
-              {perfume.name}
-            </p>
+        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_1.15fr_0.8fr] lg:items-center">
+          <div className="order-first aspect-[4/5] lg:order-none lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:h-[min(80svh,780px)]">
+            <ProductStage perfume={perfume} size={selectedSize} notes={profile ? [profile.notes.top[0], profile.notes.middle[0], profile.notes.top[1], profile.notes.base[0], profile.notes.middle[1], profile.notes.base[1]].filter(Boolean) : []} />
           </div>
 
-          <div className="md:py-6">
-            <p className="pd-in flex flex-wrap items-center gap-3 text-[0.8rem] text-muted-foreground">
-              <span>{perfume.gender === "men" ? "For him" : "For her"}</span>
-              <span aria-hidden>·</span>
-              <span>{familyLabel[family]}</span>
-              {tier !== "standard" && (
-                <span className="rounded-full border border-primary/40 px-3 py-0.5 text-gold-light">{tierLabel[tier]}</span>
-              )}
+          <div className="lg:col-start-1 lg:row-start-1">
+            <p className="pd-in flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+              <span>{perfume.gender === "men" ? "For him" : "For her"}, {familyLabel[family].toLowerCase()}</span>
+              {tier !== "standard" && <span className="rounded-full border border-primary/40 px-3 py-0.5 text-gold-light">{tierLabel[tier]}</span>}
             </p>
             <p className="pd-in mt-6 text-sm text-muted-foreground">Inspired by</p>
-            <h1 className="pd-in type-display text-foreground">{designerName(perfume)}</h1>
+            <h1 className="pd-in font-display text-[clamp(3rem,5vw,5rem)] leading-[0.98] tracking-[-0.02em] text-foreground">{designerName(perfume)}</h1>
             <p className="pd-in mt-6 max-w-xl text-[1rem] leading-relaxed text-foreground/80">{productDescription(perfume)}</p>
-
-            {profile && (
-              <dl className="pd-in mt-10 border-t border-border">
-                {([["Top", profile.notes.top], ["Heart", profile.notes.middle], ["Base", profile.notes.base]] as const).map(([label, notes]) => (
-                  <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-border py-4">
-                    <dt className="pt-1 text-[0.8rem] text-muted-foreground">{label}</dt>
-                    <dd className="font-display text-xl text-foreground">{notes.join(", ")}</dd>
-                  </div>
-                ))}
-                <p className="pt-3 text-[0.72rem] text-muted-foreground">Notes of the designer fragrance it is inspired by.</p>
-              </dl>
-            )}
 
             <fieldset className="pd-in mt-10">
               <legend className="mb-3 text-[0.8rem] text-muted-foreground">Size</legend>
@@ -131,7 +115,7 @@ const PerfumeDetailPage = () => {
               <>
                 <a
                   href={whatsAppLink(
-                    `Hi Scent Studio! 🌟\n🧾 Ref: ${orderReference()}\n\nI'd like to order:\n• ${perfume.name} (${selectedSize}) — R${price}\n\nPlease confirm availability, payment and delivery. Thank you!`,
+                    `Hi Scent Studio! 🌟\n🧾 Ref: ${orderReference()}\n\nI'd like to order:\n• ${perfume.name} (${selectedSize}), R${price}\n\nPlease confirm availability, payment and delivery. Thank you!`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -145,7 +129,25 @@ const PerfumeDetailPage = () => {
               </>
             )}
 
-            <section className="mt-14" aria-labelledby="perfume-faq">
+          </div>
+
+          {profile && (
+            <div className="lg:col-start-3 lg:row-start-1">
+              <dl>
+                {([["Top", "first 15 minutes", profile.notes.top], ["Heart", "the next hours", profile.notes.middle], ["Base", "what stays", profile.notes.base]] as const).map(([label, when, notes]) => (
+                  <div key={label} className="pd-note border-t border-border py-6 last:border-b">
+                    <dt className="flex justify-between text-sm text-muted-foreground"><span className="text-foreground">{label}</span><span>{when}</span></dt>
+                    <dd className="mt-2 font-display text-2xl leading-snug text-foreground">{notes.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Notes of the designer fragrance it is inspired by.</p>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-20 max-w-3xl md:mt-28">
+            <section aria-labelledby="perfume-faq">
               <h2 id="perfume-faq" className="font-display text-3xl text-foreground">Questions</h2>
               <div className="mt-4">
                 {perfumeFaq(perfume).map((f) => (
@@ -161,7 +163,6 @@ const PerfumeDetailPage = () => {
             </section>
 
             <p className="mt-8 border-t border-border pt-6 text-[0.72rem] leading-relaxed text-muted-foreground/80">{DISCLAIMER}</p>
-          </div>
         </div>
 
         {related.length > 0 && (
@@ -170,7 +171,7 @@ const PerfumeDetailPage = () => {
               <h2 id="related-title" className="type-title text-foreground">
                 More {familyLabel[family].toLowerCase()} <span className="type-accent gold-text">{perfume.gender === "men" ? "for him" : "for her"}</span>
               </h2>
-              <Link to={`/catalog/${perfume.gender}?family=${family}`} className="text-sm text-muted-foreground hover:text-foreground">See all</Link>
+              <Link to={`/catalog/${perfume.gender}?family=${family}`} className="shrink-0 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">See all</Link>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 md:gap-x-6">
               {related.map((p) => (

@@ -10,6 +10,14 @@ import men50sm from "@/assets/bottles/men-50-sm.webp";
 import women50sm from "@/assets/bottles/women-50-sm.webp";
 import men100sm from "@/assets/bottles/men-100-sm.webp";
 import women100sm from "@/assets/bottles/women-100-sm.webp";
+import sceneWatch from "@/assets/editorial/hand-gold-watch.webp";
+import sceneShelf from "@/assets/editorial/bookshelf.webp";
+import sceneFlat from "@/assets/editorial/black-flatlay.webp";
+import sceneCitrus from "@/assets/editorial/citrus-dark.webp";
+import sceneNeck from "@/assets/editorial/gold-necklace.webp";
+import sceneMarble from "@/assets/editorial/marble-flatlay.webp";
+import scenePear from "@/assets/editorial/pear-coffee.webp";
+import sceneCap from "@/assets/editorial/rose-gold-cap.webp";
 import muskyScene1 from "@/assets/musky-scene-1.jpg";
 import muskyScene2 from "@/assets/musky-scene-2.jpg";
 import muskyScene3 from "@/assets/musky-scene-3.jpg";
@@ -65,13 +73,14 @@ export const getScentFamily = (perfume: Pick<Perfume, "id" | "category">): Scent
 
 /** HSL (no hsl()) for the key light behind the bottle */
 export const familyTint: Record<ScentFamily, string> = {
-  citrus: "46 62% 52%",
-  aquatic: "200 22% 46%",
-  floral: "12 38% 52%",
-  gourmand: "30 58% 44%",
-  woody: "28 40% 34%",
-  spiced: "18 52% 40%",
-  fresh: "78 22% 44%",
+  // No oranges or dark yellows: at low light those turn brown
+  citrus: "68 26% 46%",
+  aquatic: "208 34% 46%",
+  floral: "346 44% 44%",
+  gourmand: "318 24% 40%",
+  woody: "156 14% 38%",
+  spiced: "358 52% 40%",
+  fresh: "174 20% 44%",
 };
 
 export const familyLabel: Record<ScentFamily, string> = {
@@ -90,3 +99,11 @@ export const getPerfumeImage = (gender: Gender, _category?: string, id?: string)
 
 export const menMuskyScenes = [muskyScene1, muskyScene2, muskyScene3, muskyScene4];
 export const getMenMuskyScene = (index: number): string => menMuskyScenes[index % menMuskyScenes.length];
+
+/** Lifestyle photo shown on hover, matched to cap colour and scent family. */
+const scenes: Record<Gender, Partial<Record<ScentFamily, string>> & { other: string }> = {
+  men: { citrus: sceneCitrus, fresh: sceneCitrus, woody: sceneShelf, spiced: sceneFlat, other: sceneWatch },
+  women: { floral: sceneCap, gourmand: scenePear, woody: sceneMarble, other: sceneNeck },
+};
+export const getScene = (perfume: Pick<Perfume, "id" | "category" | "gender">): string =>
+  scenes[perfume.gender][getScentFamily(perfume)] ?? scenes[perfume.gender].other;

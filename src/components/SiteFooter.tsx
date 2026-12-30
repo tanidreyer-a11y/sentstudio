@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import { gsap, useMotion } from "@/lib/motion";
+import { getBottle } from "@/lib/perfume-images";
 import { STORES } from "@/data/stores";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
@@ -32,8 +35,14 @@ const columns = [
 ];
 
 const SiteFooter = () => {
+  const mark = useRef<HTMLDivElement>(null);
+  useMotion(mark, (el) => {
+    const scrollTrigger = { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true };
+    gsap.from(".ft-word", { yPercent: 38, ease: "none", scrollTrigger });
+    gsap.from(".ft-bottle", { yPercent: 62, ease: "none", scrollTrigger: { ...scrollTrigger } });
+  });
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-noir">
+    <footer className="relative overflow-hidden border-t border-border bg-background">
       <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-20 md:px-10">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
@@ -53,7 +62,7 @@ const SiteFooter = () => {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="type-label mb-5 text-muted-foreground">{col.title}</h2>
+              <h2 className="mb-5 text-sm text-muted-foreground">{col.title}</h2>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -87,17 +96,21 @@ const SiteFooter = () => {
         </div>
       </div>
 
-      {/* The wordmark closes the page, cut by the bottom edge */}
-      <div aria-hidden className="pointer-events-none select-none px-3 leading-none">
-        <p className="gold-foil whitespace-nowrap text-center font-display text-[16.5vw] leading-[0.78] tracking-[-0.04em] opacity-90">
-          Scent Studio
+      {/* The wordmark closes the page with the bottle standing in front of it */}
+      <div ref={mark} aria-hidden className="pointer-events-none relative select-none overflow-hidden px-3 pt-[9vw] leading-none">
+        <p className="ft-word gold-text flex justify-center whitespace-nowrap font-display text-[18.5vw] leading-[0.8] tracking-[-0.03em]">
+          <span>Scent</span>
+          <span className="relative w-[17vw] shrink-0">
+            <img src={getBottle("men", "100ml")} alt="" loading="lazy" className="ft-bottle bottle-shadow absolute left-1/2 top-[-6vw] h-[32vw] w-auto max-w-none -translate-x-1/2" />
+          </span>
+          <span>Studio</span>
         </p>
       </div>
 
-      <div className="mx-auto max-w-[1500px] border-t border-border px-5 py-6 md:px-10">
+      <div className="relative bg-background"><div className="mx-auto max-w-[1500px] border-t border-border px-5 py-6 md:px-10">
         <p className="max-w-3xl text-[0.72rem] leading-relaxed text-muted-foreground/80">{DISCLAIMER}</p>
         <p className="mt-3 text-xs text-muted-foreground">© {new Date().getFullYear()} Scent Studio. All rights reserved.</p>
-      </div>
+      </div></div>
     </footer>
   );
 };

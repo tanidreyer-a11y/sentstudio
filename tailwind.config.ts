@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
+  future: { hoverOnlyWhenSupported: true },
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
@@ -14,10 +15,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Bodoni Moda', 'Didot', 'serif'],
+        display: ['Instrument Serif', 'Times New Roman', 'serif'],
         body: ['Manrope', 'system-ui', 'sans-serif'],
         sans: ['Manrope', 'system-ui', 'sans-serif'],
-        accent: ['Cormorant Garamond', 'serif'],
+        accent: ['Instrument Serif', 'Times New Roman', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

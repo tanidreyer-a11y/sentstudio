@@ -122,9 +122,6 @@ const CartPage = () => {
       <div className="pt-24 pb-20">
         <div className="container mx-auto px-6 max-w-3xl">
           <div className="text-center mb-16">
-            <p className="font-sans text-sm tracking-[0.4em] uppercase text-primary mb-4">
-              Your Selection
-            </p>
             <h1 className="font-display text-4xl md:text-5xl font-light text-foreground">
               Shopping Cart
             </h1>

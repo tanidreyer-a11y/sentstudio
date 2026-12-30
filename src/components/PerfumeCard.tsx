@@ -46,7 +46,7 @@ const PerfumeCard = ({ perfume, cardClassName, priority }: PerfumeCardProps) => 
         <div className="mt-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[0.7rem] tracking-[0.08em] text-muted-foreground">Inspired by</p>
-            <h3 className="truncate font-display text-xl text-foreground transition-colors group-hover:text-gold-light">{perfume.name}</h3>
+            <h3 className="truncate font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-gold-light">{perfume.name}</h3>
             <p className="mt-0.5 text-[0.78rem] text-muted-foreground">
               {familyLabel[family]} · from <span className="text-primary">R{fromPrice}</span>
             </p>

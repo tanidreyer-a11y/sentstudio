@@ -1,38 +1,39 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { gsap, prefersReducedMotion } from "@/lib/motion";
+import { ArrowRight } from "lucide-react";
+import { gsap, useMotion } from "@/lib/motion";
+import RiseTitle from "@/components/motion/RiseTitle";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import him from "@/assets/editorial/hand-gold-watch.webp";
-import her from "@/assets/editorial/gold-necklace.webp";
-import exclusive from "@/assets/editorial/dark-driftwood-gold.webp";
+import her from "@/assets/editorial/woman-portrait.webp";
+import exclusive from "@/assets/editorial/black-flatlay.webp";
+import craft from "@/assets/editorial/dropper.webp";
 
+/** Tall, two stacked, tall: the reference's three columns. */
 const panels = [
-  { to: "/catalog/men", title: "For him", line: "83 oils, black cap", img: him, alt: "A man's hand holding a Scent Studio bottle against a dark sleeve" },
-  { to: "/catalog/women", title: "For her", line: "64 oils, gold cap", img: her, alt: "A woman holding a Scent Studio bottle beside a gold chain" },
-  { to: "/exclusive", title: "Exclusive", line: "Premium oils, from R150", img: exclusive, alt: "A gold-capped Scent Studio bottle set in dark driftwood" },
+  { to: "/catalog/men", title: "For him", line: "83 oils", img: him, area: "him", order: 1, alt: "A hand with a gold watch holding a Scent Studio bottle against black" },
+  { to: "/#signature", title: "Craft your own", line: "Blend up to three", img: craft, area: "craft", order: 0, alt: "Perfume oil falling from a dropper into an open bottle" },
+  { to: "/exclusive", title: "Exclusive", line: "Premium oils", img: exclusive, area: "excl", order: 2, alt: "A Scent Studio bottle lying on black stone" },
+  { to: "/catalog/women", title: "For her", line: "64 oils", img: her, area: "her", order: 1, alt: "A woman resting her arms behind a gold-capped Scent Studio bottle" },
 ];
 
-/** Three ways in. Each photo drifts slower than its frame, so the frames feel like windows. */
 const Collections = () => {
   const root = useRef<HTMLElement>(null);
   const navigate = useNavigate();
   const [hintOpen, setHintOpen] = useState(false);
   const [pendingPath, setPendingPath] = useState<string | null>(null);
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".col-img").forEach((img) => {
-        gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-      gsap.from(".col-panel", { y: 80, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.12, scrollTrigger: { trigger: el, start: "top 75%" } });
-    }, el);
-    return () => ctx.revert();
-  }, []);
+  useMotion(root, () => {
+    const tl = gsap.timeline({ defaults: { duration: 1.1, ease: "expo.out" }, scrollTrigger: { trigger: ".col-grid", start: "top 78%", once: true } });
+    gsap.utils.toArray<HTMLElement>(".col-panel").forEach((p) => {
+      const at = Number(p.dataset.order) * 0.12;
+      tl.fromTo(p, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath" }, at)
+        .from(p.querySelector("img"), { scale: 1.18, clearProps: "transform" }, at);
+    });
+  });
 
   const handleClick = (e: React.MouseEvent, path: string) => {
-    if (sessionStorage.getItem("findMyScentHintSeen")) return;
+    if (!path.startsWith("/catalog") || sessionStorage.getItem("findMyScentHintSeen")) return;
     e.preventDefault();
     sessionStorage.setItem("findMyScentHintSeen", "1");
     setPendingPath(path);
@@ -40,28 +41,27 @@ const Collections = () => {
   };
 
   return (
-    <section ref={root} id="shop-collection" className="bg-background px-5 pb-28 md:px-10 md:pb-40">
-      <div className="mx-auto grid max-w-[1500px] gap-4 md:grid-cols-[1.15fr_1fr_0.85fr] md:items-end md:gap-6">
-        {panels.map((p, i) => (
+    <section ref={root} id="shop-collection" className="scroll-mt-16 bg-background px-5 pb-28 md:px-10 md:pb-40" aria-labelledby="collections-title">
+      <RiseTitle id="collections-title" className="mb-10 text-center md:mb-14" parts={[{ text: "The" }, { text: "collections", em: true }]} />
+      <div className="col-grid mx-auto grid max-w-[1500px] grid-cols-2 gap-3 [grid-template-areas:'him_her'_'craft_craft'_'excl_excl'] md:h-[min(88svh,860px)] md:grid-cols-3 md:grid-rows-[1fr_1fr] md:gap-5 md:[grid-template-areas:'him_craft_her'_'him_excl_her']">
+        {panels.map((p) => (
           <Link
             key={p.to}
             to={p.to}
+            data-order={p.order}
             onClick={(e) => handleClick(e, p.to)}
-            className="col-panel group relative block overflow-hidden"
+            style={{ gridArea: p.area }}
+            className={`col-panel group relative block overflow-hidden bg-card md:aspect-auto ${p.area === "him" || p.area === "her" ? "aspect-[3/5]" : "aspect-[8/5]"}`}
           >
-            <div className={i === 0 ? "aspect-[4/5]" : i === 1 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5] md:aspect-[2/3]"}>
-              <img src={p.img} alt={p.alt} className="col-img absolute inset-0 h-[116%] w-full -translate-y-[8%] object-cover" loading="lazy" />
-            </div>
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
-              <div>
-                <h2 className="font-display text-4xl text-foreground md:text-5xl">{p.title}</h2>
-                <p className="mt-1 text-sm text-foreground/75">{p.line}</p>
-              </div>
-              <span aria-hidden className="grid h-11 w-11 place-items-center rounded-full border border-foreground/40 text-foreground transition-[transform,background-color,border-color] duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground" style={{ transitionTimingFunction: "var(--ease-out)" }}>
-                →
+            <img src={p.img} alt={p.alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 md:p-6">
+              <span>
+                <span className="block font-display text-[1.9rem] leading-none text-foreground md:text-[2.6rem]">{p.title}</span>
+                <span className="mt-1.5 block text-sm text-foreground/80">{p.line}</span>
               </span>
-            </div>
+              <ArrowRight aria-hidden size={20} strokeWidth={1.5} className="mb-1 shrink-0 text-gold-light transition-transform duration-200 group-hover:translate-x-1" />
+            </span>
           </Link>
         ))}
       </div>
