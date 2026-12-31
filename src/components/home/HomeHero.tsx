@@ -125,10 +125,12 @@ const HomeHero = () => {
       by = phone ? drop : (vh - H * k) * 0.7;
       poseA = { x: ax + LABEL_A.x * k, y: ay + LABEL_A.y * k, w: LABEL_A.w * k };
       poseB = { x: bx + LABEL_B.x * k, y: by + LABEL_B.y * k, w: LABEL_B.w * k };
-      const wide = phone ? Math.min(vw * 0.46, vh * 0.215) : Math.min(vh * 0.265, vw * 0.2);
-      poseC = { x: vw / 2, y: vh * (phone ? 0.53 : 0.68), w: wide };
+      // Upright tablets close the same way phones do: words across the screen, copy underneath
+      const upright = phone || vw < vh;
+      const wide = upright ? Math.min(vw * 0.46, vh * 0.215) : Math.min(vh * 0.265, vw * 0.2);
+      poseC = { x: vw / 2, y: vh * (upright ? 0.53 : 0.68), w: wide };
       // The words are placed from the bottle itself: SCENT at the cap, STUDIO across the base
-      box.style.setProperty("--name", `${phone ? Math.min(vw * 0.196, vh * 0.13) : Math.min(vh * 0.19, vw * 0.115)}px`);
+      box.style.setProperty("--name", `${upright ? Math.min(vw * 0.196, vh * 0.13) : Math.min(vh * 0.19, vw * 0.115)}px`);
       box.style.setProperty("--cap", `${poseC.y - wide * 1.555}px`);
       box.style.setProperty("--base", `${poseC.y + wide * 0.29}px`);
 
@@ -209,13 +211,13 @@ const HomeHero = () => {
           <Link to="/find-my-scent" className="btn-ghost mt-5 md:mt-8">Find my scent</Link>
         </div>
 
-        <div data-l="end" className="hero-layer !bottom-0 !top-auto w-full md:!bottom-auto md:!top-[40svh]">
-          <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-5 px-5 pb-10 text-center md:flex-row md:items-start md:justify-between md:px-10 md:pb-0 md:text-left">
-            <div className="md:w-[17rem]">
+        <div data-l="end" className="hero-layer !bottom-0 !top-auto w-full md:landscape:!bottom-auto md:landscape:!top-[40svh]">
+          <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-5 px-5 pb-10 text-center md:landscape:flex-row md:landscape:items-start md:landscape:justify-between md:landscape:px-10 md:landscape:pb-0 md:landscape:text-left">
+            <div className="md:landscape:w-[17rem]">
               <p className="mx-auto mb-5 max-w-[24rem] leading-relaxed text-foreground/85">Musky, fresh, luxury and sweet. Pure perfume oil, from R120.</p>
               <a href="#shop-collection" onClick={shop} className="btn-gold">Shop the collection <ArrowRight size={16} aria-hidden /></a>
             </div>
-            <p className="hidden w-[17rem] leading-relaxed text-foreground/85 md:block">Made to be remembered. It sinks into your skin instead of evaporating into the air.</p>
+            <p className="hidden w-[17rem] leading-relaxed text-foreground/85 md:landscape:block">Made to be remembered. It sinks into your skin instead of evaporating into the air.</p>
           </div>
         </div>
       </div>
